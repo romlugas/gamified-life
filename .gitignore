@@ -1,10 +1,31 @@
+# Dependencies and build output
 node_modules/
 .next/
-coverage/
+out/
 dist/
+coverage/
 *.tsbuildinfo
 next-env.d.ts
+
+# Runtime data (SQLite database lives in the ./data volume)
+/data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Environment files: secrets come from the environment only
 .env
 .env.*
 !.env.example
-*.db
+
+# Test artefacts
+playwright-report/
+test-results/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
