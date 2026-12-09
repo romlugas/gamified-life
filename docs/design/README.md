@@ -8,7 +8,8 @@ Owner: Designer (ARCHITECTURE.md, file ownership). Ticket: ROM-192 (M1).
 | [tokens.json](tokens.json) | Semantic tokens for **Sombre (dark), Clair (light), Fantasy, Cyberpunk**: same keys in every theme, including the `scene.*` 3D palette | Frontend (`apps/web/src/styles`), 3D scene |
 | [screens.md](screens.md) | Low-fi wireframes, desktop + mobile, for all MVP screens, with French copy, states and the data each screen needs (⚠️ marks new backend needs) | Frontend, Backend (estimation), QA |
 | [3d-direction.md](3d-direction.md) | Low-poly art direction for the dashboard scene, avatar tiers, area crystals, effects, 3D Marketplace, theme variations, procedural vs glTF, 2D fallback | Frontend (M3) |
-| [img/](img/) | `theme-swatches.svg` (generated), `scene-layout.svg`, `avatar-tiers.svg` | - |
+| [img/](img/) | `theme-swatches.svg` (generated), `scene-layout.svg`, `avatar-tiers.svg`, `avatar-tier-{a..e}.svg` (2D fallback avatars, generated from the glTF models) | Frontend |
+| [3d-src/](3d-src/) | Source of the glTF models (code-generated, original work): `npm run build` writes `apps/web/public/models/*.glb`, previews and the fallback SVGs. See [`apps/web/public/models/README.md`](../../apps/web/public/models/README.md) | Designer, Frontend (M3) |
 | [tools/](tools/) | `check_tokens.py` (same keys + WCAG contrast; exits 1 on failure), `make_swatches.py` (regenerates the swatch image) | Designer, anyone changing tokens |
 
 When you change `tokens.json`:
