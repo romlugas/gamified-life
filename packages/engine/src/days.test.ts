@@ -35,6 +35,18 @@ describe("gameDay (spec §1, §11)", () => {
     expect(gameDay(new Date("2026-10-25T23:00:00Z"), "Europe/Paris", 0)).toBe("2026-10-26");
   });
 
+  it("keeps the boundary at dayStartHour:00 local on DST-change days", () => {
+    // 04:30 CEST on the spring change day: after the 04:00 boundary.
+    expect(gameDay(new Date("2026-03-29T02:30:00Z"), "Europe/Paris", 4)).toBe("2026-03-29");
+    // 03:30 CET on the autumn change day: before the 04:00 boundary.
+    expect(gameDay(new Date("2026-10-25T02:30:00Z"), "Europe/Paris", 4)).toBe("2026-10-24");
+    // Exactly 04:00 local switches the day on both days.
+    expect(gameDay(new Date("2026-03-29T01:59:59Z"), "Europe/Paris", 4)).toBe("2026-03-28");
+    expect(gameDay(new Date("2026-03-29T02:00:00Z"), "Europe/Paris", 4)).toBe("2026-03-29");
+    expect(gameDay(new Date("2026-10-25T02:59:59Z"), "Europe/Paris", 4)).toBe("2026-10-24");
+    expect(gameDay(new Date("2026-10-25T03:00:00Z"), "Europe/Paris", 4)).toBe("2026-10-25");
+  });
+
   it("uses the time zone, not UTC", () => {
     const instant = new Date("2026-12-09T23:30:00Z");
     expect(gameDay(instant, "UTC", 0)).toBe("2026-12-09");

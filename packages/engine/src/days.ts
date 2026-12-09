@@ -1,6 +1,5 @@
 const DAY_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
 const MS_PER_DAY = 86_400_000;
-const MS_PER_HOUR = 3_600_000;
 
 const formatters = new Map<string, Intl.DateTimeFormat>();
 
@@ -13,6 +12,8 @@ function formatterFor(timeZone: string): Intl.DateTimeFormat {
       year: "numeric",
       month: "2-digit",
       day: "2-digit",
+      hour: "2-digit",
+      hourCycle: "h23",
       calendar: "gregory",
       numberingSystem: "latn",
     });
@@ -22,22 +23,23 @@ function formatterFor(timeZone: string): Intl.DateTimeFormat {
 }
 
 /**
- * Game day (`YYYY-MM-DD`) of an instant: the local date, in `timeZone`, of
- * `instant - dayStartHour hours` (spec §1). `dayStartHour` is an integer 0-23.
+ * Game day (`YYYY-MM-DD`) of an instant: the local calendar date in `timeZone`,
+ * minus one day when the local wall-clock hour is before `dayStartHour`
+ * (spec §1). The boundary is always `dayStartHour:00` local time, including on
+ * DST-change days. `dayStartHour` is an integer 0-23.
  */
 export function gameDay(instant: Date, timeZone: string, dayStartHour: number): string {
   if (!Number.isInteger(dayStartHour) || dayStartHour < 0 || dayStartHour > 23) {
     throw new RangeError(`dayStartHour must be an integer between 0 and 23, got ${dayStartHour}`);
   }
-  const time = instant.getTime();
-  if (Number.isNaN(time)) throw new RangeError("instant is an invalid Date");
-  const shifted = new Date(time - dayStartHour * MS_PER_HOUR);
+  if (Number.isNaN(instant.getTime())) throw new RangeError("instant is an invalid Date");
   const parts = Object.fromEntries(
     formatterFor(timeZone)
-      .formatToParts(shifted)
+      .formatToParts(instant)
       .map((p) => [p.type, p.value]),
   );
-  return `${parts.year?.padStart(4, "0")}-${parts.month}-${parts.day}`;
+  const localDate = `${parts.year?.padStart(4, "0")}-${parts.month}-${parts.day}`;
+  return Number(parts.hour) < dayStartHour ? yesterday(localDate) : localDate;
 }
 
 function toUtcMs(day: string): number {

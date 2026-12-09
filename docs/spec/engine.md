@@ -13,7 +13,7 @@
 - Multipliers are integer **percentages** (`150` = ×1.5) so the arithmetic stays exact.
 - `roundHalfUp(x)`: round to the nearest integer, with .5 going up (`Math.round` for positive values). An amount is rounded **once**, after all multipliers:
   `amount = roundHalfUp(base × m1 × m2 / 10000)` (two percentage multipliers), computed as an integer numerator divided by `10000`.
-- A **game day** is a `YYYY-MM-DD` string: the local date of `instant - dayStartHour` in the configured IANA time zone (`TZ`). Signature: `gameDay(instant: Date, timeZone: string, dayStartHour: number): string`. `yesterday(day)` and `daysBetween(a, b)` work on these strings (calendar arithmetic, no time zone).
+- A **game day** is a `YYYY-MM-DD` string: the local calendar date of `instant` in the configured IANA time zone (`TZ`), minus one day when the local wall-clock hour is before `dayStartHour`. The boundary is always `dayStartHour:00` local time, including on DST-change days. Signature: `gameDay(instant: Date, timeZone: string, dayStartHour: number): string`. `yesterday(day)` and `daysBetween(a, b)` work on these strings (calendar arithmetic, no time zone).
 
 ## 2. Level curves
 
@@ -267,3 +267,5 @@ The engine's unit tests must include at least these cases (default config):
 | `streakFromDays(["2026-12-06","2026-12-07"], "2026-12-09")` | 0 |
 | `gameDay(2026-12-09T02:30:00Z, "Europe/Paris", 4)` | `"2026-12-08"` (03:30 local, before the 04:00 boundary) |
 | `gameDay(2026-03-29T01:30:00Z, "Europe/Paris", 0)` (DST change) | `"2026-03-29"` |
+| `gameDay(2026-03-29T02:30:00Z, "Europe/Paris", 4)` (DST spring) | `"2026-03-29"` (04:30 CEST, after the boundary) |
+| `gameDay(2026-10-25T02:30:00Z, "Europe/Paris", 4)` (DST autumn) | `"2026-10-24"` (03:30 CET, before the boundary) |
