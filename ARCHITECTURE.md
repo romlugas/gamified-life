@@ -2,7 +2,7 @@
 
 Gamified Life is a self-hosted web app (one Docker container, SQLite, for one player) that turns habits, tasks, quests and skills into EXP, Gold, levels and ranks, with a Three.js scene. The product source is the [cahier des charges](docs/cahier-des-charges.md).
 
-Repository: private GitHub `romlugas/gamified-life`. UI language: French. One player, one avatar.
+Repository: public GitHub `romlugas/gamified-life` (made public by the board on 2026-12-09 so that Actions minutes are free; no secret may ever be committed). UI language: French. One player, one avatar.
 
 This file is the index of technical decisions. The CTO keeps it up to date. Any change to the core stack (Next.js, SQLite/Prisma, react-three-fiber, single image) needs a new ADR and the board's approval.
 
@@ -29,6 +29,12 @@ Browser ── Server Components (reads) ──┐
 instrumentation.ts ──► daily rollover job (TZ, DAY_START_HOUR)
 GET /api/health ──► Docker HEALTHCHECK
 ```
+
+## Toolchain notes
+
+- **TypeScript is pinned to 6.0.3, not 7.x** (ROM-187, accepted by the CTO). typescript-eslint 8.75 only supports TypeScript below 6.1. Upgrade TypeScript in a dedicated ticket once typescript-eslint supports the next major.
+- Pinned exact versions (no `^`) for next, react, react-dom, typescript and vitest. Upgrades go through a ticket (ADR 0001, D1).
+- `scripts/check.sh` must stay executable in git (mode 100755). The repository lives on a Windows drive, so set the bit with `git update-index --chmod=+x` for any new script.
 
 ## File ownership
 
