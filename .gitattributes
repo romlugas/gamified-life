@@ -1,0 +1,10 @@
+# Normalise line endings: the repo lives on a Windows drive but is built in Linux containers.
+* text=auto eol=lf
+*.sh text eol=lf
+*.glb binary
+*.gltf text
+*.ktx2 binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.db binary
