@@ -13,3 +13,29 @@ scripts/check.sh  # typecheck, lint, test, build
 ```
 
 `scripts/check.sh` is the single check entry point. GitHub Actions (`.github/workflows/ci.yml`) runs it on every pull request into `develop`/`main` and on every push to them; no secrets, nothing is published.
+
+## Run with Docker
+
+Requires Docker with the Compose plugin. The image is built from source (linux/amd64 and linux/arm64).
+
+```bash
+docker compose up -d --build   # build and start
+docker compose ps              # STATUS becomes "healthy" after a few seconds
+```
+
+Open `http://localhost:3000/setup` to create the account. Stop with `docker compose down`; the data stays.
+
+**Data**: the SQLite database lives in `./data` next to `docker-compose.yml` (mounted on `/data`). Back it up by copying that folder. The container refuses to start, with a clear log, if `/data` is not writable.
+
+**Environment variables** (set them in your shell or a `.env` file next to `docker-compose.yml`, or edit `docker-compose.yml`):
+
+| Variable         | Default in compose  | Meaning                                                                              |
+| ---------------- | ------------------- | ------------------------------------------------------------------------------------ |
+| `PORT`           | `3000`              | Port the app listens on, and the published host port.                                |
+| `TZ`             | `Europe/Paris`      | IANA time zone that defines the player's calendar day.                               |
+| `DAY_START_HOUR` | `0` (commented)     | Hour the game day starts; `4` makes actions before 04:00 count for the previous day. |
+| `RESET_AUTH`     | `false` (commented) | See "Password reset" below.                                                          |
+
+**Synology / NAS permissions**: the container runs as the non-root user `node` (uid 1000). If `./data` belongs to another user, either `chown 1000:1000 data` or uncomment `user: "UID:GID"` in `docker-compose.yml` with the owner of the folder (`id <user>` over SSH), then `docker compose up -d`.
+
+**Password reset**: set `RESET_AUTH: "true"` (uncomment it), run `docker compose up -d`, open `/setup` and create a new account, then remove the line and run `docker compose up -d` again. Game data is kept; only the login and its sessions are deleted.
