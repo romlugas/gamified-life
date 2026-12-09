@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" font-family="Inter, system-ui, sans-serif" font-size="13">
+  <title>Dashboard scene layout (3/4 view, schematic). Dark theme palette.</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B1026"/>
+      <stop offset="1" stop-color="#2A2550"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#8B7CF6" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#8B7CF6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#sky)"/>
+  <!-- stars -->
+  <g fill="#C9D2FF" opacity="0.6">
+    <circle cx="80" cy="40" r="1.5"/><circle cx="210" cy="90" r="1"/><circle cx="420" cy="30" r="1.5"/>
+    <circle cx="640" cy="70" r="1"/><circle cx="820" cy="35" r="1.5"/><circle cx="900" cy="120" r="1"/>
+  </g>
+  <!-- orbit ellipse -->
+  <ellipse cx="480" cy="340" rx="330" ry="110" fill="none" stroke="#6B7387" stroke-dasharray="6 6"/>
+  <text x="815" y="300" fill="#A3A9BA">orbit ring (radius grows with the number of areas)</text>
+
+  <!-- central island -->
+  <ellipse cx="480" cy="360" rx="120" ry="36" fill="#2B3048"/>
+  <path d="M360 360 L420 430 L480 455 L540 430 L600 360 Z" fill="#1C2033"/>
+  <!-- streak brazier -->
+  <rect x="548" y="322" width="22" height="20" fill="#4A4F5E"/>
+  <path d="M549 322 Q559 290 569 322 Z" fill="#FF8A3D"/>
+  <path d="M554 322 Q559 304 564 322 Z" fill="#FFE29A"/>
+  <text x="585" y="316" fill="#FF9A57">streak flame (size = streak)</text>
+  <!-- avatar -->
+  <circle cx="480" cy="268" r="16" fill="#ECEEF4"/>
+  <path d="M462 290 L498 290 L506 350 L454 350 Z" fill="#8B7CF6"/>
+  <text x="400" y="230" fill="#ECEEF4">avatar (model = rank tier)</text>
+
+  <!-- area islands with crystals -->
+  <g>
+    <circle cx="200" cy="330" r="60" fill="url(#glow)"/>
+    <ellipse cx="200" cy="360" rx="50" ry="14" fill="#2B3048"/>
+    <path d="M200 280 L222 330 L200 360 L178 330 Z" fill="#E0457B"/>
+    <path d="M178 330 L200 360 L200 345 Z" fill="#E9E6FF" opacity="0.5"/>
+    <ellipse cx="200" cy="362" rx="40" ry="10" fill="none" stroke="#E0457B" stroke-width="4" stroke-dasharray="150 100"/>
+    <text x="160" y="395" fill="#ECEEF4">Santé · Niv. 18</text>
+  </g>
+  <g>
+    <ellipse cx="330" cy="250" rx="58" ry="16" fill="#2B3048"/>
+    <path d="M330 175 L356 230 L330 252 L304 230 Z" fill="#3B82F6"/>
+    <ellipse cx="330" cy="252" rx="46" ry="12" fill="none" stroke="#3B82F6" stroke-width="4" stroke-dasharray="60 200"/>
+    <text x="280" y="282" fill="#ECEEF4">Carrière · Niv. 21</text>
+  </g>
+  <g>
+    <ellipse cx="640" cy="250" rx="40" ry="12" fill="#2B3048"/>
+    <path d="M640 200 L658 236 L640 252 L622 236 Z" fill="#B87306"/>
+    <text x="600" y="282" fill="#ECEEF4">Finances · Niv. 12</text>
+  </g>
+  <g>
+    <ellipse cx="770" cy="350" rx="34" ry="10" fill="#2B3048"/>
+    <path d="M770 312 L784 340 L770 352 L756 340 Z" fill="#0E8A89"/>
+    <text x="732" y="380" fill="#ECEEF4">Relations · Niv. 9</text>
+  </g>
+  <g>
+    <ellipse cx="480" cy="470" rx="46" ry="13" fill="#2B3048"/>
+    <path d="M480 405 L502 452 L480 472 L458 452 Z" fill="#7C6CF0"/>
+    <text x="440" y="500" fill="#ECEEF4">Esprit · Niv. 15</text>
+  </g>
+
+  <!-- legend -->
+  <g fill="#A3A9BA" font-size="12">
+    <text x="20" y="470">Crystal size = area level (log scale, clamped)</text>
+    <text x="20" y="488">Crystal colour = Bar Color · ring arc = EXP progress</text>
+    <text x="20" y="506">Inner fill level of the crystal = EXP progress (repeated cue)</text>
+    <text x="20" y="524">Camera: fixed 3/4 view, slow idle orbit ±8° (off with reduced motion)</text>
+  </g>
+</svg>
