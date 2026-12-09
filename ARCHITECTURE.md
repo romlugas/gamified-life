@@ -36,6 +36,19 @@ GET /api/health ──► Docker HEALTHCHECK
 - Pinned exact versions (no `^`) for next, react, react-dom, typescript and vitest. Upgrades go through a ticket (ADR 0001, D1).
 - `scripts/check.sh` must stay executable in git (mode 100755). The repository lives on a Windows drive, so set the bit with `git update-index --chmod=+x` for any new script.
 
+## Persistence notes (ROM-189)
+
+These notes refine ADR 0001 D4. They are implementation choices, not a stack change.
+
+- **Prisma 7 with the `better-sqlite3` driver adapter** (`@prisma/adapter-better-sqlite3`). Prisma 7 has no Rust query engine, so the SQLite driver is the native module `better-sqlite3`. It is the only native module in the app and must build or install on both `linux/amd64` and `linux/arm64` (glibc, hence `node:24-bookworm-slim`).
+- The Prisma client is generated into `apps/web/src/generated/prisma` (git-ignored). `dev`, `build`, `typecheck` and `test` run `prisma generate` first.
+- `DATABASE_URL` is resolved by `apps/web/src/server/database-url.ts`, which both the app and `prisma.config.ts` use. The default is `file:/data/gamified-life.db` in production and `file:./data/dev.db` (relative to `apps/web`) elsewhere. Relative paths resolve against the working directory. Prisma 7 does not read `.env` by itself, so `prisma.config.ts` loads an optional local `.env`.
+- `getDb()` is a lazy singleton: `next build` never opens the database. The pragmas (WAL, `busy_timeout=5000`, `foreign_keys=ON`, `synchronous=NORMAL`) are applied when the connection opens.
+- **Runner image**: `prisma` is a runtime dependency because the container runs `prisma migrate deploy` at startup. The runner therefore carries the Prisma CLI, its schema engine (needs `openssl`) and the migration files. The seed is bundled with esbuild into `apps/web/prisma/dist/seed.mjs`, so the runner does not need `tsx`.
+- **Seed idempotence**: the avatar (fixed id `avatar`), ranks and default settings are upserts that never update existing rows. Stat attributes, sample Marketplace items and Custom Rewards are written once, behind the `seed.initialContent` setting, so a sample the player deleted does not come back.
+- Migrations are append-only: never edit a committed migration, add a new one.
+- **Known advisory**: `npm audit` reports high-severity advisories in `effect`, a transitive dependency of the Prisma CLI. It only runs at migration time and is never reachable from an HTTP request. Re-check when Prisma releases an update.
+
 ## File ownership
 
 Two engineers should not edit the same area in parallel. If a ticket needs to cross a boundary, the ticket says so explicitly.
