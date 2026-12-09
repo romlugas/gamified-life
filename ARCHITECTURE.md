@@ -49,6 +49,17 @@ These notes refine ADR 0001 D4. They are implementation choices, not a stack cha
 - Migrations are append-only: never edit a committed migration, add a new one.
 - **Known advisory**: `npm audit` reports high-severity advisories in `effect`, a transitive dependency of the Prisma CLI. It only runs at migration time and is never reachable from an HTTP request. Re-check when Prisma releases an update.
 
+## Auth notes (ROM-190)
+
+These notes refine ADR 0001 D5.
+
+- **One account**, created on `/setup` while no `User` exists. `/setup` returns 404 afterwards. Passwords use scrypt (`node:crypto`), with the parameters stored in the hash so they can be raised later without breaking existing hashes.
+- **Sessions** are `Session` rows (random 32-byte id, 30-day sliding expiry, renewed at most once an hour) carried by the `gl_session` cookie (HttpOnly, SameSite=Lax, Path=/, Secure over HTTPS or with `x-forwarded-proto: https`).
+- **The security boundary is `requireSession()`**, not the proxy. The `(app)` layout calls it, and so must every page, every server action (`withSession()` in `apps/web/src/server/auth/next.ts`) and every route handler under `/api/*` (except `/api/health`). `apps/web/src/proxy.ts` (Next 16's name for `middleware.ts`) only redirects or returns 401 when the cookie is missing. Its matcher skips paths with a file extension, so a route such as `/api/export.json` gets no pre-check and relies entirely on its own `requireSession()`.
+- **Login rate limit** (in memory, reset on restart): 5 wrong guesses per IP per 15 minutes, plus a global backstop of 50, because `X-Forwarded-For` is client-controlled without a reverse proxy. The attempt is reserved synchronously before the first `await` and given back unless the guess was wrong, so a burst of concurrent requests cannot bypass the limit. A successful login does not use the global budget.
+- **`RESET_AUTH=true`** deletes `User` and `Session` rows only, at every start, and logs a warning. Remove it after `/setup` (README).
+- **Reverse proxy (DevOps)**: if the proxy rewrites the `Host` header, Server Actions' Origin check fails. Then set `experimental.serverActions.allowedOrigins` in `next.config.ts` (or keep the Host header). The proxy must send `X-Forwarded-Proto` and `X-Forwarded-For`.
+
 ## File ownership
 
 Two engineers should not edit the same area in parallel. If a ticket needs to cross a boundary, the ticket says so explicitly.
@@ -56,7 +67,7 @@ Two engineers should not edit the same area in parallel. If a ticket needs to cr
 | Path | Owner |
 |---|---|
 | `packages/engine/**` | Backend Engineer |
-| `apps/web/prisma/**`, `apps/web/src/server/**`, `apps/web/src/instrumentation.ts`, `apps/web/src/app/api/**` | Backend Engineer |
+| `apps/web/prisma/**`, `apps/web/src/server/**`, `apps/web/src/instrumentation.ts`, `apps/web/src/proxy.ts`, `apps/web/src/app/api/**` | Backend Engineer |
 | `apps/web/src/app/**` (except `api/`), `apps/web/src/components/**`, `apps/web/src/styles/**`, `apps/web/src/i18n/**` | Frontend Engineer |
 | `apps/web/public/models/**`, `docs/design/**` | Designer |
 | Root `package.json`, tooling configs, `scripts/**`, `Dockerfile`, `docker-compose*.yml`, `.dockerignore`, `.github/**` (CI) | DevOps Engineer |
