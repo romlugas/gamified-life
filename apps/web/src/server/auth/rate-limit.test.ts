@@ -78,6 +78,38 @@ describe("createLoginLimiters", () => {
   });
 });
 
+describe("FailureRateLimiter.reserve", () => {
+  it("counts at once and gives the slot back once", () => {
+    const limiter = new FailureRateLimiter({ now: clock().now });
+    const releases = Array.from({ length: 5 }, () => limiter.reserve("a"));
+    expect(limiter.check("a").allowed).toBe(false);
+    releases[0]!();
+    releases[0]!(); // a second call does nothing
+    expect(limiter.check("a")).toEqual({ allowed: true });
+    limiter.reserve("a");
+    expect(limiter.check("a").allowed).toBe(false);
+  });
+
+  it("forgets the key when every slot is given back", () => {
+    const limiter = new FailureRateLimiter({ now: clock().now });
+    limiter.reserve("a")();
+    expect(limiter.size).toBe(0);
+  });
+
+  it("does not touch a newer window when the slot is given back late", () => {
+    const c = clock();
+    const limiter = new FailureRateLimiter({ now: c.now });
+    const release = limiter.reserve("a");
+    c.advance(15 * MIN);
+    limiter.recordFailure("a"); // starts a new window
+    release();
+    for (let i = 0; i < 3; i++) limiter.recordFailure("a");
+    expect(limiter.check("a")).toEqual({ allowed: true }); // 4 failures: the new one was kept
+    limiter.recordFailure("a");
+    expect(limiter.check("a").allowed).toBe(false);
+  });
+});
+
 describe("clientIp", () => {
   const headers = (values: Record<string, string>) => ({
     get: (name: string) => values[name] ?? null,

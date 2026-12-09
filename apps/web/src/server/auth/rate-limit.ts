@@ -50,6 +50,27 @@ export class FailureRateLimiter {
     this.entries.set(key, { failures: 1, windowStart: this.now() });
   }
 
+  /**
+   * Counts an attempt right now (like `recordFailure`) and returns a function that gives it back.
+   * Synchronous on purpose: callers reserve before any `await`, so concurrent attempts cannot all
+   * pass `check()` before one of them is counted. The give-back is a no-op when the window the
+   * attempt was counted in has already ended.
+   */
+  reserve(key: string): () => void {
+    this.recordFailure(key);
+    const entry = this.entries.get(key);
+    const windowStart = entry?.windowStart;
+    let released = false;
+    return () => {
+      if (released) return;
+      released = true;
+      const current = this.live(key);
+      if (!current || current.windowStart !== windowStart) return;
+      current.failures -= 1;
+      if (current.failures <= 0) this.entries.delete(key);
+    };
+  }
+
   reset(key: string): void {
     this.entries.delete(key);
   }

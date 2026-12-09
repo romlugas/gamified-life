@@ -134,6 +134,43 @@ describe("login and logout", () => {
     expect((await attempt(PASSWORD, "hero", "10.0.0.2")).ok).toBe(true);
   });
 
+  it("counts concurrent wrong logins before hashing: 20 at once, only 5 are tried", async () => {
+    const results = await Promise.all(Array.from({ length: 20 }, () => attempt("wrong password!")));
+    expect(results.filter((r) => !r.ok && r.reason === "invalid")).toHaveLength(5);
+    expect(results.filter((r) => !r.ok && r.reason === "rate_limited")).toHaveLength(15);
+    // The IP stays locked, even with the right password.
+    expect(await attempt(PASSWORD)).toMatchObject({ reason: "rate_limited" });
+  });
+
+  it("bounds a concurrent burst from many addresses with the global limit", async () => {
+    const results = await Promise.all(
+      Array.from({ length: 80 }, (_, i) => attempt("wrong password!", "hero", `10.1.0.${i}`)),
+    );
+    expect(results.filter((r) => !r.ok && r.reason === "invalid")).toHaveLength(50);
+    expect(results.filter((r) => !r.ok && r.reason === "rate_limited")).toHaveLength(30);
+  });
+
+  it("accepts the right password once the window of a concurrent burst has passed", async () => {
+    let clock = 1_000_000;
+    limiters = createLoginLimiters(() => clock);
+    await Promise.all(Array.from({ length: 10 }, () => attempt("wrong password!")));
+    expect(await attempt(PASSWORD)).toMatchObject({ reason: "rate_limited" });
+    clock += 15 * 60 * 1000;
+    expect((await attempt(PASSWORD)).ok).toBe(true);
+  });
+
+  it("does not charge a successful login or a missing account to the limits", async () => {
+    for (let i = 0; i < 60; i++)
+      expect((await attempt(PASSWORD, "hero", `10.2.0.${i}`)).ok).toBe(true);
+    expect(limiters.global.check("*")).toEqual({ allowed: true });
+    await t.db.user.deleteMany();
+    for (let i = 0; i < 10; i++) {
+      expect(await attempt(PASSWORD)).toEqual({ ok: false, reason: "setup_required" });
+    }
+    expect(limiters.perIp.check("10.0.0.1")).toEqual({ allowed: true });
+    expect(limiters.global.check("*")).toEqual({ allowed: true });
+  });
+
   it("clears the failure count after a successful login", async () => {
     for (let i = 0; i < 4; i++) await attempt("wrong password!");
     expect((await attempt(PASSWORD)).ok).toBe(true);

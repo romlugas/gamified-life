@@ -111,24 +111,39 @@ export async function login(
     return { ok: false, reason: "rate_limited", retryAfterSeconds: Math.ceil(retryAfterMs / 1000) };
   }
 
-  const user = await db.user.findFirst();
-  if (!user) return { ok: false, reason: "setup_required" };
+  // Count the attempt NOW, before any await: concurrent requests would otherwise all pass the
+  // check above and only be counted once their (slow) hash comparison ends. The slots are given
+  // back below unless the password was wrong.
+  const releaseIp = limiters.perIp.reserve(input.ip);
+  const releaseGlobal = limiters.global.reserve("*");
+  let guessedWrong = false;
+  try {
+    const user = await db.user.findFirst();
+    if (!user) return { ok: false, reason: "setup_required" };
 
-  const usernameMatches =
-    normalizeUsername(input.username).toLowerCase() === user.username.toLowerCase();
-  const passwordMatches = await verifyPassword(
-    input.password.slice(0, PASSWORD_MAX_LENGTH * 4),
-    usernameMatches ? user.passwordHash : await getDummyHash(),
-  );
-  if (!usernameMatches || !passwordMatches) {
-    limiters.perIp.recordFailure(input.ip);
-    limiters.global.recordFailure("*");
-    return { ok: false, reason: "invalid" };
+    const usernameMatches =
+      normalizeUsername(input.username).toLowerCase() === user.username.toLowerCase();
+    const passwordMatches = await verifyPassword(
+      input.password.slice(0, PASSWORD_MAX_LENGTH * 4),
+      usernameMatches ? user.passwordHash : await getDummyHash(),
+    );
+    if (!usernameMatches || !passwordMatches) {
+      guessedWrong = true;
+      return { ok: false, reason: "invalid" };
+    }
+
+    // Success: a good login clears this IP's count and does not use up the global budget.
+    limiters.perIp.reset(input.ip);
+    releaseGlobal();
+    await purgeExpiredSessions(db, now);
+    return { ok: true, session: await createSession(db, now) };
+  } finally {
+    // Not a wrong guess (no account yet, database error...): do not charge the caller.
+    if (!guessedWrong) {
+      releaseIp();
+      releaseGlobal();
+    }
   }
-
-  limiters.perIp.reset(input.ip);
-  await purgeExpiredSessions(db, now);
-  return { ok: true, session: await createSession(db, now) };
 }
 
 export async function logout(db: PrismaClient, token: string | undefined | null): Promise<void> {
