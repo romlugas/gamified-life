@@ -2,13 +2,15 @@
 
 Gamified Life is a self-hosted web app (one Docker container, SQLite, for one player) that turns habits, tasks, quests and skills into EXP, Gold, levels and ranks, with a Three.js scene. The product source is the [cahier des charges](docs/cahier-des-charges.md).
 
+Repository: private GitHub `romlugas/gamified-life`. UI language: French. One player, one avatar.
+
 This file is the index of technical decisions. The CTO keeps it up to date. Any change to the core stack (Next.js, SQLite/Prisma, react-three-fiber, single image) needs a new ADR and the board's approval.
 
 ## Decision records
 
 | ADR | Title | Status |
 |---|---|---|
-| [0001](docs/adr/0001-stack.md) | Stack, repository layout and runtime architecture | Proposed (M0) |
+| [0001](docs/adr/0001-stack.md) | Stack, repository layout and runtime architecture | Accepted (2026-12-09) |
 
 ## Specifications
 
@@ -36,9 +38,9 @@ Two engineers should not edit the same area in parallel. If a ticket needs to cr
 |---|---|
 | `packages/engine/**` | Backend Engineer |
 | `apps/web/prisma/**`, `apps/web/src/server/**`, `apps/web/src/instrumentation.ts`, `apps/web/src/app/api/**` | Backend Engineer |
-| `apps/web/src/app/**` (except `api/`), `apps/web/src/components/**`, `apps/web/src/styles/**` | Frontend Engineer |
+| `apps/web/src/app/**` (except `api/`), `apps/web/src/components/**`, `apps/web/src/styles/**`, `apps/web/src/i18n/**` | Frontend Engineer |
 | `apps/web/public/models/**`, `docs/design/**` | Designer |
-| Root `package.json`, tooling configs, `scripts/**`, `Dockerfile`, `docker-compose*.yml`, `.dockerignore`, CI | DevOps Engineer |
+| Root `package.json`, tooling configs, `scripts/**`, `Dockerfile`, `docker-compose*.yml`, `.dockerignore`, `.github/**` (CI) | DevOps Engineer |
 | `apps/web/e2e/**`, `docs/qa/**` | QA Engineer |
 | `ARCHITECTURE.md`, `CONTRIBUTING.md`, `docs/adr/**`, `docs/spec/**` | CTO |
 | `README.md` | DevOps (run and deploy sections), CTO (review) |

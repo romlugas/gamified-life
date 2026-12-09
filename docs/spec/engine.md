@@ -73,18 +73,20 @@ The engine tests must check every row of these two tables.
 
 The player's rank comes from the **player level**. There are 10 tiers. The player can rename them (the `Rank` table holds names and thresholds). Thresholds must be strictly increasing and tier 1 must start at level 1.
 
-| Tier | Min. player level | Default name | Reference player |
-|---|---|---|---|
-| 1 | 1 | Novice | start |
-| 2 | 5 | Apprentice | day 1 |
-| 3 | 10 | Adventurer | ~5 days |
-| 4 | 15 | Explorer | ~15 days |
-| 5 | 20 | Veteran | ~1 month |
-| 6 | 30 | Elite | ~3 months |
-| 7 | 40 | Champion | ~6 months |
-| 8 | 50 | Master | ~11 months |
-| 9 | 65 | Grandmaster | ~1.8 years |
-| 10 | 80 | Legend | ~3 years |
+| Tier | Min. player level | Default name (seeded, FR) | English reference | Reference player |
+|---|---|---|---|---|
+| 1 | 1 | Novice | Novice | start |
+| 2 | 5 | Apprenti | Apprentice | day 1 |
+| 3 | 10 | Aventurier | Adventurer | ~5 days |
+| 4 | 15 | Explorateur | Explorer | ~15 days |
+| 5 | 20 | Vétéran | Veteran | ~1 month |
+| 6 | 30 | Élite | Elite | ~3 months |
+| 7 | 40 | Champion | Champion | ~6 months |
+| 8 | 50 | Maître | Master | ~11 months |
+| 9 | 65 | Grand maître | Grandmaster | ~1.8 years |
+| 10 | 80 | Légende | Legend | ~3 years |
+
+The UI is in French (ADR 0001, D10), so the seed writes the French names. Tests use tier numbers, not names.
 
 `rankForLevel(level, ranks)` returns the highest tier whose `minLevel ≤ level`. The 3D avatar changes with the tier (the Designer may group tiers in pairs: 1-2, 3-4, 5-6, 7-8, 9-10).
 
@@ -236,7 +238,7 @@ Single tenant: no `userId` on game tables. `id`s are cuid strings. Timestamps `c
 | `CustomReward` | `name`, `description`, `price`, `repeatable` (default true), `icon` |
 | `Transaction` | `createdAt`, `gameDay`, `direction` (EARN/SPEND), `source` (HABIT/TASK/QUEST/SKILL/LOGIN/REWARD/MARKET/ADJUSTMENT), `sourceId?`, `lifeAreaId?`, `exp`, `gold`, `statPoints`, `label`, `reversalOfId?` |
 | `Notification` | `kind`, `title`, `body`, `exp`, `gold`, `readAt?`, `transactionId?` |
-| `StatAttribute` | `name`, `description`, `color`, `level` (0-100), `sortOrder` (seeded: Strength, Intelligence, Wisdom, Charisma, Vitality, Discipline) |
+| `StatAttribute` | `name`, `description`, `color`, `level` (0-100), `sortOrder` (seeded in French: Force, Intelligence, Sagesse, Charisme, Vitalité, Discipline) |
 | `StatTransaction` | `attributeId`, `fromLevel`, `toLevel`, `cost` |
 
 Each Habit, Task, Quest and Skill belongs to **at most one** Life Area. The link from a Task to a Custom Reward is informational in V1 ("what I will treat myself to"). It does not unlock or pay anything automatically.

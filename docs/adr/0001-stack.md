@@ -1,6 +1,6 @@
 # ADR 0001 - Stack, repository layout and runtime architecture
 
-- Status: Proposed (M0, ROM-186). Becomes "Accepted" once the board signs off the M0 package.
+- Status: Accepted (board sign-off on ROM-186, 2026-12-09).
 - Date: 2026-12-09
 - Deciders: board (architecture A, V1 scope), CTO (everything below)
 - Related: [cahier des charges](../cahier-des-charges.md), [engine specification](../spec/engine.md)
@@ -112,29 +112,33 @@ This ADR fixes the details the engineers need before M1 starts.
 - Multi-arch: `linux/amd64` + `linux/arm64`, built with `docker buildx`. Both platforms must build. Native modules (Prisma engines or an SQLite driver adapter) must be verified on arm64.
 - Healthcheck: `GET /api/health` runs `SELECT 1` on the database and returns `{ status: "ok", version }`. The Dockerfile `HEALTHCHECK` calls it with a short `node -e` script, because there is no curl in slim images.
 - Environment variables (none secret): `PORT` (default 3000), `TZ` (default `UTC`), `DATABASE_URL` (default as in D4), `DAY_START_HOUR` (default 0), `LOG_LEVEL` (default `info`), `RESET_AUTH` (default `false`).
-- `docker-compose.yml`: build from source, `./data:/data` volume, `PORT`/`TZ` set, `restart: unless-stopped`, healthcheck. A prebuilt-image compose file will be added when an image registry is decided (open decision).
+- `docker-compose.yml`: build from source, `./data:/data` volume, `PORT`/`TZ` set, `restart: unless-stopped`, healthcheck. A prebuilt-image compose file will be added when an image registry is decided (deferred to M5).
 - We do not publish or deploy images. The board deploys.
 
 ### D9. Workflow
 
 - Branching model, worktrees and review: see [CONTRIBUTING.md](../../CONTRIBUTING.md). `main` = released, `develop` = integration, one branch and one worktree per ticket, squash-merged into `develop` by the CTO after review.
-- Until a remote repository exists (open decision), review happens on local branches and `scripts/check.sh` is the CI.
+- Remote: private GitHub repository `romlugas/gamified-life` (board decision, 2026-12-09). Every ticket is a pull request into `develop`.
+- CI: GitHub Actions runs `scripts/check.sh` and builds the Docker image for `linux/amd64` and `linux/arm64` **without pushing it**. A pull request is merged only when CI is green on its last commit. `scripts/check.sh` stays the single entry point, so CI and local runs check the same things.
 
 ### D10. Language
 
 - Code, comments and technical documentation in English (company rule). The cahier des charges stays in French as the board's source document.
-- UI language: open decision for the board (see below). Whatever is chosen, UI strings are kept in one dictionary module per locale so a second language can be added without touching components.
+- UI language: **French** in V1 (board decision, 2026-12-09). Every user-facing string lives in one dictionary module (`apps/web/src/i18n/fr.ts`), never inline in components, so a second locale can be added later without touching them. Template terms are translated (Quêtes, Habitudes, Compétences, Rang, Or, Boutique); "EXP" stays as is.
+- Default seeded data (rank names, stat attributes, sample Marketplace items) is in French. Identifiers, enum values and engine event names stay in English.
+- Dates and numbers are formatted with the `fr-FR` locale and the server `TZ`.
 
 ## Consequences
 
 - The engine can be tested exhaustively without a database or a browser, and it is the single place where game balance changes.
 - Two engineers rarely touch the same files: Backend owns `packages/engine` and `apps/web/src/server` + `prisma`, Frontend owns `apps/web/src/app`, `components` and `styles`, DevOps owns the root tooling and Docker files, Designer owns `docs/design` and the assets in `public/models`.
 - Server Actions tie mutations to Next.js. This is acceptable because the services are framework-free. A future separate API would only replace the thin action layer.
-- The single-tenant model means no multi-user support without a migration. That is accepted for V1.
+- The single-tenant model means no multi-user support without a migration. The board confirmed single-player for V1 (one account, one avatar).
 
-## Open decisions for the board
+## Board decisions (2026-12-09, ROM-186)
 
-1. **Remote repository and CI**: create a private GitHub repository (e.g. `romlugas/gamified-life`) with CI (check + multi-arch image build, no push)? Until then the workflow is local-only.
-2. **UI language**: English (the template's vocabulary: Quest, Habit, Rank...) or French for V1?
-3. **Single player**: confirm that V1 has one account and one avatar (no household or multi-user mode).
-4. **Image registry**: needed later for a prebuilt-image compose file (Portainer). It can wait until M5.
+1. M0 package approved: this ADR is accepted and M1 starts.
+2. Remote repository and CI: private GitHub repository `romlugas/gamified-life`, CI builds and checks, never publishes (D9).
+3. UI language: French (D10).
+4. Single player: one account and one avatar in V1 (D4).
+5. Image registry for a prebuilt-image compose file: deferred to M5.

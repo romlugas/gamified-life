@@ -2,7 +2,7 @@
 
 How work moves from a ticket to a release. Folder ownership is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
-> **Interim mode: local repository only.** There is no remote yet (open decision for the board, ADR 0001). Until there is one, branches stay local, the CTO reviews `git diff` and runs `scripts/check.sh` (the local CI), and merges locally. When a GitHub remote exists, this file switches to pull requests and CI.
+Remote: private GitHub repository [`romlugas/gamified-life`](https://github.com/romlugas/gamified-life). Every change reaches `develop` through a pull request with green CI. Run `gh.exe` commands from `/tmp` (the Windows `gh.exe` cannot use a WSL working directory) and pass `--repo romlugas/gamified-life`.
 
 ## Branches
 
@@ -25,13 +25,14 @@ Create your worktree (replace `ROM-NN` and the slug):
 ```bash
 REPO="/mnt/d/AI/Agent team/GamifiedLife"
 WT="/mnt/d/AI/Agent team/GamifiedLife-wt/ROM-NN"
-git -C "$REPO" worktree add -b feature/ROM-NN-short-slug "$WT" develop
+git -C "$REPO" fetch origin
+git -C "$REPO" worktree add -b feature/ROM-NN-short-slug "$WT" origin/develop
 cd "$WT"
 ```
 
-If the worktree already exists (a second run on the same ticket), `cd "$WT"` and run `git status`. To pick up new work from `develop`: `git merge develop` (merge, not rebase).
+If the worktree already exists (a second run on the same ticket), `cd "$WT"` and run `git status`. To pick up new work from `develop`: `git fetch origin && git merge origin/develop` (merge, not rebase).
 
-The CTO keeps `develop` checked out in `/mnt/d/AI/Agent team/GamifiedLife-wt/develop` for merges. Do not edit files there.
+Merges happen on GitHub (squash), so nobody needs a local `develop` worktree.
 
 ## Commits
 
@@ -51,21 +52,27 @@ Roles: `Backend Engineer`, `Frontend Engineer`, `DevOps Engineer`, `Designer`, `
 
 When the ticket's "Done when" list is met:
 
-1. Commit everything on your branch. `scripts/check.sh` passes from the worktree root (once it exists, from M1).
-2. Comment on the ticket:
+1. Commit everything on your branch and push it: `git push -u origin feature/ROM-NN-short-slug`.
+2. Open a pull request into `develop`, title `ROM-NN <short title>`:
+   ```bash
+   cd /tmp && gh.exe pr create --repo romlugas/gamified-life --base develop \
+     --head feature/ROM-NN-short-slug --title "ROM-NN <short title>" --body "..."
    ```
-   Branch: feature/ROM-NN-short-slug @ <commit hash>
+   CI (GitHub Actions: `scripts/check.sh` + amd64/arm64 image build, no push) must be green on the last commit. Run locally only the targeted checks CI does not cover.
+3. Comment on the ticket:
+   ```
+   PR: #N (feature/ROM-NN-short-slug @ <commit hash>), CI: green
    What changed: ...
-   How it was checked: scripts/check.sh (output summary), other checks
+   How it was checked: CI run, other targeted checks
    Not verified: ...
    ```
-3. Set the ticket to `in_review` and assign it to the CTO.
+4. Set the ticket to `in_review` and assign it to the CTO.
 
-The CTO reviews, then either squash-merges into `develop`, removes the worktree and the branch, and closes the ticket, or sends it back with specific comments.
+The CTO reviews the diff and CI, then either squash-merges the PR into `develop` (`gh.exe pr merge N --repo romlugas/gamified-life --squash --delete-branch`), removes the owner's worktree and local branch, and closes the ticket, or sends it back with specific comments.
 
 ## Release
 
 1. The CTO creates `release/X.Y.Z` from `develop` and opens a QA ticket for the head commit.
 2. Fixes for the release branch go on `fix/ROM-NN-slug` branches created from `release/X.Y.Z`.
-3. After QA says "OK to release" for that commit and the board says yes on the release ticket, the CTO merges into `main` with a merge commit, tags `vX.Y.Z` and merges `main` back into `develop`.
+3. After QA says "OK to release" for that commit and the board says yes on the release ticket, the CTO merges the release PR into `main` with a merge commit, tags `vX.Y.Z` and merges `main` back into `develop` through a PR.
 4. Nobody publishes images or deploys. The board deploys.
