@@ -21,7 +21,11 @@ RUN npm run build -w @gamified-life/web \
 FROM node:24-bookworm-slim AS prisma-cli
 WORKDIR /opt/prisma
 COPY docker/prisma.config.mjs ./
-RUN npm init -y >/dev/null && npm install --omit=dev --no-audit --no-fund prisma@7.10.1
+# Same version as the client: read from apps/web/package.json so a bump cannot drift.
+COPY apps/web/package.json ./web.json
+RUN npm init -y >/dev/null \
+ && npm install --omit=dev --no-audit --no-fund "prisma@$(node -p "require('./web.json').dependencies.prisma")" \
+ && rm web.json
 COPY apps/web/prisma/schema.prisma ./prisma/
 COPY apps/web/prisma/migrations ./prisma/migrations
 
@@ -30,7 +34,9 @@ ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     PORT=3000 \
     HOSTNAME=0.0.0.0 \
-    TZ=UTC
+    TZ=UTC \
+    CHECKPOINT_DISABLE=1 \
+    PRISMA_SCHEMA_ENGINE_BINARY=/opt/prisma/node_modules/@prisma/engines/schema-engine-debian-openssl-1.1.x
 WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends openssl && rm -rf /var/lib/apt/lists/*
 COPY --from=build --chown=node:node /repo/apps/web/.next/standalone ./

@@ -45,4 +45,8 @@ jobs:
           push: false
           tags: gamified-life:ci
           cache-from: type=gha
-      - run: docker image inspect gamified-life:ci --format 'amd64 image size (uncompressed) {{.Size}} bytes' | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Report image sizes
+        run: |
+          comp=$(docker image inspect gamified-life:ci --format '{{.Size}}')
+          unc=$(docker run --rm --entrypoint sh gamified-life:ci -c 'du -sxb / 2>/dev/null | cut -f1')
+          echo "amd64 image: compressed ${comp} bytes (docker inspect), uncompressed ${unc} bytes (du of the root filesystem)" | tee -a "$GITHUB_STEP_SUMMARY"
