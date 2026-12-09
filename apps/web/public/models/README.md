@@ -36,6 +36,8 @@ Previews: [`docs/design/3d-src/preview/`](../../../../docs/design/3d-src/preview
 `root` › `hips` › `spine` › `chest` › `neck` › `head`; `chest` › `upperarm.L|R` › `forearm.L|R` › `hand.L|R`; `hips` › `thigh.L|R` › `shin.L|R` › `foot.L|R`; `chest` › `cape.1` › `cape.2`; `hips` › `fx.ring`; `root` › `fx.orbit`.
 `.L` is the character's left (+X).
 
+**Names in three.js**: `GLTFLoader` strips `.` from node names (`PropertyBinding.sanitizeNodeName`), so after loading the joints are `upperarmL`, `handR`, `cape1`, `fxring`, `fxorbit`, etc. Use these names with `getObjectByName`. Clip tracks already target the sanitised names. Names with `-` (`awning-flat`, `item-anchor`, …) are kept as they are.
+
 **Materials** (one primitive per material, `MeshStandardMaterial` once loaded). Recolour them at runtime by name:
 
 | Material | Default | Set it to |
@@ -58,7 +60,7 @@ Previews: [`docs/design/3d-src/preview/`](../../../../docs/design/3d-src/preview
 | `cheer` | 1.2 s, once | `LEVEL_UP` (player): crouch, jump with both arms up, land |
 | `rank-up` | 2.4 s, once | `RANK_UP`: rise 0.28 m with arms open, hold, come down |
 
-**Effect joints, animated in code** (not by the clips): `fx.ring` carries the tier D rune ring (rotate it around Y, about 0.2 turn/s); `fx.orbit` carries the tier E motes (rotate it around Y, about 0.15 turn/s). In tiers A-C they are empty and can be ignored. The aura sprite (tier E) and dust motes (tier A) stay procedural.
+**Effect joints, animated in code** (not by the clips): `fx.ring` (`fxring` in three.js) carries the tier D rune ring (rotate it around Y, about 0.2 turn/s); `fx.orbit` (`fxorbit` in three.js) carries the tier E motes (rotate it around Y, about 0.15 turn/s). In tiers A-C they are empty and can be ignored. The aura sprite (tier E) and dust motes (tier A) stay procedural.
 
 Skinning is rigid (one joint per vertex, weight 1), which suits the faceted style and keeps the files small.
 
