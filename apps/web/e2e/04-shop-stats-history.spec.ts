@@ -41,7 +41,7 @@ test("E3 buying with enough Gold debits the price and reveals the code", async (
 test("E3 an unaffordable item is refused: message shown, Acheter disabled", async ({ page }) => {
   await addItem(page, PRICEY, 999999);
   const gold0 = await readGold(page);
-  await expect(page.getByText(/Il manque [\d\s  ]+ Or/).first()).toBeVisible();
+  await expect(page.getByText(/Il manque [\d\s]+ Or/).first()).toBeVisible();
   await expect(page.getByRole("button", { name: t("shop.buyLabel", { name: PRICEY }) })).toBeDisabled();
   expect(await readGold(page)).toBe(gold0);
 });
