@@ -4,7 +4,7 @@ import { Plus, Repeat } from "lucide-react";
 import { useMemo, useState } from "react";
 import { runAction } from "@/client/run-action";
 import { t } from "@/i18n/fr";
-import { sortHabits } from "@/lib/game-ui";
+import { groupHabitsByArea, sortHabits } from "@/lib/game-ui";
 import { archiveHabitAction, deleteHabitAction } from "@/server/actions/habits";
 import type { HabitDto } from "@/server/services/habits";
 import { Bar } from "../ui/Bar";
@@ -27,6 +27,13 @@ export function HabitsView({ habits, areas }: { habits: HabitDto[]; areas: AreaR
   const [deleting, setDeleting] = useState<HabitDto | null>(null);
   const [busyMutation, setBusyMutation] = useState(false);
 
+  // Active areas first (in their order), then archived ones: archived areas still own habits.
+  const orderedAreas = useMemo(
+    () => [...areas.filter((a) => !a.archived), ...areas.filter((a) => a.archived)],
+    [areas],
+  );
+  const activeAreas = useMemo(() => areas.filter((a) => !a.archived), [areas]);
+  const areaLabel = (a: AreaRef) => (a.archived ? t("area.archivedSuffix", { name: a.name }) : a.name);
   const areaMap = useMemo(() => new Map(areas.map((a) => [a.id, a])), [areas]);
   const areaNames = useMemo(() => Object.fromEntries(areas.map((a) => [a.id, a.name])), [areas]);
   const habitNames = useMemo(() => Object.fromEntries(habits.map((h) => [h.id, h.name])), [habits]);
@@ -42,20 +49,9 @@ export function HabitsView({ habits, areas }: { habits: HabitDto[]; areas: AreaR
         (filter === "all" || (filter === "done" ? h.doneCountToday > 0 : h.doneCountToday === 0)) &&
         (!areaFilter || (areaFilter === "none" ? h.lifeAreaId === null : h.lifeAreaId === areaFilter)),
     ),
-    areas.map((a) => a.id),
+    orderedAreas.map((a) => a.id),
   );
-  const groups: { key: string; area: AreaRef | undefined; items: HabitDto[] }[] = [];
-  for (const habit of visible) {
-    const key = habit.lifeAreaId ?? "none";
-    let group = groups.find((g) => g.key === key);
-    if (!group) {
-      group = { key, area: habit.lifeAreaId ? areaMap.get(habit.lifeAreaId) : undefined, items: [] };
-      groups.push(group);
-    }
-    group.items.push(habit);
-  }
-  // Areas keep their display order, "no area" goes last.
-  groups.sort((a, b) => Number(a.key === "none") - Number(b.key === "none"));
+  const groups = groupHabitsByArea(visible, orderedAreas);
 
   function openForm(habit: HabitDto | null) {
     setEditing(habit);
@@ -120,7 +116,9 @@ export function HabitsView({ habits, areas }: { habits: HabitDto[]; areas: AreaR
               <label htmlFor="habit-area-filter" className="sr-only">{t("habit.filter.area")}</label>
               <select id="habit-area-filter" value={areaFilter} onChange={(e) => setAreaFilter(e.target.value)}>
                 <option value="">{t("habit.filter.allAreas")}</option>
-                {areas.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
+                {orderedAreas
+                  .filter((a) => !a.archived || active.some((h) => h.lifeAreaId === a.id))
+                  .map((a) => <option key={a.id} value={a.id}>{areaLabel(a)}</option>)}
                 <option value="none">{t("habit.form.noArea")}</option>
               </select>
             </div>
@@ -140,7 +138,7 @@ export function HabitsView({ habits, areas }: { habits: HabitDto[]; areas: AreaR
               <div key={group.key} className="group">
                 <h2 className="group__title">
                   {group.area ? <span className="dot" style={{ background: group.area.barColor }} aria-hidden="true" /> : null}
-                  {group.area ? group.area.name : t("habit.noArea")}
+                  {group.area ? areaLabel(group.area) : t("habit.noArea")}
                 </h2>
                 <ul className="habit-list">
                   {group.items.map((habit) => (
@@ -189,7 +187,7 @@ export function HabitsView({ habits, areas }: { habits: HabitDto[]; areas: AreaR
         <Plus size={24} aria-hidden="true" />
       </button>
 
-      <HabitForm open={formOpen} habit={editing} areas={areas} defaultAreaId={areaFilter && areaFilter !== "none" ? areaFilter : null} onClose={() => setFormOpen(false)} />
+      <HabitForm open={formOpen} habit={editing} areas={activeAreas} defaultAreaId={areaFilter && areaFilter !== "none" ? areaFilter : null} onClose={() => setFormOpen(false)} />
       <ConfirmDialog
         open={deleting !== null}
         title={t("habit.delete.title")}

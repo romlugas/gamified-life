@@ -8,12 +8,12 @@ export default async function HabitsPage() {
   const ctx = createContext(getDb());
   const [habits, areas] = await Promise.all([
     listHabits(ctx, { includeArchived: true }),
-    listAreas(ctx, { includeArchived: false }),
+    listAreas(ctx, { includeArchived: true }),
   ]);
   return (
     <HabitsView
       habits={habits}
-      areas={areas.map((a) => ({ id: a.id, name: a.name, barColor: a.barColor }))}
+      areas={areas.map((a) => ({ id: a.id, name: a.name, barColor: a.barColor, archived: a.archived }))}
     />
   );
 }

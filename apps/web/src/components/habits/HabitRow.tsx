@@ -11,6 +11,7 @@ export interface AreaRef {
   id: string;
   name: string;
   barColor: string;
+  archived?: boolean;
 }
 
 /** One habit card: one primary button (Valider), the rest in the "…" menu (design-system section 1). */
