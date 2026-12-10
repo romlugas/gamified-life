@@ -18,3 +18,8 @@ const dateYearFormat = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month:
 export function formatDate(date: Date, now: Date = new Date()): string {
   return date.getFullYear() === now.getFullYear() ? dateFormat.format(date) : dateYearFormat.format(date);
 }
+
+/** `10:42` in the given time zone (the server's `TZ`, so server and browser render the same text). */
+export function formatTime(iso: string, timeZone: string): string {
+  return new Intl.DateTimeFormat("fr-FR", { hour: "2-digit", minute: "2-digit", timeZone }).format(new Date(iso));
+}

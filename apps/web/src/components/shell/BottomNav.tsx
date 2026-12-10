@@ -7,7 +7,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { t } from "@/i18n/fr";
 import { NAV_ITEMS, isActive } from "./nav";
 
-export function BottomNav({ statPoints, logout }: { statPoints: number; logout: ReactNode }) {
+export function BottomNav({ statPoints, unread, logout }: { statPoints: number; unread: number; logout: ReactNode }) {
   const pathname = usePathname();
   const dialog = useRef<HTMLDialogElement>(null);
   const slots = NAV_ITEMS.filter((item) => item.mobileSlot);
@@ -50,7 +50,7 @@ export function BottomNav({ statPoints, logout }: { statPoints: number; logout: 
             >
               <Ellipsis size={22} aria-hidden="true" />
               <span>{t("nav.more")}</span>
-              {statPoints > 0 ? <span className="bottom-nav__dot" aria-hidden="true" /> : null}
+              {statPoints > 0 || unread > 0 ? <span className="bottom-nav__dot" aria-hidden="true" /> : null}
             </button>
           </li>
         </ul>
@@ -92,6 +92,12 @@ export function BottomNav({ statPoints, logout }: { statPoints: number; logout: 
                     <span className="nav-badge">
                       <span aria-hidden="true">◆ {statPoints}</span>
                       <span className="sr-only">{t("nav.statPointsBadge", { n: statPoints })}</span>
+                    </span>
+                  ) : null}
+                  {item.unreadBadge && unread > 0 ? (
+                    <span className="nav-badge nav-badge--unread">
+                      <span aria-hidden="true">{unread > 99 ? "99+" : unread}</span>
+                      <span className="sr-only">{t("nav.unreadBadge", { n: unread })}</span>
                     </span>
                   ) : null}
                 </Link>

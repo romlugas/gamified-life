@@ -25,6 +25,8 @@ export interface NavItem {
   mobileSlot?: { label: MessageKey };
   /** Shows the unspent stat points badge. */
   statBadge?: boolean;
+  /** Shows the unread notifications badge. */
+  unreadBadge?: boolean;
 }
 
 export const NAV_ITEMS: readonly NavItem[] = [
@@ -38,7 +40,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { href: "/rewards", label: "nav.rewards", icon: Gift, group: 2 },
   { href: "/stats", label: "nav.stats", icon: ChartColumn, group: 3, statBadge: true },
   { href: "/history", label: "nav.history", icon: History, group: 3 },
-  { href: "/notifications", label: "nav.notifications", icon: Bell, group: 3 },
+  { href: "/notifications", label: "nav.notifications", icon: Bell, group: 3, unreadBadge: true },
   { href: "/settings", label: "nav.settings", icon: Settings, group: 4 },
 ];
 
