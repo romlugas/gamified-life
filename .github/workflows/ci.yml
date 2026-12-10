@@ -20,3 +20,33 @@ jobs:
           cache: npm
       - run: npm ci
       - run: scripts/check.sh
+
+  docker:
+    name: docker (multi-arch build, no push)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - name: Build linux/amd64 + linux/arm64 (nothing is pushed)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: false
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Build linux/amd64 and report its size
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64
+          load: true
+          push: false
+          tags: gamified-life:ci
+          cache-from: type=gha
+      - name: Report image sizes
+        run: |
+          comp=$(docker image inspect gamified-life:ci --format '{{.Size}}')
+          unc=$(docker run --rm --entrypoint sh gamified-life:ci -c 'du -sxb / 2>/dev/null | cut -f1')
+          echo "amd64 image: compressed ${comp} bytes (docker inspect), uncompressed ${unc} bytes (du of the root filesystem)" | tee -a "$GITHUB_STEP_SUMMARY"
