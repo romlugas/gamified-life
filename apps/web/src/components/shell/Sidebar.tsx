@@ -11,11 +11,13 @@ export function Sidebar({
   collapsed,
   onToggle,
   statPoints,
+  unread,
   logout,
 }: {
   collapsed: boolean;
   onToggle: () => void;
   statPoints: number;
+  unread: number;
   logout: ReactNode;
 }) {
   const pathname = usePathname();
@@ -46,6 +48,12 @@ export function Sidebar({
                     <span className="nav-badge" title={t("nav.statPointsBadge", { n: statPoints })}>
                       <span aria-hidden="true">◆ {statPoints}</span>
                       <span className="sr-only">{t("nav.statPointsBadge", { n: statPoints })}</span>
+                    </span>
+                  ) : null}
+                  {item.unreadBadge && unread > 0 ? (
+                    <span className="nav-badge nav-badge--unread">
+                      <span aria-hidden="true">{unread > 99 ? "99+" : unread}</span>
+                      <span className="sr-only">{t("nav.unreadBadge", { n: unread })}</span>
                     </span>
                   ) : null}
                 </Link>

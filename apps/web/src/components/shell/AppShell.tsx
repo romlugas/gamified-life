@@ -19,6 +19,7 @@ export function AppShell({
 }) {
   const [collapsed, setCollapsed] = useState(false);
   const statPoints = status?.statPoints ?? 0;
+  const unread = status?.unreadNotifications ?? 0;
   return (
     <div className="shell" data-collapsed={collapsed ? "true" : undefined}>
       <a href="#main" className="skip-link">
@@ -28,6 +29,7 @@ export function AppShell({
         collapsed={collapsed}
         onToggle={() => setCollapsed((value) => !value)}
         statPoints={statPoints}
+        unread={unread}
         logout={logout}
       />
       <div className="shell__column">
@@ -36,7 +38,7 @@ export function AppShell({
           <div className="shell__content">{children}</div>
         </main>
       </div>
-      <BottomNav statPoints={statPoints} logout={logout} />
+      <BottomNav statPoints={statPoints} unread={unread} logout={logout} />
       <Toaster />
     </div>
   );

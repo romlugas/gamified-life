@@ -1,0 +1,58 @@
+import { describe, expect, it } from "vitest";
+import { dayRelation, groupByGameDay, parseAmount, previewHabit, sortHabits } from "./game-ui";
+
+describe("parseAmount", () => {
+  it("accepts integers with grouping spaces", () => {
+    expect(parseAmount("50", 100000)).toBe(50);
+    expect(parseAmount("1 000", 100000)).toBe(1000);
+    expect(parseAmount("1\u202f000", 100000)).toBe(1000);
+  });
+  it("rejects empty, decimals, negatives and too large values", () => {
+    for (const text of ["", "1,5", "-3", "abc", "100001"]) expect(parseAmount(text, 100000)).toBeNull();
+  });
+});
+
+describe("previewHabit", () => {
+  it("matches the wireframe: 50 EXP / 5 Gold normal, up to +50 % at streak 11", () => {
+    const preview = previewHabit("NORMAL", 50, 5);
+    expect(preview.first).toMatchObject({ exp: 50, gold: 5 });
+    expect(preview.max).toMatchObject({ exp: 75, gold: 8 });
+    expect(preview.maxStreak).toBe(11);
+  });
+});
+
+describe("groupByGameDay", () => {
+  it("groups consecutive items of the same game day and honours the day start hour", () => {
+    const items = [
+      { createdAt: "2026-12-09T10:00:00Z" },
+      { createdAt: "2026-12-09T05:30:00Z" },
+      { createdAt: "2026-12-09T02:00:00Z" },
+    ];
+    expect(groupByGameDay(items, "UTC", 0).map((g) => [g.day, g.items.length])).toEqual([["2026-12-09", 3]]);
+    expect(groupByGameDay(items, "UTC", 4).map((g) => [g.day, g.items.length])).toEqual([
+      ["2026-12-09", 2],
+      ["2026-12-08", 1],
+    ]);
+  });
+  it("labels days", () => {
+    expect(dayRelation("2026-12-09", "2026-12-09")).toBe("today");
+    expect(dayRelation("2026-12-08", "2026-12-09")).toBe("yesterday");
+    expect(dayRelation("2026-12-01", "2026-12-09")).toBe("other");
+  });
+});
+
+describe("sortHabits", () => {
+  it("puts not-done first, then area order", () => {
+    const base = { canExecute: true, doneCountToday: 0 };
+    const sorted = sortHabits(
+      [
+        { ...base, name: "b", lifeAreaId: "a2" },
+        { ...base, name: "done", lifeAreaId: "a1", doneCountToday: 1 },
+        { ...base, name: "a", lifeAreaId: "a1" },
+        { ...base, name: "none", lifeAreaId: null },
+      ],
+      ["a1", "a2"],
+    );
+    expect(sorted.map((h) => h.name)).toEqual(["a", "b", "none", "done"]);
+  });
+});
