@@ -2,6 +2,7 @@
 
 import { CalendarClock, GraduationCap, Medal, ScrollText, TriangleAlert } from "lucide-react";
 import { t } from "@/i18n/fr";
+import { areaDisplayName } from "@/lib/game-ui";
 import { formatDay } from "@/lib/format";
 import { dayToDate } from "@/lib/game-ui";
 import { GOAL_STAGES, dayDiff, dueDay, overdueDays, type GoalKind, type GoalStage } from "@/lib/task-ui";
@@ -66,7 +67,7 @@ export function GoalCard({
         />
       </div>
       <p className="task__meta">
-        {area ? <span className="task__area"><span className="dot" style={{ background: area.barColor }} aria-hidden="true" />{area.name}</span> : null}
+        {area ? <span className="task__area"><span className="dot" style={{ background: area.barColor }} aria-hidden="true" />{areaDisplayName(area, (name) => t("area.archivedSuffix", { name }))}</span> : null}
         <span>{t(`difficulty.${goal.difficulty}` as Parameters<typeof t>[0])}</span>
         <span className="stage-chip" data-stage={goal.stage}>
           {done ? <Medal size={14} aria-hidden="true" /> : null}

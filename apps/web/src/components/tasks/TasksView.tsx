@@ -4,6 +4,7 @@ import { ListTodo, Plus } from "lucide-react";
 import { useMemo, useRef, useState, type DragEvent, type FormEvent } from "react";
 import { runAction } from "@/client/run-action";
 import { t } from "@/i18n/fr";
+import { areaDisplayName, filterableAreas } from "@/lib/game-ui";
 import {
   DUE_GROUPS, TASK_DIFFICULTIES, TASK_STAGES, dueGroup, isRecent, sortTasks,
   type TaskDifficulty, type TaskStage,
@@ -39,6 +40,7 @@ export function TasksView({
   const [activeCol, setActiveCol] = useState(0);
   const boardRef = useRef<HTMLDivElement>(null);
 
+  const archivedName = (name: string) => t("area.archivedSuffix", { name });
   const areaMap = useMemo(() => new Map(areas.map((a) => [a.id, a])), [areas]);
   const areaNames = useMemo(() => Object.fromEntries(areas.map((a) => [a.id, a.name])), [areas]);
   const questNames = useMemo(() => new Map(quests.map((q) => [q.id, q.name])), [quests]);
@@ -123,7 +125,7 @@ export function TasksView({
               <label htmlFor="task-area-filter" className="sr-only">{t("task.filter.area")}</label>
               <select id="task-area-filter" value={areaFilter} onChange={(e) => setAreaFilter(e.target.value)}>
                 <option value="">{t("task.filter.allAreas")}</option>
-                {areas.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
+                {filterableAreas(areas, tasks).map((a) => <option key={a.id} value={a.id}>{areaDisplayName(a, archivedName)}</option>)}
                 <option value="none">{t("habit.form.noArea")}</option>
               </select>
             </div>

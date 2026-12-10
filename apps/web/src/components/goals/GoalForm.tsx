@@ -4,7 +4,7 @@ import { useId, useState, type FormEvent } from "react";
 import { runAction } from "@/client/run-action";
 import { t } from "@/i18n/fr";
 import { formatNumber } from "@/lib/format";
-import { DIFFICULTIES, difficultyPct, parseAmount, type Difficulty } from "@/lib/game-ui";
+import { areaDisplayName, selectableAreas, DIFFICULTIES, difficultyPct, parseAmount, type Difficulty } from "@/lib/game-ui";
 import { GOAL_CREATE_STAGES, defaultGoalExp, dueDay, previewGoal, type GoalKind, type GoalStage } from "@/lib/task-ui";
 import { createQuestAction, updateQuestAction } from "@/server/actions/quests";
 import { createSkillAction, updateSkillAction } from "@/server/actions/skills";
@@ -125,7 +125,7 @@ function GoalFormBody({ kind, goal, areas, onClose }: { kind: GoalKind; goal: Go
         <label htmlFor={ids.area}>{t("goal.form.area")}</label>
         <select id={ids.area} value={areaId} onChange={(e) => setAreaId(e.target.value)}>
           <option value="">{t("goal.form.noArea")}</option>
-          {areas.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
+          {selectableAreas(areas, goal?.lifeAreaId).map((a) => <option key={a.id} value={a.id}>{areaDisplayName(a, (name) => t("area.archivedSuffix", { name }))}</option>)}
         </select>
       </div>
       <div className="preview" aria-live="polite">

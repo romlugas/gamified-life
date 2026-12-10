@@ -14,6 +14,15 @@ scripts/check.sh  # typecheck, lint, test, build
 
 `scripts/check.sh` is the single check entry point. GitHub Actions (`.github/workflows/ci.yml`) runs it on every pull request into `develop`/`main` and on every push to them; no secrets, nothing is published.
 
+End-to-end tests (not part of `check.sh` or CI yet):
+
+```bash
+scripts/e2e.sh         # Playwright against a production build, fresh temporary database per run
+scripts/e2e-docker.sh  # builds the image, seeds data, restarts the container, checks the data persisted
+```
+
+`e2e.sh` needs the Playwright Chromium and its system libraries (`npx playwright install --with-deps chromium`, which includes `libnss3 libnspr4 libasound2`). `e2e-docker.sh` needs Docker and the same Chromium; both use temporary data, never `./data`.
+
 ## Run with Docker
 
 Requires Docker with the Compose plugin. The image is built from source (linux/amd64 and linux/arm64).

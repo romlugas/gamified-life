@@ -84,7 +84,11 @@ function HabitFormBody({
         <label htmlFor={ids.area}>{t("habit.form.area")}</label>
         <select id={ids.area} value={areaId} onChange={(e) => setAreaId(e.target.value)}>
           <option value="">{t("habit.form.noArea")}</option>
-          {areas.map((area) => <option key={area.id} value={area.id}>{area.name}</option>)}
+          {areas
+            .filter((area) => !area.archived || area.id === habit?.lifeAreaId)
+            .map((area) => (
+              <option key={area.id} value={area.id}>{area.archived ? t("area.archivedSuffix", { name: area.name }) : area.name}</option>
+            ))}
         </select>
       </div>
       <fieldset className="field field--set">

@@ -98,3 +98,62 @@ export function sortHabits<H extends { lifeAreaId: string | null; canExecute: bo
       a.name.localeCompare(b.name, "fr"),
   );
 }
+
+export interface GroupAreaRef {
+  id: string;
+  archived?: boolean;
+}
+
+export interface HabitGroup<A extends GroupAreaRef, H> {
+  key: string;
+  area: A | undefined;
+  items: H[];
+}
+
+/**
+ * Groups habits by Life Area. Order: active areas (in the given order), then archived areas,
+ * then the single "no area" group (key "none"). Habits keep their incoming order inside a group.
+ */
+export function groupHabitsByArea<A extends GroupAreaRef, H extends { lifeAreaId: string | null }>(
+  habits: readonly H[],
+  areas: readonly A[],
+): HabitGroup<A, H>[] {
+  const areaMap = new Map(areas.map((a) => [a.id, a]));
+  const groups: HabitGroup<A, H>[] = [];
+  for (const habit of habits) {
+    const key = habit.lifeAreaId && areaMap.has(habit.lifeAreaId) ? habit.lifeAreaId : "none";
+    let group = groups.find((g) => g.key === key);
+    if (!group) {
+      group = { key, area: key === "none" ? undefined : areaMap.get(key), items: [] };
+      groups.push(group);
+    }
+    group.items.push(habit);
+  }
+  const rank = (g: HabitGroup<A, H>) => (g.key === "none" ? 2 : g.area?.archived ? 1 : 0);
+  return groups.sort((a, b) => rank(a) - rank(b));
+}
+
+export interface LabelAreaRef {
+  name: string;
+  archived?: boolean;
+}
+
+/** Display name of a Life Area; archived ones carry the "(archivé)" mark. */
+export function areaDisplayName(area: LabelAreaRef, suffix: (name: string) => string): string {
+  return area.archived ? suffix(area.name) : area.name;
+}
+
+/** Areas for an item's form select: active ones, plus the item's own area when archived. */
+export function selectableAreas<A extends GroupAreaRef>(areas: readonly A[], currentAreaId: string | null | undefined): A[] {
+  return areas.filter((a) => !a.archived || a.id === currentAreaId);
+}
+
+/** Areas for a filter select: active ones, plus archived ones that still own at least one item. */
+export function filterableAreas<A extends GroupAreaRef>(areas: readonly A[], items: readonly { lifeAreaId: string | null }[]): A[] {
+  return areas.filter((a) => !a.archived || items.some((i) => i.lifeAreaId === a.id));
+}
+
+/** A filter value may pre-select an area for a new item only if that area is active. */
+export function defaultAreaFromFilter(areas: readonly GroupAreaRef[], filter: string): string | null {
+  return areas.some((a) => a.id === filter && !a.archived) ? filter : null;
+}
