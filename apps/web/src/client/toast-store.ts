@@ -8,6 +8,7 @@ export interface ToastItem extends ToastSpec {
 /** At most this many toasts are shown; older ones collapse into "+N". */
 export const MAX_VISIBLE = 3;
 
+const EMPTY: readonly ToastItem[] = Object.freeze([]);
 let items: ToastItem[] = [];
 let nextId = 1;
 const listeners = new Set<() => void>();
@@ -18,7 +19,7 @@ function emit() {
 
 export const toastStore = {
   getSnapshot: (): readonly ToastItem[] => items,
-  getServerSnapshot: (): readonly ToastItem[] => [],
+  getServerSnapshot: (): readonly ToastItem[] => EMPTY,
   subscribe(listener: () => void): () => void {
     listeners.add(listener);
     return () => listeners.delete(listener);

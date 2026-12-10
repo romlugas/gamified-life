@@ -131,8 +131,8 @@ export function eventsToToasts(
           icon: "flame",
           title:
             event.kind === "habit" && habit
-              ? t("toast.streak.habit", { n: event.streak, habit })
-              : t("toast.streak.login", { n: event.streak }),
+              ? plural(event.streak, "toast.streak.habit.one", "toast.streak.habit.other", { n: event.streak, habit })
+              : plural(event.streak, "toast.streak.login.one", "toast.streak.login.other", { n: event.streak }),
           detail: event.bonusPct > 0 ? t("toast.streak.bonus", { pct: event.bonusPct }) : undefined,
           durationMs: NORMAL_MS,
         });
@@ -145,11 +145,11 @@ export function eventsToToasts(
           icon: "triangle-alert",
           title:
             event.kind === "habit"
-              ? t("toast.streakLost.habit", {
+              ? plural(event.previous, "toast.streakLost.habit.one", "toast.streakLost.habit.other", {
                   habit: habit ?? t("toast.streakLost.habitFallback"),
                   n: event.previous,
                 })
-              : t("toast.streakLost.login", { n: event.previous }),
+              : plural(event.previous, "toast.streakLost.login.one", "toast.streakLost.login.other", { n: event.previous }),
           durationMs: NORMAL_MS,
         });
         break;
