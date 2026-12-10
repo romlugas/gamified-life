@@ -1,5 +1,7 @@
 # 3D art direction: dashboard scene and 3D Marketplace
 
+> **Replaced in 1.1.0** by [illustration-direction.md](illustration-direction.md) and [rpg-screens.md](rpg-screens.md) ([ADR 0003](../adr/0003-illustrations.md)). This document stays valid for the 3D that is still in the app until the 1.1.0 integration step removes it.
+
 - Ticket: ROM-192 (M1). For: Frontend (M3: scene, effects, themes, 2D fallback, 3D Marketplace).
 - Technical frame: ADR 0001, D7 (react-three-fiber/drei, `next/dynamic` without SSR, 2D fallback, glTF + meshopt, KTX2 above 256 px, decoders in `public/decoders`, ≤ 500 KB per model, ≤ 3 MB of 3D assets, `dpr` ≤ 1.5 and 1 on mobile, 30 FPS cap on mobile, shadows off on mobile).
 - Palette: the `scene.*` keys of each theme in [`tokens.json`](tokens.json). The scene never hard-codes a colour, except the user's `barColor` and the avatar colours.

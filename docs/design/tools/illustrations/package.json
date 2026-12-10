@@ -1,0 +1,12 @@
+{
+  "name": "gamified-life-illustration-export",
+  "private": true,
+  "description": "PNG master -> WebP export for the 1.1.0 illustrations (ROM-228, ADR 0003 D6-D8). Designer tool, not part of the app.",
+  "type": "module",
+  "scripts": {
+    "export": "node export.mjs"
+  },
+  "devDependencies": {
+    "sharp": "0.35.6"
+  }
+}
