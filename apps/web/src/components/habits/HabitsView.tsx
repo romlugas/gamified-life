@@ -187,7 +187,7 @@ export function HabitsView({ habits, areas }: { habits: HabitDto[]; areas: AreaR
         <Plus size={24} aria-hidden="true" />
       </button>
 
-      <HabitForm open={formOpen} habit={editing} areas={activeAreas} defaultAreaId={areaFilter && areaFilter !== "none" ? areaFilter : null} onClose={() => setFormOpen(false)} />
+      <HabitForm open={formOpen} habit={editing} areas={areas} defaultAreaId={activeAreas.some((a) => a.id === areaFilter) ? areaFilter : null} onClose={() => setFormOpen(false)} />
       <ConfirmDialog
         open={deleting !== null}
         title={t("habit.delete.title")}
