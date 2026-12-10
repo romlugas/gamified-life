@@ -8,13 +8,13 @@ export const dynamic = "force-dynamic";
 export default async function QuestsPage() {
   await requireSession();
   const ctx = createContext(getDb());
-  const [goals, tasks, areas] = await Promise.all([listQuests(ctx), listTasks(ctx), listAreas(ctx, { includeArchived: false })]);
+  const [goals, tasks, areas] = await Promise.all([listQuests(ctx), listTasks(ctx), listAreas(ctx, { includeArchived: true })]);
   return (
     <GoalsView
       kind="quest"
       goals={goals}
       tasks={tasks}
-      areas={areas.map((a) => ({ id: a.id, name: a.name, barColor: a.barColor }))}
+      areas={areas.map((a) => ({ id: a.id, name: a.name, barColor: a.barColor, archived: a.archived }))}
       today={today(ctx)}
     />
   );

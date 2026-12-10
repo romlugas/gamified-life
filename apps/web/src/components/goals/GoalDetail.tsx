@@ -4,6 +4,7 @@ import { Plus } from "lucide-react";
 import { useId, useState, type FormEvent } from "react";
 import { runAction } from "@/client/run-action";
 import { t } from "@/i18n/fr";
+import { areaDisplayName } from "@/lib/game-ui";
 import { formatDay, formatNumber } from "@/lib/format";
 import { GOAL_STAGES, type GoalKind, type GoalStage } from "@/lib/task-ui";
 import { createTaskAction } from "@/server/actions/tasks";
@@ -66,7 +67,7 @@ function Body({
         </select>
       </div>
       <p className="task__meta">
-        {area ? <span className="task__area"><span className="dot" style={{ background: area.barColor }} aria-hidden="true" />{area.name}</span> : null}
+        {area ? <span className="task__area"><span className="dot" style={{ background: area.barColor }} aria-hidden="true" />{areaDisplayName(area, (name) => t("area.archivedSuffix", { name }))}</span> : null}
         <span>{t(`difficulty.${goal.difficulty}` as Parameters<typeof t>[0])}</span>
         <span>{formatNumber(goal.exp)} EXP</span>
         <GoalDeadline goal={goal} today={today} />
