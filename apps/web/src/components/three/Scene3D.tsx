@@ -3,14 +3,18 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  AnimationMixer, BackSide, BufferAttribute, Color, DoubleSide, Group, IcosahedronGeometry, Mesh, MeshBasicMaterial, MeshStandardMaterial,
-  type Material, type Object3D,
+  AnimationMixer, BackSide, LoopOnce, BufferAttribute, Color, DoubleSide, Group, IcosahedronGeometry, Mesh, MeshBasicMaterial, MeshStandardMaterial,
+  type AnimationClip, type Material, type Object3D,
 } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import type { DashboardDto } from "@/server/services/player";
+import { EFFECT_MS, flameHeight, flameMaxed } from "./effects";
+import { FxState, phase } from "./fx-state";
 import { areaPositions, crystalScale, seededRandom, shardCount } from "./layout";
-import { watchPalette, type Palette } from "./palette";
+import { tweenPalette, watchPalette, type Palette } from "./palette";
+import { SceneEffects } from "./SceneEffects";
+import { useSceneEffects } from "./use-scene-effects";
 import { avatarTierGroup, renderBudget } from "./scene-mode";
 
 interface Props {
@@ -23,7 +27,21 @@ interface Props {
 export default function Scene3D({ dashboard, reducedMotion, mobile }: Props) {
   const budget = renderBudget(mobile);
   const [palette, setPalette] = useState<Palette | null>(null);
-  useEffect(() => watchPalette(setPalette), []);
+  const [fx] = useState(() => new FxState());
+  useSceneEffects((effects) => fx.push(effects));
+  const current = useRef<Palette | null>(null);
+  // Theme switch: crossfade over 400 ms, instant with reduced motion (design section 7).
+  useEffect(() => {
+    let cancel = () => {};
+    const unwatch = watchPalette((next) => {
+      cancel();
+      cancel = tweenPalette(() => current.current ?? next, next, current.current && !reducedMotion ? 400 : 0, (p) => {
+        current.current = p;
+        setPalette(p);
+      });
+    });
+    return () => { cancel(); unwatch(); };
+  }, [reducedMotion]);
   if (!palette) return <div className="scene3d" aria-hidden="true" />;
   return (
     <div className="scene3d" aria-hidden="true">
@@ -34,7 +52,7 @@ export default function Scene3D({ dashboard, reducedMotion, mobile }: Props) {
         camera={{ position: [0, 4.2, 9], fov: 40 }}
         gl={{ antialias: !mobile, powerPreference: "low-power" }}
       >
-        <World dashboard={dashboard} palette={palette} reducedMotion={reducedMotion} />
+        <World dashboard={dashboard} palette={palette} reducedMotion={reducedMotion} fx={fx} fps={budget.fps} />
         <Pacer fps={budget.fps} animate={!reducedMotion} />
       </Canvas>
     </div>
@@ -67,7 +85,7 @@ function Pacer({ fps, animate }: { fps: number; animate: boolean }) {
   return null;
 }
 
-function World({ dashboard, palette, reducedMotion }: { dashboard: DashboardDto; palette: Palette; reducedMotion: boolean }) {
+function World({ dashboard, palette, reducedMotion, fx, fps }: { dashboard: DashboardDto; palette: Palette; reducedMotion: boolean; fx: FxState; fps: number }) {
   const invalidate = useThree((s) => s.invalidate);
   useEffect(() => invalidate(), [palette, invalidate]);
   const rig = useRef<Group>(null);
@@ -87,12 +105,19 @@ function World({ dashboard, palette, reducedMotion }: { dashboard: DashboardDto;
       <Sky palette={palette} />
       <group ref={rig}>
         <Island palette={palette} radius={2.2} position={[0, 0, 0]} />
-        <Avatar dashboard={dashboard} palette={palette} reducedMotion={reducedMotion} />
-        <Brazier streak={dashboard.login.streak} palette={palette} />
+        <Avatar dashboard={dashboard} palette={palette} reducedMotion={reducedMotion} fx={fx} />
+        <Brazier streak={dashboard.login.streak} palette={palette} fx={fx} reducedMotion={reducedMotion} />
         <GoldPile gold={dashboard.gold} palette={palette} />
         {dashboard.areas.slice(0, positions.length).map((area, i) => (
-          <AreaCrystal key={area.id} area={area} position={positions[i]!} palette={palette} />
+          <AreaCrystal key={area.id} area={area} position={positions[i]!} palette={palette} fx={fx} reducedMotion={reducedMotion} />
         ))}
+        <SceneEffects
+          fx={fx}
+          palette={palette}
+          reducedMotion={reducedMotion}
+          fps={fps}
+          areas={dashboard.areas.slice(0, positions.length).map((a, i) => ({ id: a.id, position: positions[i]!, color: a.barColor }))}
+        />
       </group>
     </>
   );
@@ -133,9 +158,12 @@ function Island({ palette, radius, position }: { palette: Palette; radius: numbe
 
 const gltfLoader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 
-function Avatar({ dashboard, palette, reducedMotion }: { dashboard: DashboardDto; palette: Palette; reducedMotion: boolean }) {
+function Avatar({ dashboard, palette, reducedMotion, fx }: { dashboard: DashboardDto; palette: Palette; reducedMotion: boolean; fx: FxState }) {
   const [model, setModel] = useState<Object3D | null>(null);
   const mixer = useRef<AnimationMixer | null>(null);
+  const clips = useRef<AnimationClip[]>([]);
+  const seen = useRef({ level: -Infinity, rank: -Infinity });
+  const holder = useRef<Group>(null);
   const group = avatarTierGroup(dashboard.player.rank.tier);
   const { primaryColor, secondaryColor } = dashboard.avatar;
 
@@ -147,6 +175,7 @@ function Avatar({ dashboard, palette, reducedMotion }: { dashboard: DashboardDto
       (gltf) => {
         if (cancelled) return;
         loaded = gltf.scene;
+        clips.current = gltf.animations;
         const clip = gltf.animations.find((a) => a.name === "idle");
         if (clip) {
           mixer.current = new AnimationMixer(gltf.scene);
@@ -185,30 +214,69 @@ function Avatar({ dashboard, palette, reducedMotion }: { dashboard: DashboardDto
     });
   }, [model, primaryColor, secondaryColor, palette]);
 
-  useFrame((_, delta) => mixer.current?.update(delta));
-  return model ? <primitive object={model} position={[0, 0, 0]} /> : null;
+  useFrame((_, delta) => {
+    mixer.current?.update(delta);
+    if (reducedMotion) return;
+    // `cheer` on a player level-up, `rank-up` on a rank change (both play once, then `idle` resumes).
+    for (const [key, at, name] of [["level", fx.playerLevelAt, "cheer"], ["rank", fx.rankAt, "rank-up"]] as const) {
+      if (at === seen.current[key]) continue;
+      seen.current[key] = at;
+      const clip = clips.current.find((c) => c.name === name);
+      if (clip && mixer.current && model) mixer.current.clipAction(clip, model).reset().setLoop(LoopOnce, 1).play();
+    }
+    // The model rises and settles during a rank-up, and swaps tier behind the flash.
+    const rank = phase(fx.rankAt, EFFECT_MS["rank-up"]);
+    if (holder.current) holder.current.position.y = rank === null ? 0 : Math.sin(rank * Math.PI) * 0.4;
+  });
+  return <group ref={holder}>{model ? <primitive object={model} position={[0, 0, 0]} /> : null}</group>;
 }
 
-function Brazier({ streak, palette }: { streak: number; palette: Palette }) {
-  const height = streak <= 0 ? 0 : streak < 3 ? 0.25 : streak < 7 ? 0.45 : 0.7;
+function Brazier({ streak, palette, fx, reducedMotion }: { streak: number; palette: Palette; fx: FxState; reducedMotion: boolean }) {
+  const target = flameHeight(streak);
+  const maxed = flameMaxed(streak);
+  const flame = useRef<Group>(null);
+  const shown = useRef(target);
+  const FULL = 0.7;
+
+  useFrame((_, delta) => {
+    if (!flame.current) return;
+    // Settle at the new size (1 s to shrink out after a lost streak, 0.25 s otherwise); flare x1.4 for 0.5 s.
+    const speed = target === 0 ? 1 / 1.0 : 1 / 0.25;
+    shown.current = reducedMotion ? target : shown.current + Math.sign(target - shown.current) * Math.min(Math.abs(target - shown.current), delta * speed * FULL);
+    const flare = reducedMotion ? null : phase(fx.flareAt, EFFECT_MS["streak-flare"]);
+    const k = shown.current / FULL * (flare === null ? 1 : 1 + 0.4 * Math.sin(flare * Math.PI));
+    flame.current.visible = shown.current > 0.001;
+    flame.current.scale.set(Math.max(k, 0.01) ** 0.5, Math.max(k, 0.01), Math.max(k, 0.01) ** 0.5);
+  });
+
   return (
     <group position={[1.1, 0, 0.6]}>
       <mesh position={[0, 0.2, 0]}>
         <cylinderGeometry args={[0.22, 0.14, 0.4, 6]} />
         <meshStandardMaterial color={palette["ground-edge"]} flatShading />
       </mesh>
-      {height > 0 ? (
-        <>
-          <mesh position={[0, 0.4 + height / 2, 0]}>
-            <coneGeometry args={[0.16, height, 5]} />
-            <meshStandardMaterial color={palette.flame} emissive={palette.flame} emissiveIntensity={1.2} flatShading />
-          </mesh>
-          <mesh position={[0, 0.4 + height * 0.35, 0]}>
-            <coneGeometry args={[0.08, height * 0.7, 5]} />
-            <meshStandardMaterial color={palette["flame-core"]} emissive={palette["flame-core"]} emissiveIntensity={1.5} flatShading />
-          </mesh>
-        </>
-      ) : null}
+      <group ref={flame} position={[0, 0.4, 0]} visible={target > 0}>
+        <mesh position={[0, FULL / 2, 0]}>
+          <coneGeometry args={[0.16, FULL, 5]} />
+          <meshStandardMaterial color={palette.flame} emissive={palette.flame} emissiveIntensity={1.2} flatShading />
+        </mesh>
+        <mesh position={[0, FULL * 0.35, 0]}>
+          <coneGeometry args={[0.08, FULL * 0.7, 5]} />
+          <meshStandardMaterial color={palette["flame-core"]} emissive={palette["flame-core"]} emissiveIntensity={1.5} flatShading />
+        </mesh>
+        {maxed ? (
+          <>
+            <mesh position={[0, FULL * 0.25, 0]}>
+              <coneGeometry args={[0.05, FULL * 0.5, 5]} />
+              <meshBasicMaterial color={palette["flame-core"]} toneMapped={false} />
+            </mesh>
+            <mesh position={[0, -0.38, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+              <ringGeometry args={[0.3, 0.42, 24]} />
+              <meshBasicMaterial color={palette.flame} transparent opacity={0.45} side={DoubleSide} />
+            </mesh>
+          </>
+        ) : null}
+      </group>
     </group>
   );
 }
@@ -228,9 +296,12 @@ function GoldPile({ gold, palette }: { gold: number; palette: Palette }) {
   );
 }
 
-type AreaProps = { area: DashboardDto["areas"][number]; position: [number, number]; palette: Palette };
+type AreaProps = { area: DashboardDto["areas"][number]; position: [number, number]; palette: Palette; fx: FxState; reducedMotion: boolean };
 
-function AreaCrystal({ area, position, palette }: AreaProps) {
+function AreaCrystal({ area, position, palette, fx, reducedMotion }: AreaProps) {
+  const crystal = useRef<Group>(null);
+  const fill = useRef<Mesh>(null);
+  const shownProgress = useRef(area.progress);
   const scale = crystalScale(area.level);
   const shards = shardCount(area.level);
   const random = useMemo(() => seededRandom(area.id), [area.id]);
@@ -239,6 +310,22 @@ function AreaCrystal({ area, position, palette }: AreaProps) {
   const glow = useMemo(() => palette["crystal-glow"].clone().lerp(bar, 0.3), [palette, bar]);
   const islandR = 0.9 * scale * 1.1;
   const arc = Math.max(area.progress, 0.001) * Math.PI * 2;
+  const height = 0.9 * scale * shape.squash;
+
+  useFrame((_, delta) => {
+    // EXP gauge: the core fills towards the new progress; a level-up pulses x1.25 then settles (design 5.1).
+    const diff = area.progress - shownProgress.current;
+    shownProgress.current = reducedMotion || diff < 0 && Math.abs(diff) > 0.5 ? area.progress : shownProgress.current + Math.sign(diff) * Math.min(Math.abs(diff), delta * 0.8);
+    const p = Math.max(shownProgress.current, 0.05);
+    if (fill.current) {
+      fill.current.scale.y = height * p;
+      fill.current.position.y = -height * (1 - shownProgress.current) * 0.5;
+    }
+    const pulse = reducedMotion ? null : phase(fx.areaLevelAt.get(area.id) ?? -Infinity, EFFECT_MS["area-level-up"]);
+    const exp = reducedMotion ? null : phase(fx.expAt.get(area.id) ?? -Infinity, EFFECT_MS.exp);
+    const k = 1 + (pulse === null ? 0 : 0.25 * Math.sin(pulse * Math.PI)) + (exp === null ? 0 : 0.06 * Math.sin(exp * Math.PI));
+    crystal.current?.scale.setScalar(k);
+  });
   return (
     <group position={[position[0], 0, position[1]]}>
       <Island palette={palette} radius={islandR} position={[0, 0, 0]} />
@@ -250,13 +337,13 @@ function AreaCrystal({ area, position, palette }: AreaProps) {
         <ringGeometry args={[islandR * 0.92, islandR * 1.08, 32, 1, 0, arc]} />
         <meshBasicMaterial color={bar} side={DoubleSide} />
       </mesh>
-      <group position={[0, 0.9 * scale * shape.squash + 0.2, 0]} rotation={[0, shape.twist, 0]}>
+      <group ref={crystal} position={[0, 0.9 * scale * shape.squash + 0.2, 0]} rotation={[0, shape.twist, 0]}>
         <mesh scale={[0.5 * scale, 0.9 * scale * shape.squash, 0.5 * scale]}>
           <octahedronGeometry args={[1, 0]} />
           <meshStandardMaterial color={bar} emissive={glow} emissiveIntensity={0.15} flatShading transparent opacity={0.85} />
         </mesh>
         {/* Fills from the bottom with the EXP progress. */}
-        <mesh position={[0, -0.9 * scale * shape.squash * (1 - area.progress) * 0.5, 0]} scale={[0.34 * scale, 0.9 * scale * shape.squash * Math.max(area.progress, 0.05), 0.34 * scale]}>
+        <mesh ref={fill} position={[0, -height * (1 - area.progress) * 0.5, 0]} scale={[0.34 * scale, height * Math.max(area.progress, 0.05), 0.34 * scale]}>
           <octahedronGeometry args={[1, 0]} />
           <meshStandardMaterial color={palette["crystal-core"]} emissive={palette["crystal-core"]} emissiveIntensity={1.1} flatShading />
         </mesh>
