@@ -15,7 +15,7 @@ import {
   type Tx,
 } from "./context";
 import { ServiceError } from "./errors";
-import { recordEarn, reverseTransaction, type LedgerSnapshot } from "./ledger";
+import { paidRewards, recordEarn, reverseTransaction, type LedgerSnapshot } from "./ledger";
 import { assertLinksExist, iso } from "./links";
 import { ERROR_MESSAGES, type NotificationKind } from "./messages";
 import {
@@ -129,6 +129,11 @@ export interface GoalDto {
   progress: number;
   /** What completing it gives (or gave, with today's settings). */
   reward: Reward;
+  /**
+   * What the completion transaction actually paid (the amounts a reopen takes back), whatever the
+   * goal or the settings say today. Null unless the goal is `COMPLETED`.
+   */
+  earned: Reward | null;
   createdAt: string;
   [field: string]: unknown;
 }
@@ -167,7 +172,20 @@ export function createGoalService(spec: GoalSpec) {
     return counts;
   }
 
-  function toDto(row: RawGoal, counts: TaskCounts | undefined, config: EngineConfig): GoalDto {
+  /** The reward paid for each completed goal of `rows`, in one query. */
+  function earnedOf(db: Db, rows: RawGoal[]): Promise<Map<string, Reward>> {
+    return paidRewards(
+      db,
+      rows.filter((r) => r.stage === "COMPLETED").map((r) => r.completionTransactionId),
+    );
+  }
+
+  function toDto(
+    row: RawGoal,
+    counts: TaskCounts | undefined,
+    config: EngineConfig,
+    paid: Map<string, Reward>,
+  ): GoalDto {
     const { total, completed } = counts ?? { total: 0, completed: 0 };
     const exp = row[spec.expField] as number;
     return {
@@ -184,6 +202,10 @@ export function createGoalService(spec: GoalSpec) {
       completedTaskCount: completed,
       progress: total === 0 ? 0 : completed / total,
       reward: spec.reward({ difficulty: row.difficulty, exp }, config),
+      earned:
+        row.stage === "COMPLETED" && row.completionTransactionId
+          ? (paid.get(row.completionTransactionId) ?? null)
+          : null,
       createdAt: row.createdAt.toISOString(),
     };
   }
@@ -200,7 +222,7 @@ export function createGoalService(spec: GoalSpec) {
       loadEngineConfig(db),
       taskCounts(db, [id]),
     ]);
-    return toDto(row, counts.get(id), config);
+    return toDto(row, counts.get(id), config, await earnedOf(db, [row]));
   }
 
   async function list(ctx: ServiceContext): Promise<GoalDto[]> {
@@ -212,7 +234,8 @@ export function createGoalService(spec: GoalSpec) {
       ctx.db,
       rows.map((r) => r.id),
     );
-    return rows.map((row) => toDto(row, counts.get(row.id), config));
+    const paid = await earnedOf(ctx.db, rows);
+    return rows.map((row) => toDto(row, counts.get(row.id), config, paid));
   }
 
   async function get(ctx: ServiceContext, id: string): Promise<GoalDto> {

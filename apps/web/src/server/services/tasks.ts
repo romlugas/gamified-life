@@ -9,7 +9,7 @@ import {
   type Tx,
 } from "./context";
 import { ServiceError } from "./errors";
-import { recordEarn, reverseTransaction, type LedgerSnapshot } from "./ledger";
+import { paidRewards, recordEarn, reverseTransaction, type LedgerSnapshot } from "./ledger";
 import { assertLinksExist, iso } from "./links";
 import { ERROR_MESSAGES } from "./messages";
 import {
@@ -70,10 +70,15 @@ export interface TaskDto {
   subTasksDone: number;
   /** What completing the task gives (or gave, with today's settings). */
   reward: Reward;
+  /**
+   * What the completion transaction actually paid (the amounts a reopen takes back), whatever the
+   * task or the settings say today. Null unless the task is `COMPLETED`.
+   */
+  earned: Reward | null;
   createdAt: string;
 }
 
-function toDto(task: TaskRow, config: EngineConfig): TaskDto {
+function toDto(task: TaskRow, config: EngineConfig, earned: Reward | null = null): TaskDto {
   return {
     id: task.id,
     title: task.title,
@@ -96,8 +101,21 @@ function toDto(task: TaskRow, config: EngineConfig): TaskDto {
     subTaskCount: task.subTasks.length,
     subTasksDone: task.subTasks.filter((s) => s.done).length,
     reward: taskReward({ difficulty: task.difficulty, taskExp: task.taskExp }, config),
+    earned: task.stage === "COMPLETED" ? earned : null,
     createdAt: task.createdAt.toISOString(),
   };
+}
+
+/** The reward paid for each completed task of `tasks`, in one query. */
+async function earnedOf(db: Db, tasks: TaskRow[]): Promise<Map<string, Reward>> {
+  return paidRewards(
+    db,
+    tasks.filter((t) => t.stage === "COMPLETED").map((t) => t.completionTransactionId),
+  );
+}
+
+function earnedFor(task: TaskRow, paid: Map<string, Reward>): Reward | null {
+  return task.completionTransactionId ? (paid.get(task.completionTransactionId) ?? null) : null;
 }
 
 async function findTask(db: Db, id: string): Promise<TaskRow> {
@@ -108,7 +126,7 @@ async function findTask(db: Db, id: string): Promise<TaskRow> {
 
 async function taskDto(db: Db, id: string): Promise<TaskDto> {
   const [task, config] = await Promise.all([findTask(db, id), loadEngineConfig(db)]);
-  return toDto(task, config);
+  return toDto(task, config, earnedFor(task, await earnedOf(db, [task])));
 }
 
 /**
@@ -131,7 +149,8 @@ export async function listTasks(
       orderBy: [{ createdAt: "asc" }, { id: "asc" }],
     }),
   ]);
-  return tasks.map((task) => toDto(task, config));
+  const paid = await earnedOf(ctx.db, tasks);
+  return tasks.map((task) => toDto(task, config, earnedFor(task, paid)));
 }
 
 export async function getTask(ctx: ServiceContext, id: string): Promise<TaskDto> {

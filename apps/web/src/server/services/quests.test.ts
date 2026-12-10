@@ -16,6 +16,7 @@ import {
 import {
   createSkill,
   deleteSkill,
+  getSkill,
   listSkills,
   masterSkill,
   reopenSkill,
@@ -212,5 +213,30 @@ describe("skills", () => {
     await expectCode(setSkillStage(ctx(), { id: "nope", stage: "QUEUED" }), "NOT_FOUND");
     await deleteSkill(ctx(), skill.id);
     expect(await listSkills(ctx())).toEqual([]);
+  });
+});
+
+describe("earned (the paid reward)", () => {
+  it("keeps what a quest paid after an edit, and is null unless completed", async () => {
+    const quest = (await createQuest(ctx(), { title: "Q" })).data;
+    expect(quest.earned).toBeNull();
+    const done = (await completeQuest(ctx(), quest.id)).data;
+    expect(done.quest.earned).toEqual({ exp: 500, gold: 50, statPoints: 5 });
+    const edited = (await updateQuest(ctx(), quest.id, { questExp: 100 })).data;
+    expect(edited.reward.exp).toBe(100);
+    expect(edited.earned).toEqual({ exp: 500, gold: 50, statPoints: 5 });
+    expect((await listQuests(ctx()))[0]?.earned).toEqual({ exp: 500, gold: 50, statPoints: 5 });
+    expect((await reopenQuest(ctx(), { id: quest.id })).data.quest.earned).toBeNull();
+  });
+
+  it("keeps what a skill paid after an edit, and is null unless mastered", async () => {
+    const skill = (await createSkill(ctx(), { title: "Piano" })).data;
+    expect(skill.earned).toBeNull();
+    const done = (await masterSkill(ctx(), skill.id)).data;
+    const paid = done.skill.earned;
+    expect(paid).toEqual(done.reward);
+    await updateSkill(ctx(), skill.id, { skillExp: 7 });
+    expect((await getSkill(ctx(), skill.id)).earned).toEqual(paid);
+    expect((await listSkills(ctx()))[0]?.earned).toEqual(paid);
   });
 });

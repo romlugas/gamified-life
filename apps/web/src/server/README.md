@@ -163,7 +163,8 @@ TaskDto = {
   completedAt: string | null,
   lifeAreaId, questId, skillId, customRewardId,   // each string | null; customRewardId pays nothing (informational)
   subTasks: Array<{ id, title, done, sortOrder }>, subTaskCount, subTasksDone,
-  reward: Reward,               // what completing it gives (preview)
+  reward: Reward,               // what completing it gives (preview, today's task and settings)
+  earned: Reward | null,        // what the completion transaction paid (= what a reopen takes back); null unless COMPLETED
   createdAt,
 };
 
@@ -172,7 +173,9 @@ QuestDto = {
   stage: "CAPTURE" | "QUEUED" | "ADVANCING" | "COMPLETED",
   difficulty: "EASY" | "NORMAL" | "HARD" | "GOD_MODE", questExp, lifeAreaId, completedAt: string | null,
   taskCount, completedTaskCount, progress,   // progress = completedTaskCount / taskCount, 0 when no task; 0 <= progress <= 1
-  reward: Reward, createdAt,
+  reward: Reward,               // preview, today's quest and settings
+  earned: Reward | null,        // what the completion transaction paid (= what a reopen takes back); null unless COMPLETED
+  createdAt,
 };
 SkillDto = QuestDto with `skillExp` instead of `questExp` and `masteredAt` instead of `completedAt`;
 

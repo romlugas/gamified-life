@@ -244,6 +244,25 @@ export async function recordSpend(
 }
 
 /**
+ * What the given completion transactions paid, by transaction id: one query for any number of
+ * rows. Null ids are ignored; an id with no row is absent from the map.
+ */
+export async function paidRewards(
+  db: Db,
+  transactionIds: Array<string | null>,
+): Promise<Map<string, Reward>> {
+  const ids = [...new Set(transactionIds.filter((id): id is string => id !== null))];
+  const paid = new Map<string, Reward>();
+  if (ids.length === 0) return paid;
+  const rows = await db.transaction.findMany({
+    where: { id: { in: ids } },
+    select: { id: true, exp: true, gold: true, statPoints: true },
+  });
+  for (const { id, ...reward } of rows) paid.set(id, reward);
+  return paid;
+}
+
+/**
  * Reverses a ledger row (undo, reopen): writes one row with the exact opposite amounts and
  * `reversalOfId` set, applies the opposite to the cached totals and writes one notification.
  * Nothing is recomputed and no level event is produced (spec §7). The reversal keeps the
