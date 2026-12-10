@@ -25,7 +25,7 @@ docker compose ps              # STATUS becomes "healthy" after a few seconds
 
 Open `http://localhost:3000/setup` to create the account. Stop with `docker compose down`; the data stays.
 
-**Data**: the SQLite database lives in `./data` next to `docker-compose.yml` (mounted on `/data`). Back it up by copying that folder. The container refuses to start, with a clear log, if `/data` is not writable.
+**Data**: the SQLite database lives in `./data` next to `docker-compose.yml` (mounted on `/data`). Back it up by copying that folder. The container refuses to start, with a clear log, if `/data` or an existing database file in it is not writable.
 
 **Environment variables** (set them in your shell or a `.env` file next to `docker-compose.yml`, or edit `docker-compose.yml`):
 
@@ -36,7 +36,7 @@ Open `http://localhost:3000/setup` to create the account. Stop with `docker comp
 | `DAY_START_HOUR` | `0` (commented)     | Hour the game day starts; `4` makes actions before 04:00 count for the previous day. |
 | `RESET_AUTH`     | `false` (commented) | See "Password reset" below.                                                          |
 
-**Synology / NAS permissions**: the container runs as the non-root user `node` (uid 1000). If `./data` belongs to another user, either `chown 1000:1000 data` or uncomment `user: "UID:GID"` in `docker-compose.yml` with the owner of the folder (`id <user>` over SSH), then `docker compose up -d`.
+**Synology / NAS permissions**: the container runs as the non-root user `node` (uid 1000). If `./data` belongs to another user, either `chown -R 1000:1000 data` or uncomment `user: "UID:GID"` in `docker-compose.yml` with the owner of the folder and its files (`id <user>` over SSH, or the uid:gid printed in the error log), then `docker compose up -d`.
 
 **Reverse proxy**: pass `X-Forwarded-Proto` (for the Secure cookie) and `X-Forwarded-For`, and keep the original `Host` header (otherwise Server Actions reject the Origin).
 
