@@ -216,6 +216,7 @@ export const fr = {
   "habit.bonus": "+{pct} %",
   "habit.doneCount": "{n} fois aujourd'hui",
   "habit.menu": "Actions pour {name}",
+  "area.archivedSuffix": "{name} (archivé)",
   "habit.noArea": "Sans domaine",
   "habit.archived": "Habitudes archivées ({n})",
   "habit.todayProgress": "Aujourd'hui · {done} sur {total} faites",
