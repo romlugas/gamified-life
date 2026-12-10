@@ -233,3 +233,37 @@
 .scene3d { min-height: 220px; height: 220px; border-radius: var(--shape-radius-lg); overflow: hidden; background: var(--scene-sky-bottom); touch-action: pan-y; }
 .scene3d canvas { display: block; touch-action: pan-y; }
 @media (min-width: 768px) { .scene3d { height: 360px; } }
+
+/* 2D equivalents of the 3D effects (ROM-203). `key` on the element restarts the animation. */
+.scene__avatar, .scene__rings li, .scene__gold, .scene__streak { position: relative; border-radius: var(--shape-radius-md); }
+.scene__avatar[data-fx="level-up"] > svg { animation: fx-pulse 1.2s var(--easing-emphasized, ease-out); }
+.scene__avatar[data-rank-fx] > svg { animation: fx-pulse 2.4s var(--easing-emphasized, ease-out); }
+.scene__rings li[data-fx="level-up"] > svg { animation: fx-pulse 1s var(--easing-emphasized, ease-out); }
+.scene__rings li[data-fx="exp"] > svg { animation: fx-glow 0.8s ease-out; }
+.scene__gold[data-fx="gold"] { animation: fx-glow 0.9s ease-out; }
+.scene__streak[data-fx="flare"] svg { animation: fx-pulse 0.5s ease-out; }
+.scene__streak[data-fx="lost"] svg { animation: fx-fade 1s ease-out reverse; }
+.scene__streak svg { color: var(--scene-flame); }
+.scene__streak[data-flame="0"] svg { color: var(--color-text-muted); }
+.scene__streak[data-flame="1"] svg { width: 16px; height: 16px; opacity: 0.8; }
+.scene__streak[data-flame="2"] svg { width: 18px; height: 18px; }
+.scene__streak[data-flame="3"] svg { width: 20px; height: 20px; filter: drop-shadow(0 0 3px var(--scene-flame)); }
+.scene__streak[data-flame="4"] svg { width: 22px; height: 22px; color: var(--scene-flame-core); filter: drop-shadow(0 0 6px var(--scene-flame)); }
+.scene [data-fx] { --fx-color: var(--scene-burst); }
+.fx-float { position: absolute; top: -4px; left: 50%; translate: -50% 0; font-weight: 700; color: var(--color-text); pointer-events: none; animation: fx-float 0.9s ease-out forwards; }
+@keyframes fx-pulse { 0% { transform: scale(1); box-shadow: 0 0 0 0 var(--fx-color); } 30% { transform: scale(1.25); box-shadow: 0 0 18px 6px var(--fx-color); } 100% { transform: scale(1); box-shadow: 0 0 0 0 transparent; } }
+@keyframes fx-glow { 0%, 100% { box-shadow: 0 0 0 0 transparent; } 30% { box-shadow: 0 0 14px 4px var(--fx-color); } }
+@keyframes fx-fade { from { opacity: 1; } to { opacity: 0.3; } }
+@keyframes fx-float { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-12px); } }
+/* Reduced motion: no movement, no floating number; only a 1 s static glow (the global rule would cut it to 0). */
+[data-reduced-motion="on"] .scene [data-fx] > svg, [data-reduced-motion="on"] .scene [data-rank-fx] > svg, [data-reduced-motion="on"] .scene [data-fx="gold"] {
+  animation: fx-glow 1s linear !important; animation-duration: 1s !important; transform: none !important;
+}
+[data-reduced-motion="on"] .fx-float { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  [data-reduced-motion="auto"] .scene [data-fx] > svg, [data-reduced-motion="auto"] .scene [data-rank-fx] > svg, [data-reduced-motion="auto"] .scene [data-fx="gold"] {
+    animation: fx-glow 1s linear !important; animation-duration: 1s !important; transform: none !important;
+  }
+  [data-reduced-motion="auto"] .fx-float { display: none; }
+}
+@media (forced-colors: active) { .scene [data-fx] { --fx-color: Highlight; } }
