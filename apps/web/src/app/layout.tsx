@@ -18,7 +18,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   await connection();
   const { theme, reducedMotion } = await getAppearance();
   return (
-    <html lang="fr" data-theme={theme} data-reduced-motion={reducedMotion ? "true" : "false"}>
+    <html lang="fr" data-theme={theme} data-reduced-motion={reducedMotion}>
       <body>{children}</body>
     </html>
   );

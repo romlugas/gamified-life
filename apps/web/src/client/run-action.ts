@@ -1,4 +1,4 @@
-import type { ActionResult } from "@/lib/action-result";
+import type { ActionResult } from "@/server/actions/result";
 import { t } from "@/i18n/fr";
 import { eventBus } from "./event-bus";
 import { errorToToast, eventsToToasts, type ToastContext } from "./toast-mapping";
@@ -24,10 +24,10 @@ export async function runAction<Input, Data>(
   } catch (error) {
     // Next.js redirect()/notFound() are thrown on purpose and must keep working.
     if (isNextControlFlow(error)) throw error;
-    result = { ok: false, error: "UNKNOWN", message: t("error.network") };
+    result = { ok: false, error: { code: "INTERNAL", message: t("error.network") } };
   }
   if (!result.ok) {
-    toastStore.push(errorToToast(result.error, result));
+    toastStore.push(errorToToast(result.error));
     return result;
   }
   eventBus.publish(result.events);

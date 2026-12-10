@@ -1,4 +1,4 @@
-import type { DomainEvent, ErrorCode } from "@gamified-life/engine";
+import type { DomainEvent } from "@gamified-life/engine";
 import { formatNumber } from "@/lib/format";
 import { t, tryT } from "@/i18n/fr";
 
@@ -232,14 +232,8 @@ export function eventsToToasts(
 }
 
 /** Error toast for a failed action (`danger`, announced with role="alert"). */
-export function errorToToast(
-  error: ErrorCode | "UNKNOWN",
-  options: { message?: string; missingGold?: number } = {},
-): ToastSpec {
-  let title: string;
-  if (options.message) title = options.message;
-  else if (error === "INSUFFICIENT_GOLD" && options.missingGold && options.missingGold > 0) {
-    title = t("error.INSUFFICIENT_GOLD_MISSING", { amount: formatNumber(options.missingGold) });
-  } else title = tryT(`error.${error}`) ?? t("error.generic");
+export function errorToToast(error: { code: string; message: string }): ToastSpec {
+  // The server message is always a French sentence; fall back to the dictionary if it is empty.
+  const title = error.message || tryT(`error.${error.code}`) || t("error.generic");
   return { tone: "danger", icon: "circle-alert", title, durationMs: 6000 };
 }

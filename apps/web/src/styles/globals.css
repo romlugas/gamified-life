@@ -99,11 +99,13 @@ input, select, textarea {
   .page__title { font-size: var(--font-size-2xl); line-height: var(--line-height-2xl); }
 }
 
-/* Motion: the OS preference or the "reducedMotion" setting (data-reduced-motion on <html>). */
+/* Motion: the "reducedMotion" setting (data-reduced-motion on <html>): auto follows the OS, on always reduces, off never does. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+  [data-reduced-motion="auto"] *, [data-reduced-motion="auto"] *::before, [data-reduced-motion="auto"] *::after {
+    animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important;
+  }
 }
-[data-reduced-motion="true"] *, [data-reduced-motion="true"] *::before, [data-reduced-motion="true"] *::after {
+[data-reduced-motion="on"] *, [data-reduced-motion="on"] *::before, [data-reduced-motion="on"] *::after {
   animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important;
 }
 

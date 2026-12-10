@@ -109,22 +109,15 @@ describe("eventsToToasts", () => {
 });
 
 describe("errorToToast", () => {
-  it("uses a danger toast with the missing Gold", () => {
-    const toast = errorToToast("INSUFFICIENT_GOLD", { missingGold: 120 });
+  it("shows the server message in a danger toast", () => {
+    const toast = errorToToast({ code: "INSUFFICIENT_GOLD", message: "Pas assez d'Or." });
     expect(toast.tone).toBe("danger");
-    expect(toast.title).toBe("Pas assez d'Or : il manque 120 Or.");
+    expect(toast.title).toBe("Pas assez d'Or.");
   });
 
-  it("has a message for every engine error code", () => {
-    const codes = [
-      "ALREADY_DONE_TODAY", "ARCHIVED", "UNDO_WINDOW_CLOSED", "ALREADY_COMPLETED",
-      "ALREADY_CLAIMED_TODAY", "INSUFFICIENT_GOLD", "ALREADY_CLAIMED",
-      "INSUFFICIENT_STAT_POINTS", "MAX_LEVEL",
-    ] as const;
-    for (const code of codes) {
-      expect(errorToToast(code).title, code).not.toBe("Une erreur est survenue. Réessayez.");
-    }
-    expect(errorToToast("UNKNOWN").title).toBe("Une erreur est survenue. Réessayez.");
+  it("falls back to the dictionary, then to the generic message", () => {
+    expect(errorToToast({ code: "MAX_LEVEL", message: "" }).title).toBe("Niveau maximum atteint.");
+    expect(errorToToast({ code: "WHATEVER", message: "" }).title).toBe("Une erreur est survenue. Réessayez.");
   });
 });
 
@@ -133,7 +126,7 @@ describe("runAction", () => {
     toastStore.clear();
     const listener = vi.fn();
     const off = eventBus.subscribe(listener);
-    await runAction(async () => ({ ok: true as const, events: SAMPLES.LEVEL_UP }), undefined);
+    await runAction(async () => ({ ok: true as const, data: null, events: SAMPLES.LEVEL_UP }), undefined);
     off();
     expect(listener).toHaveBeenCalledWith(SAMPLES.LEVEL_UP);
     expect(toastStore.getSnapshot().map((toast) => toast.title)).toEqual(["Niveau 25 !"]);
@@ -143,7 +136,7 @@ describe("runAction", () => {
     toastStore.clear();
     const listener = vi.fn();
     const off = eventBus.subscribe(listener);
-    await runAction(async () => ({ ok: false as const, error: "MAX_LEVEL" as const }), undefined);
+    await runAction(async () => ({ ok: false as const, error: { code: "MAX_LEVEL" as const, message: "Niveau maximum atteint." } }), undefined);
     await runAction(async () => { throw new Error("boom"); }, undefined);
     off();
     expect(listener).not.toHaveBeenCalled();

@@ -1,5 +1,5 @@
-import { DEFAULT_CONFIG, levelFromExp } from "@gamified-life/engine";
 import { getDb } from "./db";
+import { createContext, getDashboard, type DashboardDto } from "./services";
 
 /** What the top bar and the navigation badges show (screens.md section 0). */
 export interface PlayerStatus {
@@ -12,30 +12,22 @@ export interface PlayerStatus {
   unreadNotifications: number;
 }
 
-export function toPlayerStatus(
-  avatar: { totalExp: number; gold: number; statPoints: number; loginStreak: number },
-  unreadNotifications: number,
-): PlayerStatus {
-  const info = levelFromExp(avatar.totalExp, DEFAULT_CONFIG.playerCurve);
+/** Pure mapping of the dashboard read model: no query and no game rule here. */
+export function toPlayerStatus(dashboard: DashboardDto): PlayerStatus {
   return {
-    level: info.level,
-    levelPercent: Math.floor(info.progress * 100),
-    gold: avatar.gold,
-    statPoints: avatar.statPoints,
-    loginStreak: avatar.loginStreak,
-    unreadNotifications,
+    level: dashboard.player.level,
+    levelPercent: Math.min(Math.floor(dashboard.player.progress * 100), 100),
+    gold: dashboard.gold,
+    statPoints: dashboard.statPoints,
+    loginStreak: dashboard.login.streak,
+    unreadNotifications: dashboard.unreadNotifications,
   };
 }
 
-/** One query pair per layout render (revalidated by every action). Null when no avatar yet. */
+/** One dashboard read per layout render (revalidated by every action). Null when it fails. */
 export async function getPlayerStatus(): Promise<PlayerStatus | null> {
   try {
-    const db = getDb();
-    const [avatar, unread] = await Promise.all([
-      db.avatar.findFirst(),
-      db.notification.count({ where: { readAt: null } }),
-    ]);
-    return avatar ? toPlayerStatus(avatar, unread) : null;
+    return toPlayerStatus(await getDashboard(createContext(getDb())));
   } catch {
     return null;
   }

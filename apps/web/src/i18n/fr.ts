@@ -82,7 +82,6 @@ export const fr = {
   "error.ALREADY_COMPLETED": "Déjà terminé.",
   "error.ALREADY_CLAIMED_TODAY": "Le bonus du jour est déjà récupéré.",
   "error.INSUFFICIENT_GOLD": "Pas assez d'Or.",
-  "error.INSUFFICIENT_GOLD_MISSING": "Pas assez d'Or : il manque {amount} Or.",
   "error.ALREADY_CLAIMED": "Déjà obtenu.",
   "error.INSUFFICIENT_STAT_POINTS": "Pas assez de points de stat.",
   "error.MAX_LEVEL": "Niveau maximum atteint.",

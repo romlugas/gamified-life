@@ -1,16 +1,25 @@
 import { describe, expect, it } from "vitest";
+import type { DashboardDto } from "./services";
 import { toPlayerStatus } from "./player-status";
 
+function dashboard(over: { progress: number; streak: number }): DashboardDto {
+  return {
+    gold: 10,
+    statPoints: 4,
+    unreadNotifications: 3,
+    player: { level: 2, progress: over.progress },
+    login: { streak: over.streak },
+  } as unknown as DashboardDto;
+}
+
 describe("toPlayerStatus", () => {
-  it("starts at level 1 with no EXP", () => {
-    const status = toPlayerStatus({ totalExp: 0, gold: 10, statPoints: 0, loginStreak: 0 }, 3);
-    expect(status).toMatchObject({ level: 1, levelPercent: 0, gold: 10, unreadNotifications: 3 });
+  it("maps the dashboard read model", () => {
+    expect(toPlayerStatus(dashboard({ progress: 0.456, streak: 2 }))).toEqual({
+      level: 2, levelPercent: 45, gold: 10, statPoints: 4, loginStreak: 2, unreadNotifications: 3,
+    });
   });
 
-  it("keeps the percent between 0 and 99", () => {
-    const status = toPlayerStatus({ totalExp: 40, gold: 0, statPoints: 4, loginStreak: 2 }, 0);
-    expect(status.levelPercent).toBeGreaterThanOrEqual(0);
-    expect(status.levelPercent).toBeLessThan(100);
-    expect(status.statPoints).toBe(4);
+  it("uses the streak computed by the service (0 once broken)", () => {
+    expect(toPlayerStatus(dashboard({ progress: 0, streak: 0 })).loginStreak).toBe(0);
   });
 });
