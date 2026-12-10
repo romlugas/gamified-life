@@ -370,3 +370,41 @@ describe("checklist", () => {
     await expectCode(reorderSubTasks(ctx(), { taskId: task.id, ids: ["a", "a"] }), "VALIDATION");
   });
 });
+
+describe("earned (the paid reward)", () => {
+  it("keeps what was paid when the task is edited, and is null unless completed", async () => {
+    const { task } = await setup();
+    expect(task.earned).toBeNull();
+    const done = (await completeTask(ctx(), task.id)).data;
+    expect(done.task.earned).toEqual({ exp: 100, gold: 10, statPoints: 1 });
+    expect(done.task.earned).toEqual(done.reward);
+
+    const edited = (await updateTask(ctx(), task.id, { taskExp: 400, difficulty: "HARD" })).data;
+    expect(edited.reward).not.toEqual(done.reward);
+    expect(edited.earned).toEqual(done.reward);
+    expect((await getTask(ctx(), task.id)).earned).toEqual(done.reward);
+    expect((await listTasks(ctx())).find((x) => x.id === task.id)?.earned).toEqual(done.reward);
+
+    // The reversal takes back exactly `earned`, and the reopened task has nothing paid.
+    const reopened = (await reopenTask(ctx(), { id: task.id })).data;
+    expect(reopened.task.earned).toBeNull();
+    const reversal = await t.db.transaction.findUniqueOrThrow({
+      where: { id: reopened.transactionId! },
+    });
+    expect({ exp: -reversal.exp, gold: -reversal.gold, statPoints: -reversal.statPoints }).toEqual(
+      done.reward,
+    );
+  });
+
+  it("lists the earned amount of several tasks with one lookup of the ledger", async () => {
+    const a = (await createTask(ctx(), { title: "a", taskExp: 10 })).data;
+    const b = (await createTask(ctx(), { title: "b", taskExp: 20 })).data;
+    await createTask(ctx(), { title: "c" });
+    await completeTask(ctx(), a.id);
+    await completeTask(ctx(), b.id);
+    const earned = Object.fromEntries((await listTasks(ctx())).map((x) => [x.title, x.earned]));
+    expect(earned.a).toMatchObject({ exp: 10 });
+    expect(earned.b).toMatchObject({ exp: 20 });
+    expect(earned.c).toBeNull();
+  });
+});
