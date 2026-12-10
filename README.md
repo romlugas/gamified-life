@@ -12,7 +12,7 @@ npm run dev       # start the web app on http://localhost:3000
 scripts/check.sh  # typecheck, lint, test, build
 ```
 
-`scripts/check.sh` is the single check entry point. GitHub Actions (`.github/workflows/ci.yml`) runs it on every pull request into `develop`/`main` and on every push to them; no secrets, nothing is published.
+`scripts/check.sh` is the single check entry point. GitHub Actions (`.github/workflows/ci.yml`) runs it on every pull request into `develop`/`main` and on every push to them; no secrets, nothing is published. It also enforces the asset and bundle budgets (`scripts/check-budgets.mjs`, after the build): each `.glb` in `apps/web/public/models` ≤ 500 KB and ≤ 3 MB in total, decoders self-hosted in `public/decoders`, no remote decoder URL, and no three.js in the first-load JS of any page other than the 3D dashboard.
 
 ## Run with Docker
 
