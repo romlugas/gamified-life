@@ -44,7 +44,7 @@ export function TopBar({ status }: { status: PlayerStatus | null }) {
             {status.loginStreak > 0 ? (
               <span className="num">
                 <span aria-hidden="true">{status.loginStreak}</span>
-                <span className="sr-only">{t("topbar.streak", { n: status.loginStreak })}</span>
+                <span className="sr-only">{t(status.loginStreak < 2 ? "topbar.streak.one" : "topbar.streak.other", { n: status.loginStreak })}</span>
               </span>
             ) : (
               <span className="sr-only">{t("topbar.noStreak")}</span>

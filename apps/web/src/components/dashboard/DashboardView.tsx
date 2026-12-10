@@ -56,7 +56,7 @@ export function DashboardView({ dashboard, habits, sceneMode, reducedMotion }: {
               <Flame size={18} aria-hidden="true" />
               <span className="num">
                 {login.streak > 0
-                  ? `${t("topbar.streak", { n: login.streak })}${login.bonusPct > 0 ? ` · ${t("habit.bonus", { pct: login.bonusPct })}` : ""}`
+                  ? `${t(login.streak < 2 ? "topbar.streak.one" : "topbar.streak.other", { n: login.streak })}${login.bonusPct > 0 ? ` · ${t("habit.bonus", { pct: login.bonusPct })}` : ""}`
                   : t("topbar.noStreak")}
               </span>
             </li>
@@ -102,7 +102,7 @@ export function DashboardView({ dashboard, habits, sceneMode, reducedMotion }: {
                   <li key={area.id} className="area-tile" style={{ "--bar-color": area.barColor } as CSSProperties}>
                     <p className="area-tile__head">
                       <span className="area-card__icon"><AreaIcon name={area.icon} size={18} /></span>
-                      <span className="area-card__name">{area.name}</span>
+                      <span className="area-card__name" title={area.name}>{area.name}</span>
                       <span className="area-card__level">{t("area.levelShort", { level: area.level })}</span>
                     </p>
                     <Bar progress={area.progress} color={area.barColor} label={t("area.barLabel", { name: area.name, level: area.level, percent: Math.floor(area.progress * 100) })} />

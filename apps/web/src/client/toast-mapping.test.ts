@@ -89,6 +89,15 @@ describe("eventsToToasts", () => {
     expect(lost.title).toBe("Série perdue : Méditer (12 jours)");
   });
 
+  it("uses the singular for a streak of 1 day", () => {
+    const [login] = eventsToToasts([{ type: "STREAK_UPDATED", kind: "login", streak: 1, bonusPct: 0 }], context);
+    expect(login.title).toBe("Série de 1 jour");
+    const [habit] = eventsToToasts([{ type: "STREAK_UPDATED", kind: "habit", habitId: "h1", streak: 1, bonusPct: 0 }], context);
+    expect(habit.title).toBe("Série de 1 jour : Méditer");
+    const [lost] = eventsToToasts([{ type: "STREAK_LOST", kind: "login", previous: 1 }], context);
+    expect(lost.title).toBe("Série de connexion perdue (1 jour)");
+  });
+
   it("shows a purchase once, with the price, even when GOLD_SPENT comes with it", () => {
     const toasts = eventsToToasts([...SAMPLES.ITEM_PURCHASED, ...SAMPLES.GOLD_SPENT], context);
     expect(toasts).toHaveLength(1);
