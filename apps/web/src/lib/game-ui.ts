@@ -132,3 +132,28 @@ export function groupHabitsByArea<A extends GroupAreaRef, H extends { lifeAreaId
   const rank = (g: HabitGroup<A, H>) => (g.key === "none" ? 2 : g.area?.archived ? 1 : 0);
   return groups.sort((a, b) => rank(a) - rank(b));
 }
+
+export interface LabelAreaRef {
+  name: string;
+  archived?: boolean;
+}
+
+/** Display name of a Life Area; archived ones carry the "(archivé)" mark. */
+export function areaDisplayName(area: LabelAreaRef, suffix: (name: string) => string): string {
+  return area.archived ? suffix(area.name) : area.name;
+}
+
+/** Areas for an item's form select: active ones, plus the item's own area when archived. */
+export function selectableAreas<A extends GroupAreaRef>(areas: readonly A[], currentAreaId: string | null | undefined): A[] {
+  return areas.filter((a) => !a.archived || a.id === currentAreaId);
+}
+
+/** Areas for a filter select: active ones, plus archived ones that still own at least one item. */
+export function filterableAreas<A extends GroupAreaRef>(areas: readonly A[], items: readonly { lifeAreaId: string | null }[]): A[] {
+  return areas.filter((a) => !a.archived || items.some((i) => i.lifeAreaId === a.id));
+}
+
+/** A filter value may pre-select an area for a new item only if that area is active. */
+export function defaultAreaFromFilter(areas: readonly GroupAreaRef[], filter: string): string | null {
+  return areas.some((a) => a.id === filter && !a.archived) ? filter : null;
+}

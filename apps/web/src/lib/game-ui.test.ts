@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dayRelation, groupByGameDay, groupHabitsByArea, parseAmount, previewHabit, sortHabits } from "./game-ui";
+import { dayRelation, groupByGameDay, areaDisplayName, defaultAreaFromFilter, filterableAreas, groupHabitsByArea, selectableAreas, parseAmount, previewHabit, sortHabits } from "./game-ui";
 
 describe("parseAmount", () => {
   it("accepts integers with grouping spaces", () => {
@@ -75,5 +75,30 @@ describe("groupHabitsByArea", () => {
     expect(groups[1]?.area?.archived).toBe(true);
     expect(groups[2]?.area).toBeUndefined();
     expect(groups[2]?.items.map((h) => h.id)).toEqual(["h1", "h4"]);
+  });
+});
+
+describe("archived Life Area helpers", () => {
+  const areas = [
+    { id: "a", name: "Santé", archived: false },
+    { id: "b", name: "Carrière", archived: true },
+    { id: "c", name: "Vieux", archived: true },
+  ];
+  const suffix = (n: string) => `${n} (archivé)`;
+  it("labels archived areas with the suffix", () => {
+    expect(areaDisplayName(areas[0]!, suffix)).toBe("Santé");
+    expect(areaDisplayName(areas[1]!, suffix)).toBe("Carrière (archivé)");
+  });
+  it("form select: active areas plus the edited item's archived area", () => {
+    expect(selectableAreas(areas, null).map((a) => a.id)).toEqual(["a"]);
+    expect(selectableAreas(areas, "b").map((a) => a.id)).toEqual(["a", "b"]);
+  });
+  it("filter select: archived areas only when they still own an item", () => {
+    expect(filterableAreas(areas, [{ lifeAreaId: "b" }, { lifeAreaId: null }]).map((a) => a.id)).toEqual(["a", "b"]);
+  });
+  it("filter never pre-selects an archived or unknown area", () => {
+    expect(defaultAreaFromFilter(areas, "a")).toBe("a");
+    expect(defaultAreaFromFilter(areas, "b")).toBeNull();
+    expect(defaultAreaFromFilter(areas, "none")).toBeNull();
   });
 });

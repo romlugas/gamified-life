@@ -1,7 +1,7 @@
 import { CalendarClock, ListChecks, TriangleAlert } from "lucide-react";
 import { t } from "@/i18n/fr";
 import { formatDate, formatNumber } from "@/lib/format";
-import { dayToDate } from "@/lib/game-ui";
+import { areaDisplayName, dayToDate } from "@/lib/game-ui";
 import { dayDiff, dueDay, overdueDays } from "@/lib/task-ui";
 import type { TaskDto } from "@/server/services/tasks";
 
@@ -51,12 +51,12 @@ export function SubTaskCount({ task }: { task: TaskDto }) {
   );
 }
 
-export function AreaDot({ area }: { area: { name: string; barColor: string } | undefined }) {
+export function AreaDot({ area }: { area: { name: string; barColor: string; archived?: boolean } | undefined }) {
   if (!area) return null;
   return (
     <span className="task__area">
       <span className="dot" style={{ background: area.barColor }} aria-hidden="true" />
-      {area.name}
+      {areaDisplayName(area, (name) => t("area.archivedSuffix", { name }))}
     </span>
   );
 }

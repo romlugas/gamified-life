@@ -12,7 +12,7 @@ export default async function TasksPage() {
   const ctx = createContext(getDb());
   const [tasks, areas, quests, skills, rewards] = await Promise.all([
     listTasks(ctx),
-    listAreas(ctx, { includeArchived: false }),
+    listAreas(ctx, { includeArchived: true }),
     listQuests(ctx),
     listSkills(ctx),
     listCustomRewards(ctx),
@@ -20,7 +20,7 @@ export default async function TasksPage() {
   return (
     <TasksView
       tasks={tasks}
-      areas={areas.map((a) => ({ id: a.id, name: a.name, barColor: a.barColor }))}
+      areas={areas.map((a) => ({ id: a.id, name: a.name, barColor: a.barColor, archived: a.archived }))}
       quests={quests.map((q) => ({ id: q.id, name: String(q.title) }))}
       skills={skills.map((s) => ({ id: s.id, name: String(s.title) }))}
       rewards={rewards.map((r) => ({ id: r.id, name: r.name }))}

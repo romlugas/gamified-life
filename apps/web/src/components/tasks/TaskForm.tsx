@@ -5,7 +5,7 @@ import { useId, useState, type FormEvent } from "react";
 import { runAction } from "@/client/run-action";
 import { t } from "@/i18n/fr";
 import { formatNumber } from "@/lib/format";
-import { parseAmount } from "@/lib/game-ui";
+import { areaDisplayName, parseAmount, selectableAreas } from "@/lib/game-ui";
 import {
   DEFAULT_TASK_EXP, TASK_CREATE_STAGES, TASK_DIFFICULTIES, dueDay, previewTask, taskDifficultyPct,
   type TaskDifficulty, type TaskStage,
@@ -150,7 +150,7 @@ function TaskFormBody({
         <label htmlFor={ids.area}>{t("task.form.area")}</label>
         <select id={ids.area} value={areaId} onChange={(e) => setAreaId(e.target.value)}>
           <option value="">{t("task.form.noneF")}</option>
-          {areas.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
+          {selectableAreas(areas, task?.lifeAreaId).map((a) => <option key={a.id} value={a.id}>{areaDisplayName(a, (name) => t("area.archivedSuffix", { name }))}</option>)}
         </select>
       </div>
       <div className="field-row">
