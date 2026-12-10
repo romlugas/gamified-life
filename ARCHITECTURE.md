@@ -1,6 +1,6 @@
 # Architecture
 
-Gamified Life is a self-hosted web app (one Docker container, SQLite, for one player) that turns habits, tasks, quests and skills into EXP, Gold, levels and ranks, with a Three.js scene. The product source is the [cahier des charges](docs/cahier-des-charges.md).
+Gamified Life is a self-hosted web app (one Docker container, SQLite, for one player) that turns habits, tasks, quests and skills into EXP, Gold, levels and ranks, with a Three.js scene (replaced by illustrations in 1.1.0, [ADR 0003](docs/adr/0003-illustrations.md)). The product source is the [cahier des charges](docs/cahier-des-charges.md).
 
 Repository: public GitHub `romlugas/gamified-life` (made public by the board on 2026-12-09 so that Actions minutes are free; no secret may ever be committed). UI language: French. One player, one avatar.
 
@@ -12,6 +12,7 @@ This file is the index of technical decisions. The CTO keeps it up to date. Any 
 |---|---|---|
 | [0001](docs/adr/0001-stack.md) | Stack, repository layout and runtime architecture | Accepted (2026-12-09) |
 | [0002](docs/adr/0002-image-publication.md) | Public image on ghcr.io and a pull-only compose file | Accepted (2026-12-10) |
+| [0003](docs/adr/0003-illustrations.md) | Illustrations replace the 3D scene (1.1.0) | Accepted (2026-12-10) |
 
 ## Specifications
 
@@ -70,7 +71,7 @@ Two engineers should not edit the same area in parallel. If a ticket needs to cr
 | `packages/engine/**` | Backend Engineer |
 | `apps/web/prisma/**`, `apps/web/src/server/**`, `apps/web/src/instrumentation.ts`, `apps/web/src/proxy.ts`, `apps/web/src/app/api/**` | Backend Engineer |
 | `apps/web/src/app/**` (except `api/`), `apps/web/src/components/**`, `apps/web/src/styles/**`, `apps/web/src/i18n/**` | Frontend Engineer |
-| `apps/web/public/models/**`, `docs/design/**` | Designer |
+| `apps/web/public/models/**`, `apps/web/public/illustrations/**`, `docs/design/**` | Designer (the Illustrator delivers images through the Designer's tickets) |
 | Root `package.json`, tooling configs, `scripts/**`, `Dockerfile`, `docker-compose*.yml`, `.dockerignore`, `.github/**` (CI) | DevOps Engineer |
 | `apps/web/e2e/**`, `apps/web/e2e-docker/**`, `apps/web/playwright.config.ts`, `docs/qa/**` | QA Engineer (`scripts/e2e*.sh`: QA writes, DevOps reviews) |
 | `ARCHITECTURE.md`, `CONTRIBUTING.md`, `docs/adr/**`, `docs/spec/**` | CTO |
@@ -82,4 +83,5 @@ Two engineers should not edit the same area in parallel. If a ticket needs to cr
 - **M1 Foundation**: monorepo scaffold, engine, Prisma schema, auth, Docker image.
 - **M2 MVP gameplay**: domain services and all MVP screens, notifications, stat points, e2e smoke tests.
 - **M3 3D**: dashboard scene, effects, themes, 2D fallback, 3D Marketplace.
+- **1.1.0 Illustrations and RPG presentation** (ROM-226, [ADR 0003](docs/adr/0003-illustrations.md)): art direction and RPG mockups, trial (board stop), image production, integration replacing the 3D, QA and release (board stop).
 - M4 life modules and M5 quality/deployment come later.
