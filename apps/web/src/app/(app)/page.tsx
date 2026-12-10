@@ -1,10 +1,10 @@
-import { ENGINE_NAME } from "@gamified-life/engine";
+import { t } from "@/i18n/fr";
 
 export default function Home() {
   return (
-    <main>
-      <h1>Gamified Life</h1>
-      <p>{ENGINE_NAME}</p>
-    </main>
+    <section className="page">
+      <h1 className="page__title">{t("page.dashboard.title")}</h1>
+      <p>{t("page.dashboard.welcome")}</p>
+    </section>
   );
 }
