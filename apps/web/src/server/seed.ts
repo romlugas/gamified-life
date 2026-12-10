@@ -22,6 +22,8 @@ export const DEFAULT_RANKS = [
 export const DEFAULT_SETTINGS = [
   { key: "theme", value: "dark" },
   { key: "sceneMode", value: "auto" },
+  /** `auto` follows `prefers-reduced-motion`; `on` always reduces motion; `off` never does. */
+  { key: "reducedMotion", value: "auto" },
 ] as const;
 
 export const DEFAULT_STAT_ATTRIBUTES = [
