@@ -79,6 +79,18 @@ describe("area placement (ROM-220)", () => {
       }
     }
   });
+  it("keeps every crystal clear of the avatar silhouette from behind, for 1 to 12 domains", async () => {
+    const { overlapsAvatarFromBehind } = await import("./layout");
+    for (let n = 1; n <= 12; n++) {
+      for (const level of [1, 10, 40]) {
+        areaPositions(n).forEach((p) => expect(overlapsAvatarFromBehind(p, 0.5 * crystalScale(level))).toBe(false));
+      }
+    }
+  });
+  it("detects a crystal straight behind the avatar", async () => {
+    const { overlapsAvatarFromBehind } = await import("./layout");
+    expect(overlapsAvatarFromBehind([0, -2.17], 0.5)).toBe(true);
+  });
   it("detects an island that is in front of the avatar", async () => {
     const { blocksAvatar, cameraPosition } = await import("./layout");
     expect(blocksAvatar([0, 2.2], 1, cameraPosition(4))).toBe(true);
