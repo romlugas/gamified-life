@@ -68,3 +68,19 @@ describe("scene layout", () => {
     expect(seededRandom("a")()).not.toBe(seededRandom("b")());
   });
 });
+
+describe("area placement (ROM-220)", () => {
+  it("never puts an island between the camera and the avatar, for 1 to 12 domains", async () => {
+    const { blocksAvatar, cameraPosition } = await import("./layout");
+    for (let n = 1; n <= 12; n++) {
+      for (const level of [1, 10, 40]) {
+        const radius = 0.9 * crystalScale(level) * 1.1;
+        areaPositions(n).forEach((p) => expect(blocksAvatar(p, radius, cameraPosition(n))).toBe(false));
+      }
+    }
+  });
+  it("detects an island that is in front of the avatar", async () => {
+    const { blocksAvatar, cameraPosition } = await import("./layout");
+    expect(blocksAvatar([0, 2.2], 1, cameraPosition(4))).toBe(true);
+  });
+});

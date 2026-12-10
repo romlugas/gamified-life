@@ -11,7 +11,7 @@ import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.j
 import type { DashboardDto } from "@/server/services/player";
 import { EFFECT_MS, flameHeight, flameMaxed } from "./effects";
 import { FxState, phase } from "./fx-state";
-import { areaPositions, crystalScale, seededRandom, shardCount } from "./layout";
+import { areaPositions, cameraPosition, crystalScale, seededRandom, shardCount } from "./layout";
 import type { Palette } from "./palette";
 import { Pacer } from "./Pacer";
 import { usePalette } from "./use-palette";
@@ -38,7 +38,7 @@ export default function Scene3D({ dashboard, reducedMotion, mobile }: Props) {
         frameloop="demand"
         dpr={budget.dpr}
         shadows={budget.shadows}
-        camera={{ position: [0, 4.2, 9], fov: 40 }}
+        camera={{ position: cameraPosition(dashboard.areas.length), fov: 40 }}
         gl={{ antialias: !mobile, powerPreference: "low-power" }}
       >
         <World dashboard={dashboard} palette={palette} reducedMotion={reducedMotion} fx={fx} fps={budget.fps} />
@@ -63,8 +63,8 @@ function World({ dashboard, palette, reducedMotion, fx, fps }: { dashboard: Dash
     <>
       <color attach="background" args={[palette["sky-bottom"]]} />
       <fog attach="fog" args={[palette.fog, 16, 45]} />
-      <hemisphereLight args={[palette["light-ambient"], palette["ground-edge"], 1.1]} />
-      <directionalLight color={palette["light-key"]} intensity={2.2} position={[4, 8, 5]} />
+      <hemisphereLight args={[palette["light-ambient"], palette["ground"], 2.4]} />
+      <directionalLight color={palette["light-key"]} intensity={3.4} position={[4, 8, 5]} />
       <Sky palette={palette} />
       <group ref={rig}>
         <Island palette={palette} radius={2.2} position={[0, 0, 0]} />
@@ -109,11 +109,11 @@ function Island({ palette, radius, position }: { palette: Palette; radius: numbe
     <group position={position}>
       <mesh position={[0, -0.15, 0]} scale={[1, 0.18, 1]}>
         <icosahedronGeometry args={[radius, 1]} />
-        <meshStandardMaterial color={palette.ground} flatShading roughness={0.8} />
+        <meshStandardMaterial color={palette.ground} emissive={palette.ground} emissiveIntensity={0.45} flatShading roughness={0.8} />
       </mesh>
       <mesh position={[0, -radius * 0.7, 0]} rotation={[Math.PI, 0, 0]}>
         <coneGeometry args={[radius * 0.85, radius * 1.1, 7]} />
-        <meshStandardMaterial color={palette["ground-edge"]} flatShading roughness={0.9} />
+        <meshStandardMaterial color={palette["ground-edge"]} emissive={palette["ground-edge"]} emissiveIntensity={0.3} flatShading roughness={0.9} />
       </mesh>
     </group>
   );
