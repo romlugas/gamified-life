@@ -224,7 +224,7 @@ Single tenant: no `userId` on game tables. `id`s are cuid strings. Timestamps `c
 |---|---|
 | `User` | `username`, `passwordHash` (scrypt, with its parameters) - at most one row |
 | `Session` | `id` (random token), `expiresAt`, `lastSeenAt` |
-| `Setting` | `key`, `value` (JSON): `theme`, `sceneMode`, `reducedMotion` (`auto` \| `on` \| `off`, default `auto`: `auto` follows the browser's `prefers-reduced-motion`, `on` always reduces motion, `off` never does), engine config overrides, `lastRolloverDay` |
+| `Setting` | `key`, `value` (JSON): `theme` (`dark` \| `light` \| `fantasy` \| `cyberpunk`), `sceneMode` (`auto` \| `on` \| `off`), `reducedMotion` (`auto` \| `on` \| `off`, default `auto`: `auto` follows the browser's `prefers-reduced-motion`, `on` always reduces motion, `off` never does), `confirmStatUpgrade` (boolean, default `true`: ask for a confirmation before spending stat points; the "Ne plus demander" checkbox of the Stats screen clears it), `engineOverrides` (engine config overrides, merged key by key over `DEFAULT_CONFIG`; the ranks are not part of it, they live in `Rank`), `lastRolloverDay` |
 | `Avatar` | singleton: `name`, `primaryColor`, `secondaryColor`, `loginExp`, `baseGold`; caches `totalExp`, `gold`, `statPoints`, `loginStreak`, `lastLoginDay` |
 | `Rank` | `tier` (1-10, unique), `name`, `minLevel` |
 | `LifeArea` | `name`, `purpose`, `barColor`, `icon`, `manualExp`, `sortOrder`, `archived`; caches `totalExp`, `totalGold` |

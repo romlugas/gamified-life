@@ -11,6 +11,7 @@ export type ServiceErrorCode =
   | "NOT_SET_UP"
   | "HAS_HISTORY"
   | "NOTHING_TO_UNDO"
+  | "NOT_COMPLETED"
   | "ALREADY_REVERSED"
   | "INTERNAL";
 

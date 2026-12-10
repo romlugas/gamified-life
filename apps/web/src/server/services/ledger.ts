@@ -162,6 +162,87 @@ export async function recordEarn(
   };
 }
 
+export interface SpendEntry {
+  source: "MARKET" | "REWARD";
+  /** Id of the Marketplace item or Custom Reward. */
+  sourceId: string;
+  /** Gold spent, a positive integer (0 for a free item). */
+  price: number;
+  /** Ledger label, the name of the item. It must never contain a secret such as a discount code. */
+  label: string;
+  /** What the event stream reports: a Marketplace purchase or a Custom Reward claim. */
+  itemKind: "market" | "reward";
+  notification: { kind: NotificationKind; title: string };
+}
+
+export interface RecordedSpend {
+  transactionId: string;
+  events: DomainEvent[];
+  snapshot: LedgerSnapshot;
+}
+
+/**
+ * Records one purchase (spec §7, §8): a `SPEND` row with negative Gold, the cached Gold balance
+ * and one notification. The balance is lowered by a conditional update (`gold >= price`), so even
+ * two concurrent purchases can never push it below zero; `INSUFFICIENT_GOLD` then rolls the
+ * whole transaction back and leaves no row behind. Callers run the engine's `checkPurchase`
+ * first, to report `ALREADY_CLAIMED` before `INSUFFICIENT_GOLD`.
+ */
+export async function recordSpend(
+  ctx: ServiceContext,
+  tx: Tx,
+  entry: SpendEntry,
+): Promise<RecordedSpend> {
+  const avatar = await getAvatar(tx);
+  const config = await loadEngineConfig(tx);
+  const debited = await tx.avatar.updateMany({
+    where: { id: avatar.id, gold: { gte: entry.price } },
+    data: { gold: { decrement: entry.price } },
+  });
+  if (debited.count === 0) {
+    throw new ServiceError("INSUFFICIENT_GOLD", ERROR_MESSAGES.INSUFFICIENT_GOLD);
+  }
+  const reward: Reward = { exp: 0, gold: negate(entry.price), statPoints: 0 };
+  const transaction = await tx.transaction.create({
+    data: {
+      gameDay: today(ctx),
+      direction: "SPEND",
+      source: entry.source,
+      sourceId: entry.sourceId,
+      lifeAreaId: null,
+      ...reward,
+      label: entry.label,
+    },
+  });
+  await tx.notification.create({
+    data: {
+      kind: entry.notification.kind,
+      title: entry.notification.title,
+      body: [entry.label, formatReward(reward)].filter(Boolean).join(" · "),
+      exp: 0,
+      gold: reward.gold,
+      transactionId: transaction.id,
+    },
+  });
+  const updated = await getAvatar(tx);
+  return {
+    transactionId: transaction.id,
+    events: [
+      { type: "GOLD_SPENT", amount: entry.price },
+      { type: "ITEM_PURCHASED", kind: entry.itemKind, itemId: entry.sourceId, price: entry.price },
+    ],
+    snapshot: {
+      player: {
+        totalExp: updated.totalExp,
+        gold: updated.gold,
+        statPoints: updated.statPoints,
+        level: levelFromExp(updated.totalExp, config.playerCurve).level,
+      },
+      area: null,
+    },
+  };
+}
+
 /**
  * Reverses a ledger row (undo, reopen): writes one row with the exact opposite amounts and
  * `reversalOfId` set, applies the opposite to the cached totals and writes one notification.
