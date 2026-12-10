@@ -9,6 +9,7 @@ import "@/styles/globals.css";
 import "@/styles/shell.css";
 import "@/styles/toast.css";
 import "@/styles/screens.css";
+import "@/styles/tasks.css";
 import "@/styles/auth.css";
 
 export const metadata: Metadata = { title: t("app.name") };

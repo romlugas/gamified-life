@@ -1,0 +1,103 @@
+/* Tasks, Quests, Skills (M2). Semantic tokens only. */
+.page--wide { max-width: none; }
+.grow { flex: 1; min-width: 0; }
+
+.task__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); margin: 0; color: var(--color-text-muted); font-size: var(--font-size-sm); line-height: var(--line-height-sm); }
+.task__area, .task__due, .task__subs { display: inline-flex; align-items: center; gap: var(--space-1); }
+.task__due--late { color: var(--color-danger); font-weight: 600; }
+.task__link { color: var(--color-accent-text); overflow-wrap: anywhere; }
+.task__reward { color: var(--color-gold); font-weight: 600; font-size: var(--font-size-sm); margin: 0; }
+.group__title[data-late="true"] { color: var(--color-danger); }
+
+.stage-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--color-stage-capture); }
+[data-stage="PENDING"] .stage-dot { background: var(--color-stage-pending); }
+[data-stage="ADVANCING"] .stage-dot { background: var(--color-stage-advancing); }
+[data-stage="COMPLETED"] .stage-dot { background: var(--color-stage-completed); }
+.stage-chip { display: inline-flex; align-items: center; gap: var(--space-1); padding: 0 var(--space-2); border-radius: var(--shape-radius-sm); background: var(--color-surface-sunken); border-left: 3px solid var(--color-stage-capture); font-weight: 600; }
+.stage-chip[data-stage="PENDING"], .stage-chip[data-stage="QUEUED"] { border-color: var(--color-stage-pending); }
+.stage-chip[data-stage="ADVANCING"] { border-color: var(--color-stage-advancing); }
+.stage-chip[data-stage="COMPLETED"] { border-color: var(--color-stage-completed); }
+
+.chips { display: flex; gap: var(--space-2); overflow-x: auto; padding-bottom: var(--space-1); }
+.chip-button { flex: none; min-height: var(--size-touch-target); padding: 0 var(--space-3); border: var(--shape-border-width) solid var(--color-border-strong); border-radius: 999px; background: var(--color-surface); color: var(--color-text); font: inherit; font-weight: 600; cursor: pointer; }
+.chip-button[aria-pressed="true"] { background: var(--color-accent-soft); border-color: var(--color-accent-text); color: var(--color-accent-text); }
+.segmented--scroll { max-width: 100%; overflow-x: auto; }
+.segmented--scroll button { flex: none; white-space: nowrap; }
+
+.inline-add { display: flex; gap: var(--space-2); align-items: center; }
+.inline-add input { flex: 1; min-width: 0; }
+
+/* Board */
+.board-tabs { display: flex; gap: var(--space-1); overflow-x: auto; border-bottom: var(--shape-border-width) solid var(--color-border); }
+.board-tabs button { flex: none; min-height: var(--size-touch-target); padding: 0 var(--space-3); border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--color-text); font: inherit; font-weight: 600; cursor: pointer; }
+.board-tabs button[aria-selected="true"] { border-bottom-color: var(--color-accent-text); color: var(--color-accent-text); }
+.board { display: flex; gap: var(--space-3); overflow-x: auto; scroll-snap-type: x mandatory; align-items: flex-start; }
+.board__col { flex: 0 0 100%; scroll-snap-align: start; display: grid; gap: var(--space-2); min-width: 0; padding: var(--space-2); border-radius: var(--shape-radius-md); }
+.board__col[data-over="true"] { outline: 2px dashed var(--color-accent-text); }
+.board__title { display: flex; align-items: center; gap: var(--space-2); font-size: var(--font-size-md); line-height: var(--line-height-md); font-family: var(--font-body); font-weight: 700; }
+.board__list { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.board__empty { padding: var(--space-4); text-align: center; border: var(--shape-border-width) dashed var(--color-border-strong); border-radius: var(--shape-radius-md); }
+.board__empty p { margin: 0; }
+.board__foot { display: flex; align-items: center; justify-content: space-between; }
+.task-card, .task-row, .goal { background: var(--color-surface); border: var(--shape-border-width) solid var(--color-border); border-radius: var(--shape-radius-md); }
+.task-card { display: grid; gap: var(--space-1); padding: var(--space-3); cursor: grab; }
+.task-card[data-done="true"] .task-card__title { color: var(--color-text-muted); text-decoration: line-through; }
+.task-card[data-busy="true"] { opacity: 0.6; }
+.task-card__title { display: block; min-height: var(--size-touch-target); padding: 0; border: 0; background: transparent; color: var(--color-text); font: inherit; font-weight: 600; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+.task-card__foot { display: flex; align-items: center; justify-content: flex-end; gap: var(--space-2); flex-wrap: wrap; }
+.task-card__foot .task__reward { margin-right: auto; }
+
+/* List */
+.task-list { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.task-row { display: grid; grid-template-columns: var(--size-touch-target) 1fr auto; gap: var(--space-2); align-items: start; padding: var(--space-1) var(--space-2) var(--space-2) 0; }
+.task-row[data-done="true"] .task-card__title { color: var(--color-text-muted); text-decoration: line-through; }
+.task-row__check { display: grid; place-items: center; width: var(--size-touch-target); height: var(--size-touch-target); cursor: pointer; }
+.task-row__check input { width: 22px; min-height: 22px; height: 22px; accent-color: var(--color-accent); }
+.task-row__main { display: grid; gap: var(--space-1); min-width: 0; }
+
+/* Detail and checklists */
+.detail__notes { white-space: pre-wrap; overflow-wrap: anywhere; }
+.checklist--edit li { gap: var(--space-1); }
+.subtask__check { display: flex; align-items: center; gap: var(--space-2); flex: 1; min-width: 0; min-height: var(--size-touch-target); cursor: pointer; overflow-wrap: anywhere; }
+.subtask__check input { width: 20px; min-height: 20px; height: 20px; accent-color: var(--color-accent); flex: none; }
+.checklist--edit li[data-done="true"] .subtask__check span { text-decoration: line-through; color: var(--color-text-muted); }
+.checklist--edit li[data-done="true"] svg { opacity: 1; }
+.checklist--edit svg { opacity: 1; }
+
+/* Quests and skills */
+.goal-grid { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; grid-template-columns: 1fr; }
+.goal { display: grid; gap: var(--space-2); padding: var(--space-3) var(--space-4); align-content: start; }
+.goal p { margin: 0; }
+.goal__head { display: flex; align-items: flex-start; gap: var(--space-2); }
+.goal__title { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--space-2); min-height: var(--size-touch-target); padding: 0; border: 0; background: transparent; color: var(--color-text); font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+.goal__title svg { flex: none; color: var(--color-accent-text); }
+.goal__title span { overflow-wrap: anywhere; }
+.goal__desc { color: var(--color-text-muted); overflow-wrap: anywhere; }
+.goal__progress { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--space-3); }
+.goal__button { width: 100%; }
+.goal__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.goal[data-done="true"] { opacity: 0.9; }
+
+/* The detail is a side panel on desktop and a full screen on phone. */
+.modal--panel { max-width: none; width: 100%; height: 100dvh; max-height: 100dvh; margin: 0; border-radius: 0; }
+.modal--panel .modal__panel { max-height: 100dvh; height: 100%; }
+
+@media (min-width: 640px) {
+  .modal--panel { max-width: 480px; margin: 0 0 0 auto; }
+  .goal-grid { grid-template-columns: repeat(2, 1fr); }
+  .task-row { grid-template-columns: var(--size-touch-target) 1fr auto; }
+}
+@media (min-width: 1024px) {
+  .board-tabs { display: none; }
+  .board { overflow-x: visible; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); scroll-snap-type: none; }
+  .board__col { flex: initial; background: var(--color-surface-sunken); }
+  .goal-grid { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .board { scroll-behavior: auto; }
+}
+@media (forced-colors: active) {
+  .chip-button[aria-pressed="true"], .board-tabs button[aria-selected="true"] { outline: 2px solid Highlight; }
+  .board__col[data-over="true"] { outline-color: Highlight; }
+}
+.toolbar--tasks .toolbar__area { flex-basis: 150px; }
