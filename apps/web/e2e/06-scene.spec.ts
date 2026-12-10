@@ -91,7 +91,7 @@ test("E11 setting 'off' gives the 2D scene even with WebGL, and survives a reloa
   await expect(page.locator("#scene").getByRole("radio", { name: t("settings.scene.off"), exact: true })).toBeChecked();
 });
 
-test("E13 with WebGL the 3D canvas is shown, with no console error and none on /login", async ({ page }) => {
+test("E13 with WebGL the 3D canvas is shown, with no console error and none on /login", async ({ page, browser }) => {
   const errors = collectErrors(page);
   await login(page);
   await setSceneMode(page, "on");
@@ -103,9 +103,17 @@ test("E13 with WebGL the 3D canvas is shown, with no console error and none on /
   await expect(canvas(page)).toHaveCount(1, { timeout: 20_000 });
   expect(errors, errors.join("\n")).toEqual([]);
 
-  await page.context().clearCookies();
-  await page.goto("/login");
-  await expect(canvas(page)).toHaveCount(0);
+  // A fresh context has no session. clearCookies() on the logged-in page is racy: late RSC
+  // prefetch responses re-set the rolling cookie, which is still valid on the server.
+  const anonymous = await browser.newContext({ baseURL: test.info().project.use.baseURL });
+  try {
+    const loginPage = await anonymous.newPage();
+    await loginPage.goto("/login");
+    await expect(loginPage).toHaveURL(/\/login/);
+    await expect(canvas(loginPage)).toHaveCount(0);
+  } finally {
+    await anonymous.close();
+  }
 });
 
 test("restore the default scene setting", async ({ page }) => {
