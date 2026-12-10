@@ -4,7 +4,7 @@ import { GraduationCap, Plus, ScrollText } from "lucide-react";
 import { useMemo, useState } from "react";
 import { runAction } from "@/client/run-action";
 import { t } from "@/i18n/fr";
-import { formatDay, formatNumber } from "@/lib/format";
+import { formatDay } from "@/lib/format";
 import { GOAL_TABS, type GoalKind, type GoalStage } from "@/lib/task-ui";
 import {
   completeQuestAction, deleteQuestAction, reopenQuestAction, setQuestStageAction,
@@ -17,7 +17,7 @@ import type { TaskDto } from "@/server/services/tasks";
 import type { AreaRef } from "../habits/HabitRow";
 import { ConfirmDialog } from "../ui/ConfirmDialog";
 import { useTaskActions } from "../tasks/use-task-actions";
-import { gt, goalRewardText, toGoalView, type GoalView } from "./goal-kind";
+import { gt, goalRewardText, reopenAmountsText, toGoalView, type GoalView } from "./goal-kind";
 import { GoalCard } from "./GoalCard";
 import { GoalDetail } from "./GoalDetail";
 import { GoalForm } from "./GoalForm";
@@ -96,7 +96,7 @@ export function GoalsView({
       : pending.type === "reopen"
         ? {
             title: gt(kind, "reopen.title"),
-            message: gt(kind, "reopen.message", { exp: formatNumber(pending.goal.reward.exp), gold: formatNumber(pending.goal.reward.gold) }),
+            message: gt(kind, "reopen.message", { amounts: reopenAmountsText(pending.goal.earned, pending.goal.reward) }),
             label: gt(kind, "reopen"),
           }
         : {

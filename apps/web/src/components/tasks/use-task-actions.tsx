@@ -3,7 +3,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { runAction } from "@/client/run-action";
 import { t } from "@/i18n/fr";
-import { formatNumber } from "@/lib/format";
+import { reopenAmountsText } from "@/components/goals/goal-kind";
 import type { TaskStage } from "@/lib/task-ui";
 import { completeTaskAction, reopenTaskAction, setTaskStageAction } from "@/server/actions/tasks";
 import type { TaskDto } from "@/server/services/tasks";
@@ -73,8 +73,7 @@ export function useTaskActions(areaNames: Readonly<Record<string, string>>) {
       message={
         reopening
           ? t("task.reopen.message", {
-              exp: formatNumber(reopening.task.reward.exp),
-              gold: formatNumber(reopening.task.reward.gold),
+              amounts: reopenAmountsText(reopening.task.earned, reopening.task.reward),
             })
           : ""
       }
