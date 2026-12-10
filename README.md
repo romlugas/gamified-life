@@ -55,10 +55,14 @@ Open `http://localhost:3000/setup` to create the account. Stop with `docker comp
 
 **Update**: re-pull the image and recreate the container. In Portainer, open the stack, **Editor**, enable **Re-pull image**, **Update the stack**. With the CLI: `docker compose pull && docker compose up -d`. To move to a version, set `APP_VERSION`. Data is kept.
 
-**Backup**: stop the stack, then copy the data. For a host folder, copy it. For the named volume: `docker run --rm -v gamified-life-data:/data -v "$PWD":/backup alpine tar czf /backup/gamified-life-data.tgz -C /data .` Restore by extracting into the volume or folder.
+**Backup**: stop the stack, then archive `/data` through the container, which works for the named volume and for a host folder (Compose prefixes the volume name with the stack name, so do not mount `gamified-life-data` by hand):
+`docker run --rm --volumes-from gamified-life -v "$PWD":/backup alpine tar czf /backup/gamified-life-data.tgz -C /data .`
+Restore: run the same way with `--user 1000:1000` (your `PUID:GID`) so the files stay writable by the app: `docker run --rm --user 1000:1000 --volumes-from gamified-life -v "$PWD":/backup alpine tar xzf /backup/gamified-life-data.tgz -C /data`. Root-owned files would make the container refuse to start.
 
 **Build from the sources** (development): `docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build`.
 
 **Reverse proxy**: pass `X-Forwarded-Proto` (for the Secure cookie) and `X-Forwarded-For`, and keep the original `Host` header (otherwise Server Actions reject the Origin).
 
 **Password reset**: add the environment variable `RESET_AUTH=true` (under `environment:` in the compose), redeploy, open `/setup` and create a new account, then remove it and redeploy. While `RESET_AUTH` is true the account is deleted at **every** start, so do not leave it set. Game data is kept; only the login and its sessions are deleted.
+
+**Time zone and day start**: `TZ` is set under `environment:` in the compose (default `Europe/Paris`; edit it there). It drives the daily rollover. `DAY_START_HOUR` is optional: add it under `environment:` (for example `DAY_START_HOUR: "4"`) to change the hour at which a day starts.

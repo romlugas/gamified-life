@@ -12,6 +12,11 @@ on:
         description: "Existing tag to publish (e.g. v1.0.0)"
         required: true
         type: string
+      latest:
+        description: "Also move the latest tag to this version"
+        required: false
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -43,7 +48,7 @@ jobs:
           push: true
           tags: |
             ghcr.io/romlugas/gamified-life:${{ env.REF }}
-            ghcr.io/romlugas/gamified-life:latest
+            ${{ (github.event_name != 'workflow_dispatch' || inputs.latest) && 'ghcr.io/romlugas/gamified-life:latest' || '' }}
           labels: |
             org.opencontainers.image.source=https://github.com/romlugas/gamified-life
             org.opencontainers.image.version=${{ env.REF }}
