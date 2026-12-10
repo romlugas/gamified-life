@@ -23,3 +23,10 @@ export function formatDate(date: Date, now: Date = new Date()): string {
 export function formatTime(iso: string, timeZone: string): string {
   return new Intl.DateTimeFormat("fr-FR", { hour: "2-digit", minute: "2-digit", timeZone }).format(new Date(iso));
 }
+
+const dayFormat = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short" });
+
+/** `10 déc.` in the current year, `12 avr. 2027` otherwise (no weekday: for "Terminée le …" and deadlines). */
+export function formatDay(date: Date, now: Date = new Date()): string {
+  return date.getFullYear() === now.getFullYear() ? dayFormat.format(date) : dateYearFormat.format(date);
+}

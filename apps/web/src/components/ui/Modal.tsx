@@ -16,6 +16,7 @@ export function Modal({
   children,
   footer,
   alert = false,
+  variant = "dialog",
 }: {
   open: boolean;
   onClose: () => void;
@@ -23,6 +24,8 @@ export function Modal({
   children: ReactNode;
   footer?: ReactNode;
   alert?: boolean;
+  /** `panel`: a 480 px side panel on desktop and a full-screen page on phone (task, quest and skill details). */
+  variant?: "dialog" | "panel";
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
@@ -37,7 +40,7 @@ export function Modal({
   return (
     <dialog
       ref={ref}
-      className="modal"
+      className={variant === "panel" ? "modal modal--panel" : "modal"}
       role={alert ? "alertdialog" : "dialog"}
       aria-labelledby={titleId}
       onClose={onClose}
