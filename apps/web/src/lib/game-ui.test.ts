@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dayRelation, groupByGameDay, parseAmount, previewHabit, sortHabits } from "./game-ui";
+import { dayRelation, groupByGameDay, groupHabitsByArea, parseAmount, previewHabit, sortHabits } from "./game-ui";
 
 describe("parseAmount", () => {
   it("accepts integers with grouping spaces", () => {
@@ -54,5 +54,26 @@ describe("sortHabits", () => {
       ["a1", "a2"],
     );
     expect(sorted.map((h) => h.name)).toEqual(["a", "b", "none", "done"]);
+  });
+});
+
+describe("groupHabitsByArea", () => {
+  const areas = [
+    { id: "a1", archived: false },
+    { id: "a2", archived: true },
+    { id: "a3", archived: false },
+  ];
+  it("makes distinct groups: active area, archived area, no area (last, once)", () => {
+    const habits = [
+      { id: "h1", lifeAreaId: null },
+      { id: "h2", lifeAreaId: "a2" },
+      { id: "h3", lifeAreaId: "a3" },
+      { id: "h4", lifeAreaId: null },
+    ];
+    const groups = groupHabitsByArea(habits, areas);
+    expect(groups.map((g) => g.key)).toEqual(["a3", "a2", "none"]);
+    expect(groups[1]?.area?.archived).toBe(true);
+    expect(groups[2]?.area).toBeUndefined();
+    expect(groups[2]?.items.map((h) => h.id)).toEqual(["h1", "h4"]);
   });
 });
