@@ -25,28 +25,40 @@ scripts/e2e-docker.sh  # builds the image, seeds data, restarts the container, c
 
 ## Run with Docker
 
-Requires Docker with the Compose plugin. The image is built from source (linux/amd64 and linux/arm64).
+Requires Docker with the Compose plugin. The public image `ghcr.io/romlugas/gamified-life` (linux/amd64 and linux/arm64) is pulled, nothing is built. Tags: `vX.Y.Z` and `latest`.
 
 ```bash
-docker compose up -d --build   # build and start
-docker compose ps              # STATUS becomes "healthy" after a few seconds
+docker compose up -d     # pull and start
+docker compose ps        # STATUS becomes "healthy" after a few seconds
 ```
 
 Open `http://localhost:3000/setup` to create the account. Stop with `docker compose down`; the data stays.
 
-**Data**: the SQLite database lives in `./data` next to `docker-compose.yml` (mounted on `/data`). Back it up by copying that folder. The container refuses to start, with a clear log, if `/data` or an existing database file in it is not writable.
+### Portainer (Stacks, Web editor)
 
-**Environment variables** (set them in your shell or a `.env` file next to `docker-compose.yml`, or edit `docker-compose.yml`):
+1. **Stacks** > **Add stack**, name it `gamified-life`, build method **Web editor**.
+2. Paste the content of `docker-compose.yml`.
+3. Optional: add the variables below in **Environment variables**.
+4. **Deploy the stack**, then open `http://<host>:3000/setup`.
 
-| Variable         | Default in compose  | Meaning                                                                              |
-| ---------------- | ------------------- | ------------------------------------------------------------------------------------ |
-| `PORT`           | `3000`              | Port the app listens on, and the published host port.                                |
-| `TZ`             | `Europe/Paris`      | IANA time zone that defines the player's calendar day.                               |
-| `DAY_START_HOUR` | `0` (commented)     | Hour the game day starts; `4` makes actions before 04:00 count for the previous day. |
-| `RESET_AUTH`     | `false` (commented) | See "Password reset" below.                                                          |
+**Variables**:
 
-**Synology / NAS permissions**: the container runs as the non-root user `node` (uid 1000). If `./data` belongs to another user, either `chown -R 1000:1000 data` or uncomment `user: "UID:GID"` in `docker-compose.yml` with the owner of the folder and its files (`id <user>` over SSH, or the uid:gid printed in the error log), then `docker compose up -d`.
+| Variable      | Default              | Meaning                                                                                        |
+| ------------- | -------------------- | ---------------------------------------------------------------------------------------------- |
+| `APP_VERSION` | `latest`             | Image tag (`v1.0.0`, ...). Pin it to control updates.                                          |
+| `APP_PORT`    | `3000`               | Published host port.                                                                           |
+| `PUID`        | `1000`               | User id the container runs as.                                                                 |
+| `GID`         | `1000`               | Group id the container runs as.                                                                |
+| `DATA_VOLUME` | `gamified-life-data` | Named volume, or a host folder path (e.g. `/volume1/docker/gamified-life`) mounted on `/data`. |
+
+**Folder permissions**: with the default named volume, Docker creates it owned by uid 1000, so `PUID`/`GID` must stay `1000`/`1000`; changing them would make `/data` unwritable. When `DATA_VOLUME` is a host path, that folder must belong to `PUID:GID` (for example `chown -R 1000:1000 /path`, or set `PUID`/`GID` to the owner: `id <user>` over SSH). The container refuses to start, with a clear log, if `/data` or an existing database file in it is not writable.
+
+**Update**: re-pull the image and recreate the container. In Portainer, open the stack, **Editor**, enable **Re-pull image**, **Update the stack**. With the CLI: `docker compose pull && docker compose up -d`. To move to a version, set `APP_VERSION`. Data is kept.
+
+**Backup**: stop the stack, then copy the data. For a host folder, copy it. For the named volume: `docker run --rm -v gamified-life-data:/data -v "$PWD":/backup alpine tar czf /backup/gamified-life-data.tgz -C /data .` Restore by extracting into the volume or folder.
+
+**Build from the sources** (development): `docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build`.
 
 **Reverse proxy**: pass `X-Forwarded-Proto` (for the Secure cookie) and `X-Forwarded-For`, and keep the original `Host` header (otherwise Server Actions reject the Origin).
 
-**Password reset**: set `RESET_AUTH: "true"` (uncomment it), run `docker compose up -d`, open `/setup` and create a new account, then remove the line and run `docker compose up -d` again. While `RESET_AUTH` is true the account is deleted at **every** start, so do not leave it set. Game data is kept; only the login and its sessions are deleted.
+**Password reset**: add the environment variable `RESET_AUTH=true` (under `environment:` in the compose), redeploy, open `/setup` and create a new account, then remove it and redeploy. While `RESET_AUTH` is true the account is deleted at **every** start, so do not leave it set. Game data is kept; only the login and its sessions are deleted.
