@@ -13,6 +13,7 @@ export const ERROR_MESSAGES: Record<ServiceErrorCode, string> = {
   NOT_SET_UP: "Le joueur n'est pas encore initialisé.",
   HAS_HISTORY: "Cet élément a un historique : archive-le plutôt que de le supprimer.",
   NOTHING_TO_UNDO: "Il n'y a rien à annuler aujourd'hui.",
+  NOT_COMPLETED: "Cet élément n'est pas terminé.",
   ALREADY_REVERSED: "Cette opération a déjà été annulée.",
   INTERNAL: "Une erreur inattendue est survenue.",
   ALREADY_DONE_TODAY: "Cette habitude est déjà faite aujourd'hui.",
@@ -51,5 +52,11 @@ export const NOTIFICATION_KINDS = [
   "LEVEL_UP",
   "RANK_UP",
   "STREAK_LOST",
+  "TASK",
+  "QUEST",
+  "SKILL",
+  "PURCHASE",
+  "REWARD",
+  "STAT_UPGRADE",
 ] as const;
 export type NotificationKind = (typeof NOTIFICATION_KINDS)[number];

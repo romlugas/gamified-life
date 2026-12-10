@@ -1,5 +1,5 @@
 import type { PrismaClient } from "../../generated/prisma/client";
-import { seedDatabase } from "../seed";
+import { AVATAR_ID, seedDatabase } from "../seed";
 import { createContext, type ServiceContext } from "./context";
 import { ServiceError, type ServiceErrorCode } from "./errors";
 
@@ -19,11 +19,19 @@ export async function resetGame(db: PrismaClient): Promise<void> {
   await db.notification.deleteMany();
   await db.habitLog.deleteMany();
   await db.habit.deleteMany();
+  await db.task.deleteMany();
+  await db.quest.deleteMany();
+  await db.skill.deleteMany();
+  await db.marketItem.deleteMany();
+  await db.customReward.deleteMany();
   await db.transaction.deleteMany({ where: { reversalOfId: { not: null } } });
   await db.transaction.deleteMany();
   await db.statTransaction.deleteMany();
+  await db.statAttribute.deleteMany();
   await db.lifeArea.deleteMany();
-  await db.setting.deleteMany({ where: { key: "lastRolloverDay" } });
+  // Every setting goes (the seed marker included), so the seed writes the sample content again.
+  await db.setting.deleteMany();
+  await db.rank.deleteMany();
   await db.avatar.deleteMany();
   await seedDatabase(db);
 }
@@ -42,4 +50,30 @@ export async function errorOf(promise: Promise<unknown>): Promise<ServiceError> 
 export async function expectCode(promise: Promise<unknown>, code: ServiceErrorCode): Promise<void> {
   const error = await errorOf(promise);
   if (error.code !== code) throw new Error(`Expected ${code}, got ${error.code}: ${error.message}`);
+}
+
+/** Gives Gold through a real ledger row (an adjustment), so recomputing the totals agrees. */
+export async function grantGold(db: PrismaClient, gold: number): Promise<void> {
+  await db.$transaction([
+    db.transaction.create({
+      data: { gameDay: "2026-01-01", direction: "EARN", source: "ADJUSTMENT", gold, label: "test" },
+    }),
+    db.avatar.update({ where: { id: AVATAR_ID }, data: { gold: { increment: gold } } }),
+  ]);
+}
+
+/** Gives stat points through a real ledger row. */
+export async function grantStatPoints(db: PrismaClient, statPoints: number): Promise<void> {
+  await db.$transaction([
+    db.transaction.create({
+      data: {
+        gameDay: "2026-01-01",
+        direction: "EARN",
+        source: "ADJUSTMENT",
+        statPoints,
+        label: "test",
+      },
+    }),
+    db.avatar.update({ where: { id: AVATAR_ID }, data: { statPoints: { increment: statPoints } } }),
+  ]);
 }

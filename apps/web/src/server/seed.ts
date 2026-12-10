@@ -24,6 +24,8 @@ export const DEFAULT_SETTINGS = [
   { key: "sceneMode", value: "auto" },
   /** `auto` follows `prefers-reduced-motion`; `on` always reduces motion; `off` never does. */
   { key: "reducedMotion", value: "auto" },
+  /** Ask for a confirmation before spending stat points (the "Ne plus demander" checkbox). */
+  { key: "confirmStatUpgrade", value: true },
 ] as const;
 
 export const DEFAULT_STAT_ATTRIBUTES = [
