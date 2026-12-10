@@ -58,7 +58,7 @@ test("E1 checking a habit updates Gold, History and the dashboard; undo reverts 
   await page.goto("/habits");
   await page.getByRole("button", { name: t("habit.undoLabel", { name: HABIT }) }).click();
   await expect(page.getByRole("button", { name: t("habit.execute") }).first()).toBeVisible();
-  await expect.poll(() => readGold(page)).toBe(gold1 - (gold1 - gold0));
+  await expect.poll(() => readGold(page)).toBe(gold0);
 });
 
 test("E1 a non repeatable habit cannot be checked twice the same day", async ({ page }) => {

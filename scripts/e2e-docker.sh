@@ -12,9 +12,7 @@ cleanup() { docker rm -f "$NAME" >/dev/null 2>&1 || true; rm -rf "$DATA"; }
 trap cleanup EXIT
 
 docker build -t gamified-life:e2e .
-start() {
-  docker start "$NAME" >/dev/null 2>&1 || docker run -d --name "$NAME" -e PORT=3000 -e TZ=Europe/Paris \
-    -p "127.0.0.1:${PORT}:3000" -v "$DATA:/data" gamified-life:e2e >/dev/null
+wait_healthy() {
   for _ in $(seq 1 60); do
     curl -fsS "http://127.0.0.1:${PORT}/api/health" >/dev/null 2>&1 && return 0
     sleep 1
@@ -22,6 +20,11 @@ start() {
   docker logs "$NAME" | tail -20
   echo "container did not become healthy" >&2
   return 1
+}
+start() {
+  docker start "$NAME" >/dev/null 2>&1 || docker run -d --name "$NAME" -e PORT=3000 -e TZ=Europe/Paris \
+    -p "127.0.0.1:${PORT}:3000" -v "$DATA:/data" gamified-life:e2e >/dev/null
+  wait_healthy
 }
 run_phase() {
   (cd apps/web && E2E_BASE_URL="http://127.0.0.1:${PORT}" E2E_PHASE="$1" \
@@ -31,9 +34,6 @@ run_phase() {
 start
 run_phase seed
 docker restart "$NAME" >/dev/null
-for _ in $(seq 1 60); do
-  curl -fsS "http://127.0.0.1:${PORT}/api/health" >/dev/null 2>&1 && break
-  sleep 1
-done
+wait_healthy
 run_phase verify
 echo "OK: data persisted after container restart"
