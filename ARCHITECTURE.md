@@ -71,7 +71,7 @@ Two engineers should not edit the same area in parallel. If a ticket needs to cr
 | `apps/web/src/app/**` (except `api/`), `apps/web/src/components/**`, `apps/web/src/styles/**`, `apps/web/src/i18n/**` | Frontend Engineer |
 | `apps/web/public/models/**`, `docs/design/**` | Designer |
 | Root `package.json`, tooling configs, `scripts/**`, `Dockerfile`, `docker-compose*.yml`, `.dockerignore`, `.github/**` (CI) | DevOps Engineer |
-| `apps/web/e2e/**`, `docs/qa/**` | QA Engineer |
+| `apps/web/e2e/**`, `apps/web/e2e-docker/**`, `apps/web/playwright.config.ts`, `docs/qa/**` | QA Engineer (`scripts/e2e*.sh`: QA writes, DevOps reviews) |
 | `ARCHITECTURE.md`, `CONTRIBUTING.md`, `docs/adr/**`, `docs/spec/**` | CTO |
 | `README.md` | DevOps (run and deploy sections), CTO (review) |
 
