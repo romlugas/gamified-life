@@ -14,7 +14,7 @@ scripts/check.sh  # typecheck, lint, test, build
 
 `scripts/check.sh` is the single check entry point. GitHub Actions (`.github/workflows/ci.yml`) runs it on every pull request into `develop`/`main` and on every push to them; no secrets, nothing is published.
 
-End-to-end tests (not part of `check.sh` or CI yet):
+End-to-end tests (`e2e.sh` runs in CI as the `e2e` job on every pull request; `e2e-docker.sh` stays manual or release-time):
 
 ```bash
 scripts/e2e.sh         # Playwright against a production build, fresh temporary database per run
