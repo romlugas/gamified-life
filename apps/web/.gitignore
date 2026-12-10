@@ -1,0 +1,4 @@
+# Local SQLite database and generated Prisma client (never committed)
+/data/
+/src/generated/
+/prisma/dist/

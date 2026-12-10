@@ -1,0 +1,395 @@
+// Gamified Life data model (spec docs/spec/engine.md section 10, ADR 0001 D3/D4).
+//
+// Single tenant: game tables have no userId. Amounts (EXP, Gold, stat points) are integers.
+// Calendar days are "game day" strings (YYYY-MM-DD). Instants are stored in UTC.
+// The Transaction table is the ledger and the source of truth; cached totals on Avatar and
+// LifeArea are rebuilt from it by recomputeTotals() when they drift.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// ---------------------------------------------------------------- Enums
+
+enum Difficulty {
+  EASY
+  NORMAL
+  HARD
+  GOD_MODE
+}
+
+enum TaskDifficulty {
+  EASY
+  MEDIUM
+  HARD
+  FOCUS
+}
+
+enum TaskStage {
+  CAPTURE
+  PENDING
+  ADVANCING
+  COMPLETED
+}
+
+enum QuestStage {
+  CAPTURE
+  QUEUED
+  ADVANCING
+  COMPLETED
+}
+
+enum TransactionDirection {
+  EARN
+  SPEND
+}
+
+enum TransactionSource {
+  HABIT
+  TASK
+  QUEST
+  SKILL
+  LOGIN
+  REWARD
+  MARKET
+  ADJUSTMENT
+}
+
+// ---------------------------------------------------------------- Auth
+
+/// At most one row (single local account, ADR 0001 D5).
+model User {
+  id           String   @id @default(cuid())
+  username     String   @unique
+  /// scrypt hash with its parameters, encoded in one string.
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Session {
+  /// Random 32-byte token, also the cookie value.
+  id         String   @id
+  expiresAt  DateTime
+  lastSeenAt DateTime @default(now())
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([expiresAt])
+}
+
+// ---------------------------------------------------------------- Settings and player
+
+/// Key/value store: theme, scene mode, engine config overrides, lastRolloverDay.
+model Setting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+/// Singleton (one player). The seed creates it with the fixed id "avatar".
+model Avatar {
+  id             String   @id @default(cuid())
+  name           String
+  primaryColor   String
+  secondaryColor String
+  /// Base EXP of the daily login (spec section 5).
+  loginExp       Int      @default(20)
+  /// Base Gold of the daily login.
+  baseGold       Int      @default(10)
+  // Cached totals, rebuilt from the ledger by recomputeTotals().
+  totalExp       Int      @default(0)
+  gold           Int      @default(0)
+  statPoints     Int      @default(0)
+  loginStreak    Int      @default(0)
+  /// Game day of the last login claim.
+  lastLoginDay   String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Rank {
+  id        String   @id @default(cuid())
+  /// 1 to 10, unique. Thresholds must be strictly increasing, tier 1 starts at level 1.
+  tier      Int      @unique
+  name      String
+  minLevel  Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ---------------------------------------------------------------- Life areas and entities
+
+model LifeArea {
+  id           String   @id @default(cuid())
+  name         String
+  purpose      String   @default("")
+  barColor     String   @default("#6366f1")
+  icon         String   @default("")
+  /// Manual EXP set by the player (recorded as ADJUSTMENT transactions).
+  manualExp    Int      @default(0)
+  sortOrder    Int      @default(0)
+  archived     Boolean  @default(false)
+  // Cached totals.
+  totalExp     Int      @default(0)
+  totalGold    Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  habits       Habit[]
+  tasks        Task[]
+  quests       Quest[]
+  skills       Skill[]
+  transactions Transaction[]
+}
+
+model Habit {
+  id           String     @id @default(cuid())
+  name         String
+  lifeAreaId   String?
+  difficulty   Difficulty @default(NORMAL)
+  habitExp     Int        @default(50)
+  habitGold    Int        @default(5)
+  repeatable   Boolean    @default(false)
+  color        String     @default("#22c55e")
+  archived     Boolean    @default(false)
+  // Cached streak.
+  streak       Int        @default(0)
+  lastDoneDay  String?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  lifeArea     LifeArea?  @relation(fields: [lifeAreaId], references: [id], onDelete: SetNull)
+  logs         HabitLog[]
+
+  @@index([lifeAreaId])
+}
+
+model HabitLog {
+  id            String      @id @default(cuid())
+  habitId       String
+  gameDay       String
+  transactionId String
+  createdAt     DateTime    @default(now())
+
+  habit         Habit       @relation(fields: [habitId], references: [id], onDelete: Cascade)
+  transaction   Transaction @relation(fields: [transactionId], references: [id], onDelete: Restrict)
+
+  @@index([habitId, gameDay])
+  @@index([gameDay])
+  @@index([transactionId])
+}
+
+model Task {
+  id                      String         @id @default(cuid())
+  title                   String
+  notes                   String         @default("")
+  difficulty              TaskDifficulty @default(MEDIUM)
+  taskExp                 Int            @default(100)
+  stage                   TaskStage      @default(CAPTURE)
+  due                     DateTime?
+  completedAt             DateTime?
+  lifeAreaId              String?
+  questId                 String?
+  skillId                 String?
+  customRewardId          String?
+  completionTransactionId String?
+  createdAt               DateTime       @default(now())
+  updatedAt               DateTime       @updatedAt
+
+  lifeArea                LifeArea?      @relation(fields: [lifeAreaId], references: [id], onDelete: SetNull)
+  quest                   Quest?         @relation(fields: [questId], references: [id], onDelete: SetNull)
+  skill                   Skill?         @relation(fields: [skillId], references: [id], onDelete: SetNull)
+  /// Informational in V1: "what I will treat myself to". Pays nothing.
+  customReward            CustomReward?  @relation(fields: [customRewardId], references: [id], onDelete: SetNull)
+  completionTransaction   Transaction?   @relation("TaskCompletion", fields: [completionTransactionId], references: [id], onDelete: SetNull)
+  subTasks                SubTask[]
+
+  @@index([lifeAreaId])
+  @@index([questId])
+  @@index([skillId])
+  @@index([customRewardId])
+  @@index([completionTransactionId])
+  @@index([stage])
+}
+
+/// A checklist item inside a task. No reward.
+model SubTask {
+  id        String   @id @default(cuid())
+  taskId    String
+  title     String
+  done      Boolean  @default(false)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  task      Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  @@index([taskId])
+}
+
+model Quest {
+  id                      String       @id @default(cuid())
+  title                   String
+  description             String       @default("")
+  deadline                DateTime?
+  stage                   QuestStage   @default(CAPTURE)
+  difficulty              Difficulty   @default(NORMAL)
+  questExp                Int          @default(500)
+  lifeAreaId              String?
+  completedAt             DateTime?
+  completionTransactionId String?
+  createdAt               DateTime     @default(now())
+  updatedAt               DateTime     @updatedAt
+
+  lifeArea                LifeArea?    @relation(fields: [lifeAreaId], references: [id], onDelete: SetNull)
+  completionTransaction   Transaction? @relation("QuestCompletion", fields: [completionTransactionId], references: [id], onDelete: SetNull)
+  tasks                   Task[]
+
+  @@index([lifeAreaId])
+  @@index([completionTransactionId])
+  @@index([stage])
+}
+
+model Skill {
+  id                      String       @id @default(cuid())
+  title                   String
+  description             String       @default("")
+  deadline                DateTime?
+  stage                   QuestStage   @default(CAPTURE)
+  difficulty              Difficulty   @default(NORMAL)
+  skillExp                Int          @default(1000)
+  lifeAreaId              String?
+  masteredAt              DateTime?
+  completionTransactionId String?
+  createdAt               DateTime     @default(now())
+  updatedAt               DateTime     @updatedAt
+
+  lifeArea                LifeArea?    @relation(fields: [lifeAreaId], references: [id], onDelete: SetNull)
+  completionTransaction   Transaction? @relation("SkillCompletion", fields: [completionTransactionId], references: [id], onDelete: SetNull)
+  tasks                   Task[]
+
+  @@index([lifeAreaId])
+  @@index([completionTransactionId])
+  @@index([stage])
+}
+
+// ---------------------------------------------------------------- Shop
+
+model MarketItem {
+  id           String    @id @default(cuid())
+  name         String
+  description  String    @default("")
+  price        Int
+  /// Only sent to the client after the purchase.
+  discountCode String?
+  repeatable   Boolean   @default(false)
+  claimedAt    DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model CustomReward {
+  id          String   @id @default(cuid())
+  name        String
+  description String   @default("")
+  price       Int
+  repeatable  Boolean  @default(true)
+  icon        String   @default("")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  tasks       Task[]
+}
+
+// ---------------------------------------------------------------- Ledger
+
+/// The ledger. Rows are never deleted: an undo writes a reversal with opposite amounts.
+model Transaction {
+  id            String               @id @default(cuid())
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
+  gameDay       String
+  direction     TransactionDirection
+  source        TransactionSource
+  /// Id of the habit, task, quest, skill, item... that caused the row.
+  sourceId      String?
+  lifeAreaId    String?
+  exp           Int                  @default(0)
+  gold          Int                  @default(0)
+  statPoints    Int                  @default(0)
+  label         String
+  reversalOfId  String?
+
+  lifeArea      LifeArea?            @relation(fields: [lifeAreaId], references: [id], onDelete: SetNull)
+  reversalOf    Transaction?         @relation("Reversal", fields: [reversalOfId], references: [id], onDelete: Restrict)
+  reversals     Transaction[]        @relation("Reversal")
+  habitLogs     HabitLog[]
+  notifications Notification[]
+  completedTasks  Task[]             @relation("TaskCompletion")
+  completedQuests Quest[]            @relation("QuestCompletion")
+  completedSkills Skill[]            @relation("SkillCompletion")
+
+  @@index([gameDay])
+  @@index([source])
+  @@index([lifeAreaId])
+  @@index([reversalOfId])
+  @@index([createdAt])
+}
+
+/// Kinds are free strings validated in code: ACTION, LEVEL_UP, RANK_UP, STREAK_LOST, PURCHASE...
+model Notification {
+  id            String       @id @default(cuid())
+  kind          String
+  title         String
+  body          String       @default("")
+  exp           Int          @default(0)
+  gold          Int          @default(0)
+  readAt        DateTime?
+  transactionId String?
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  transaction   Transaction? @relation(fields: [transactionId], references: [id], onDelete: SetNull)
+
+  @@index([readAt])
+  @@index([transactionId])
+  @@index([createdAt])
+}
+
+// ---------------------------------------------------------------- Stats
+
+model StatAttribute {
+  id           String            @id @default(cuid())
+  name         String
+  description  String            @default("")
+  color        String
+  /// 0 to 100.
+  level        Int               @default(0)
+  sortOrder    Int               @default(0)
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+
+  transactions StatTransaction[]
+}
+
+model StatTransaction {
+  id          String        @id @default(cuid())
+  attributeId String
+  fromLevel   Int
+  toLevel     Int
+  cost        Int
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  attribute   StatAttribute @relation(fields: [attributeId], references: [id], onDelete: Restrict)
+
+  @@index([attributeId])
+}

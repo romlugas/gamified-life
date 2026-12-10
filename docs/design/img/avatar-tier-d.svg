@@ -1,0 +1,717 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+<title id="t">Avatar, tier group D (ranks 7-8)</title>
+<style>
+.m-primary1{fill:rgb(79,107,216);fill:color-mix(in srgb, var(--avatar-primary, #4F6BD8) 100%, black);stroke:rgb(79,107,216);stroke:color-mix(in srgb, var(--avatar-primary, #4F6BD8) 100%, black)}
+.m-primary2{fill:rgb(65,88,177);fill:color-mix(in srgb, var(--avatar-primary, #4F6BD8) 82%, black);stroke:rgb(65,88,177);stroke:color-mix(in srgb, var(--avatar-primary, #4F6BD8) 82%, black)}
+.m-primary3{fill:rgb(51,68,138);fill:color-mix(in srgb, var(--avatar-primary, #4F6BD8) 64%, black);stroke:rgb(51,68,138);stroke:color-mix(in srgb, var(--avatar-primary, #4F6BD8) 64%, black)}
+.m-secondary1{fill:rgb(138,90,60);fill:color-mix(in srgb, var(--avatar-secondary, #8A5A3C) 100%, black);stroke:rgb(138,90,60);stroke:color-mix(in srgb, var(--avatar-secondary, #8A5A3C) 100%, black)}
+.m-secondary2{fill:rgb(113,74,49);fill:color-mix(in srgb, var(--avatar-secondary, #8A5A3C) 82%, black);stroke:rgb(113,74,49);stroke:color-mix(in srgb, var(--avatar-secondary, #8A5A3C) 82%, black)}
+.m-secondary3{fill:rgb(88,58,38);fill:color-mix(in srgb, var(--avatar-secondary, #8A5A3C) 64%, black);stroke:rgb(88,58,38);stroke:color-mix(in srgb, var(--avatar-secondary, #8A5A3C) 64%, black)}
+.m-trim1{fill:rgb(139,124,246);fill:color-mix(in srgb, var(--avatar-trim, #8B7CF6) 100%, black);stroke:rgb(139,124,246);stroke:color-mix(in srgb, var(--avatar-trim, #8B7CF6) 100%, black)}
+.m-trim2{fill:rgb(114,102,202);fill:color-mix(in srgb, var(--avatar-trim, #8B7CF6) 82%, black);stroke:rgb(114,102,202);stroke:color-mix(in srgb, var(--avatar-trim, #8B7CF6) 82%, black)}
+.m-trim3{fill:rgb(89,79,157);fill:color-mix(in srgb, var(--avatar-trim, #8B7CF6) 64%, black);stroke:rgb(89,79,157);stroke:color-mix(in srgb, var(--avatar-trim, #8B7CF6) 64%, black)}
+.m-skin1{fill:rgb(201,154,116);fill:rgb(201,154,116);stroke:rgb(201,154,116);stroke:rgb(201,154,116)}
+.m-skin2{fill:rgb(165,126,95);fill:rgb(165,126,95);stroke:rgb(165,126,95);stroke:rgb(165,126,95)}
+.m-skin3{fill:rgb(129,99,74);fill:rgb(129,99,74);stroke:rgb(129,99,74);stroke:rgb(129,99,74)}
+.m-metal1{fill:rgb(154,163,181);fill:rgb(154,163,181);stroke:rgb(154,163,181);stroke:rgb(154,163,181)}
+.m-metal2{fill:rgb(126,134,148);fill:rgb(126,134,148);stroke:rgb(126,134,148);stroke:rgb(126,134,148)}
+.m-metal3{fill:rgb(99,104,116);fill:rgb(99,104,116);stroke:rgb(99,104,116);stroke:rgb(99,104,116)}
+.m-wood1{fill:rgb(122,85,52);fill:rgb(122,85,52);stroke:rgb(122,85,52);stroke:rgb(122,85,52)}
+.m-wood2{fill:rgb(100,70,43);fill:rgb(100,70,43);stroke:rgb(100,70,43);stroke:rgb(100,70,43)}
+.m-wood3{fill:rgb(78,54,33);fill:rgb(78,54,33);stroke:rgb(78,54,33);stroke:rgb(78,54,33)}
+.m-cloth1{fill:rgb(58,63,79);fill:rgb(58,63,79);stroke:rgb(58,63,79);stroke:rgb(58,63,79)}
+.m-cloth2{fill:rgb(48,52,65);fill:rgb(48,52,65);stroke:rgb(48,52,65);stroke:rgb(48,52,65)}
+.m-cloth3{fill:rgb(37,40,51);fill:rgb(37,40,51);stroke:rgb(37,40,51);stroke:rgb(37,40,51)}
+.m-glow1{fill:rgb(255,226,154);fill:rgb(255,226,154);stroke:rgb(255,226,154);stroke:rgb(255,226,154)}
+.m-glow2{fill:rgb(209,185,126);fill:rgb(209,185,126);stroke:rgb(209,185,126);stroke:rgb(209,185,126)}
+.m-glow3{fill:rgb(163,145,99);fill:rgb(163,145,99);stroke:rgb(163,145,99);stroke:rgb(163,145,99)}
+path{stroke-width:0.6;stroke-linejoin:round}
+</style>
+<path class="m-glow2" d="M117.5 141.6L118.1 145.3L118.7 142.5ZM132.5 141.1L119 143L132.5 142.9ZM117.5 141.6L118.7 142.5L118.1 138.8ZM132.5 141.1L119 141.2L119 143Z"/>
+<path class="m-glow3" d="M118.1 145.3L119.6 145.2L120.2 142.5Z"/>
+<path class="m-primary2" d="M100.8 181.5L96.7 210.2L96.9 211.2Z"/>
+<path class="m-glow2" d="M145.8 141.5L132.5 141.1L132.5 142.9Z"/>
+<path class="m-glow1" d="M120.2 142.5L119.6 138.8L118.1 138.8Z"/>
+<path class="m-primary3" d="M100.8 181.5L96.9 211.2L116.1 211ZM117.6 181.5L116.1 211L134.2 211.3Z"/>
+<path class="m-glow3" d="M146.7 145.6L147.8 142L146.7 139.2ZM119 141.2L106 143.6L119 143Z"/>
+<path class="m-glow2" d="M145.8 141.5L132.5 142.9L145.8 143.3Z"/>
+<path class="m-glow3" d="M118.1 145.3L120.2 142.5L118.7 142.5Z"/>
+<path class="m-glow1" d="M120.2 142.5L118.1 138.8L118.7 142.5Z"/>
+<path class="m-primary2" d="M100.8 181.5L100.7 180.6L96.7 210.2Z"/>
+<path class="m-glow3" d="M145.2 145.5L146.7 145.6L145.6 142.8ZM119 141.2L106 141.8L106 143.6ZM146.7 145.6L146.7 139.2L145.6 142.8Z"/>
+<path class="m-glow1" d="M145.6 142.8L146.7 139.2L145.2 139.1Z"/>
+<path class="m-glow3" d="M145.2 145.5L145.6 142.8L144.1 142.8Z"/>
+<path class="m-primary3" d="M100.8 181.5L116.1 211L117.6 181.5Z"/>
+<path class="m-glow1" d="M145.6 142.8L145.2 139.1L144.1 142.8Z"/>
+<path class="m-primary2" d="M133.4 181.7L134.2 211.3L150.6 212.1Z"/>
+<path class="m-glow2" d="M157.9 142.4L145.8 141.5L145.8 143.3Z"/>
+<path class="m-primary3" d="M117.6 181.5L134.2 211.3L133.4 181.7Z"/>
+<path class="m-glow3" d="M106 141.8L94.5 144.6L106 143.6Z"/>
+<path class="m-glow2" d="M157.9 142.4L145.8 143.3L157.9 144.2Z"/>
+<path class="m-glow3" d="M106 141.8L94.5 142.8L94.5 144.6Z"/>
+<path class="m-primary2" d="M133.4 181.7L150.6 212.1L147.9 182.5ZM104.6 151.9L100.7 180.6L100.8 181.5Z"/>
+<path class="m-primary3" d="M104.6 151.9L100.8 181.5L117.6 181.5ZM119 151.9L117.6 181.5L133.4 181.7Z"/>
+<path class="m-primary2" d="M104.6 151.9L104.7 151L100.7 180.6ZM147.9 182.5L150.6 212.1L165.6 213.5Z"/>
+<path class="m-glow2" d="M91.5 143.4L93.6 146.9L95.7 144.1Z"/>
+<path class="m-glow3" d="M93.6 146.9L94.8 146.8L96.9 143.9Z"/>
+<path class="m-glow2" d="M91.5 143.4L95.7 144.1L93.6 140.5ZM167.9 143.7L157.9 142.4L157.9 144.2ZM96.9 143.9L94.8 140.3L93.6 140.5Z"/>
+<path class="m-glow3" d="M93.6 146.9L96.9 143.9L95.7 144.1Z"/>
+<path class="m-glow2" d="M96.9 143.9L93.6 140.5L95.7 144.1Z"/>
+<path class="m-primary3" d="M104.6 151.9L117.6 181.5L119 151.9Z"/>
+<path class="m-primary2" d="M132.7 152.2L133.4 181.7L147.9 182.5Z"/>
+<path class="m-primary3" d="M119 151.9L133.4 181.7L132.7 152.2Z"/>
+<path class="m-glow3" d="M94.5 142.8L85.4 146L94.5 144.6Z"/>
+<path class="m-glow2" d="M167.9 143.7L157.9 144.2L167.9 145.5Z"/>
+<path class="m-primary2" d="M147.9 182.5L165.6 213.5L161.2 183.7Z"/>
+<path class="m-glow3" d="M168.8 147.8L171.3 144.3L168.8 141.4Z"/>
+<path class="m-primary2" d="M108.5 122.2L104.7 151L104.6 151.9Z"/>
+<path class="m-glow3" d="M167.8 147.7L168.8 147.8L166.3 144.9Z"/>
+<path class="m-primary2" d="M132.7 152.2L147.9 182.5L145.2 152.8Z"/>
+<path class="m-glow3" d="M94.5 142.8L85.4 144.2L85.4 146ZM167.8 147.7L166.3 144.9L165.3 144.7Z"/>
+<path class="m-glow1" d="M166.3 144.9L168.8 141.4L167.8 141.2Z"/>
+<path class="m-glow3" d="M168.8 147.8L168.8 141.4L166.3 144.9Z"/>
+<path class="m-glow1" d="M166.3 144.9L167.8 141.2L165.3 144.7Z"/>
+<path class="m-primary3" d="M108.5 122.2L104.6 151.9L119 151.9Z"/>
+<path class="m-primary2" d="M145.2 152.8L147.9 182.5L161.2 183.7Z"/>
+<path class="m-primary3" d="M120.5 122.4L119 151.9L132.7 152.2Z"/>
+<path class="m-glow2" d="M175.2 145.3L167.9 143.7L167.9 145.5Z"/>
+<path class="m-primary2" d="M161.2 183.7L165.6 213.5L179.7 215.4Z"/>
+<path class="m-primary3" d="M108.5 122.2L119 151.9L120.5 122.4Z"/>
+<path class="m-primary2" d="M131.9 122.6L132.7 152.2L145.2 152.8Z"/>
+<path class="m-primary3" d="M120.5 122.4L132.7 152.2L131.9 122.6Z"/>
+<path class="m-primary2" d="M145.2 152.8L161.2 183.7L156.8 153.8Z"/>
+<path class="m-glow3" d="M85.4 144.2L79.1 147.7L85.4 146Z"/>
+<path class="m-glow2" d="M175.2 145.3L167.9 145.5L175.2 147.1Z"/>
+<path class="m-primary2" d="M131.9 122.6L145.2 152.8L142.4 123.2ZM142.4 123.2L145.2 152.8L156.8 153.8Z"/>
+<path class="m-primary3" d="M112.3 92.6L108.5 122.2L120.5 122.4Z"/>
+<path class="m-primary2" d="M161.2 183.7L179.7 215.4L173.8 185.2ZM156.8 153.8L161.2 183.7L173.8 185.2ZM121.9 92.8L120.5 122.4L131.9 122.6Z"/>
+<path class="m-primary3" d="M173.8 185.2L179.7 215.4L181.9 214.5Z"/>
+<path class="m-glow3" d="M85.4 144.2L79.1 145.9L79.1 147.7Z"/>
+<path class="m-primary3" d="M173.8 185.2L181.9 214.5L175.9 184.4ZM112.3 92.6L120.5 122.4L121.9 92.8Z"/>
+<path class="m-primary2" d="M131 93.1L131.9 122.6L142.4 123.2Z"/>
+<path class="m-primary1" d="M112.3 92.6L122.4 91.8L112.7 91.7Z"/>
+<path class="m-primary2" d="M142.4 123.2L156.8 153.8L152.4 124Z"/>
+<path class="m-glow3" d="M78.3 150.1L78.9 149.9L81.9 146.8Z"/>
+<path class="m-primary2" d="M121.9 92.8L131.9 122.6L131 93.1Z"/>
+<path class="m-primary1" d="M112.3 92.6L121.9 92.8L122.4 91.8ZM121.9 92.8L131.9 92.1L122.4 91.8Z"/>
+<path class="m-glow2" d="M179.3 147.1L175.2 145.3L175.2 147.1ZM81.9 146.8L78.9 143.4L78.3 143.6ZM75.3 146.7L78.3 150.1L81.4 147Z"/>
+<path class="m-glow3" d="M78.3 150.1L81.9 146.8L81.4 147Z"/>
+<path class="m-glow2" d="M75.3 146.7L81.4 147L78.3 143.6Z"/>
+<path class="m-primary2" d="M156.8 153.8L173.8 185.2L167.9 155.1Z"/>
+<path class="m-glow2" d="M81.9 146.8L78.3 143.6L81.4 147Z"/>
+<path class="m-primary3" d="M167.9 155.1L173.8 185.2L175.9 184.4Z"/>
+<path class="m-primary1" d="M121.9 92.8L131 93.1L131.9 92.1Z"/>
+<path class="m-primary2" d="M152.4 124L156.8 153.8L167.9 155.1Z"/>
+<path class="m-primary3" d="M167.9 155.1L175.9 184.4L169.9 154.3Z"/>
+<path class="m-primary1" d="M131 93.1L141.1 92.6L131.9 92.1Z"/>
+<path class="m-primary2" d="M131 93.1L142.4 123.2L139.7 93.5ZM139.7 93.5L142.4 123.2L152.4 124Z"/>
+<path class="m-metal1" d="M116.9 187.7L123.7 186.9L115.3 186.5Z"/>
+<path class="m-cloth1" d="M116.9 191.6L122.9 190.9L115.5 190.6Z"/>
+<path class="m-secondary1" d="M103.6 214.3L127.4 211.6L112.6 210.9Z"/>
+<path class="m-cloth1" d="M116.9 191.6L115.5 190.6L109.5 191.3Z"/>
+<path class="m-metal1" d="M116.9 187.7L115.3 186.5L108.5 187.3Z"/>
+<path class="m-glow1" d="M77.6 146.7L76.1 147.7L79.1 145.9Z"/>
+<path class="m-glow3" d="M79.1 145.9L76.1 149.5L79.1 147.7Z"/>
+<path class="m-glow2" d="M179.3 147.1L175.2 147.1L179.3 148.9Z"/>
+<path class="m-primary1" d="M131 93.1L139.7 93.5L141.1 92.6Z"/>
+<path class="m-secondary1" d="M93 133.3L95.2 132.5L88.7 132.6Z"/>
+<path class="m-secondary3" d="M118.4 237.2L127.4 233.8L127.4 211.6Z"/>
+<path class="m-metal2" d="M97.1 121.6L101 121.6L93.6 119.8Z"/>
+<path class="m-secondary1" d="M93 133.3L99.4 133.2L95.2 132.5Z"/>
+<path class="m-skin3" d="M95.5 155.6L93 157.1L97 155Z"/>
+<path class="m-primary1" d="M139.7 93.5L149.7 93.2L141.1 92.6Z"/>
+<path class="m-secondary1" d="M97.1 121.6L100.5 121.4L94 120.3Z"/>
+<path class="m-primary3" d="M162 125L167.9 155.1L169.9 154.3Z"/>
+<path class="m-cloth2" d="M110.8 192.3L109.5 191.3L110.1 213.4Z"/>
+<path class="m-skin3" d="M96.5 150.9L97 155L98.7 150.1Z"/>
+<path class="m-primary2" d="M152.4 124L167.9 155.1L162 125Z"/>
+<path class="m-cloth1" d="M116.9 191.6L124.3 192L122.9 190.9Z"/>
+<path class="m-metal2" d="M110 188.5L108.5 187.3L109.2 214.7Z"/>
+<path class="m-skin3" d="M95.5 145.9L98.7 150.1L97 145.3ZM88.9 155.3L93 157.1L91.4 155.7Z"/>
+<path class="m-primary2" d="M139.7 93.5L152.4 124L148 94.1Z"/>
+<path class="m-secondary1" d="M93 133.3L88.7 132.6L86.5 133.5Z"/>
+<path class="m-metal1" d="M116.9 187.7L125.3 188.2L123.7 186.9Z"/>
+<path class="m-primary3" d="M162 125L169.9 154.3L163.9 124.1Z"/>
+<path class="m-skin2" d="M93 143.4L95.5 145.9L97 145.3Z"/>
+<path class="m-cloth1" d="M117.5 156.5L124.7 155.8L115.9 155.1Z"/>
+<path class="m-skin3" d="M87.3 150.4L88.9 155.3L91.4 155.7ZM91.4 155.7L93 157.1L95.5 155.6ZM96.5 150.9L95.5 155.6L97 155Z"/>
+<path class="m-cloth2" d="M110.8 192.3L110.1 213.4L111.3 214.4Z"/>
+<path class="m-metal2" d="M97.1 121.6L104.5 123.4L101 121.6ZM97.1 121.6L93.6 119.8L89.7 119.8Z"/>
+<path class="m-wood3" d="M96.2 142.9L94.6 141.6L91.8 154.5Z"/>
+<path class="m-wood1" d="M94.6 141.6L92 141.5L89.2 154.3Z"/>
+<path class="m-secondary1" d="M97.1 121.6L94 120.3L90.6 120.5Z"/>
+<path class="m-metal2" d="M110 188.5L109.2 214.7L110.6 215.8Z"/>
+<path class="m-secondary1" d="M97.1 121.6L103.6 122.7L100.5 121.4Z"/>
+<path class="m-cloth1" d="M116.9 191.6L109.5 191.3L110.8 192.3Z"/>
+<path class="m-skin3" d="M95.5 145.9L96.5 150.9L98.7 150.1Z"/>
+<path class="m-primary2" d="M148 94.1L152.4 124L162 125Z"/>
+<path class="m-skin1" d="M93 143.4L88.9 145.5L91.4 146Z"/>
+<path class="m-glow3" d="M179.7 151.1L176.7 148.2L176.5 147.9Z"/>
+<path class="m-primary1" d="M139.7 93.5L148 94.1L149.7 93.2Z"/>
+<path class="m-glow1" d="M77.6 146.7L74.6 148.6L76.1 147.7Z"/>
+<path class="m-cloth1" d="M117.5 156.5L115.9 155.1L108.6 155.9Z"/>
+<path class="m-secondary1" d="M128 142.7L125.4 140.3L111.3 141Z"/>
+<path class="m-glow3" d="M179.7 151.1L179.9 151.3L176.7 148.2Z"/>
+<path class="m-primary1" d="M128 144L125.8 141.7L112.4 142.3Z"/>
+<path class="m-glow3" d="M79.1 145.9L76.1 147.7L76.1 149.5Z"/>
+<path class="m-glow1" d="M176.7 148.2L179.7 144.6L176.5 147.9Z"/>
+<path class="m-secondary3" d="M97.2 138.6L99.4 137.7L99.4 133.2Z"/>
+<path class="m-skin1" d="M88.9 145.5L87.3 150.4L90.8 151.1Z"/>
+<path class="m-primary1" d="M128 144L140.5 142.4L125.8 141.7Z"/>
+<path class="m-metal1" d="M116.9 187.7L108.5 187.3L110 188.5Z"/>
+<path class="m-secondary1" d="M128 142.7L141 141.1L125.4 140.3Z"/>
+<path class="m-glow2" d="M179.9 151.3L183.1 148L179.9 144.9Z"/>
+<path class="m-skin1" d="M93 143.4L91.4 146L95.5 145.9Z"/>
+<path class="m-glow1" d="M176.7 148.2L179.9 144.9L179.7 144.6Z"/>
+<path class="m-secondary3" d="M103.6 122.7L95.6 147.5L98.5 147.3Z"/>
+<path class="m-wood3" d="M96.2 142.9L91.8 154.5L93.3 155.7Z"/>
+<path class="m-glow2" d="M179.9 151.3L179.9 144.9L176.7 148.2Z"/>
+<path class="m-wood3" d="M91 155.3L89.1 155.5L91.7 156.4Z"/>
+<path class="m-skin3" d="M87.3 150.4L91.4 155.7L90.8 151.1Z"/>
+<path class="m-cloth3" d="M124.3 192L118.1 214.8L123.7 214.1Z"/>
+<path class="m-secondary1" d="M93 133.3L97.2 134L99.4 133.2Z"/>
+<path class="m-skin3" d="M90.8 151.1L91.4 155.7L95.5 155.6Z"/>
+<path class="m-wood3" d="M91 155.3L91.7 156.4L93.3 155.7Z"/>
+<path class="m-skin1" d="M88.9 145.5L90.8 151.1L91.4 146Z"/>
+<path class="m-metal3" d="M125.3 188.2L118.3 216.2L124.5 215.5Z"/>
+<path class="m-skin3" d="M90.8 151.1L95.5 155.6L96.5 150.9Z"/>
+<path class="m-metal3" d="M104.5 123.4L96.1 140.2L99.6 140.2Z"/>
+<path class="m-wood1" d="M94.6 141.6L89.2 154.3L91.8 154.5Z"/>
+<path class="m-skin2" d="M91.4 146L96.5 150.9L95.5 145.9Z"/>
+<path class="m-wood3" d="M91 155.3L89.2 154.3L89.1 155.5Z"/>
+<path class="m-secondary1" d="M93 133.3L86.5 133.5L90.7 134.2Z"/>
+<path class="m-secondary2" d="M93.7 121.9L90.6 120.5L87.4 145.4Z"/>
+<path class="m-primary1" d="M148 94.1L157.9 94L149.7 93.2Z"/>
+<path class="m-secondary2" d="M86.5 138.1L90.7 134.2L86.5 133.5Z"/>
+<path class="m-cloth1" d="M116.9 191.6L118.3 192.7L124.3 192Z"/>
+<path class="m-cloth2" d="M110.2 157.3L108.6 155.9L109.5 191.1Z"/>
+<path class="m-skin2" d="M91.4 146L90.8 151.1L96.5 150.9Z"/>
+<path class="m-secondary3" d="M97.2 138.6L99.4 133.2L97.2 134Z"/>
+<path class="m-secondary2" d="M93.7 121.9L87.4 145.4L90 146.6Z"/>
+<path class="m-metal1" d="M139.1 188.9L146 188.1L137.6 187.6Z"/>
+<path class="m-cloth1" d="M139.1 192.8L145.2 192.1L137.7 191.7Z"/>
+<path class="m-secondary1" d="M125.9 215.5L149.7 212.8L134.9 212Z"/>
+<path class="m-trim3" d="M81.2 158.4L99.7 157.3L79.9 156.3Z"/>
+<path class="m-wood3" d="M91 155.3L93.3 155.7L91.8 154.5Z"/>
+<path class="m-metal3" d="M118.5 197.3L115.5 198.7L120.1 196.6Z"/>
+<path class="m-metal2" d="M93.2 121.6L89.7 119.8L86.3 136.9Z"/>
+<path class="m-trim1" d="M79.9 156.3L100.3 154.4L80.6 153.4Z"/>
+<path class="m-wood3" d="M91 155.3L91.8 154.5L89.2 154.3Z"/>
+<path class="m-primary3" d="M156.1 94.8L162 125L163.9 124.1Z"/>
+<path class="m-cloth1" d="M117.5 156.5L126.4 157.1L124.7 155.8ZM116.9 191.6L110.8 192.3L118.3 192.7Z"/>
+<path class="m-cloth2" d="M118.3 192.7L111.3 214.4L118.1 214.8Z"/>
+<path class="m-secondary1" d="M97.1 121.6L90.6 120.5L93.7 121.9ZM97.1 121.6L100.2 123L103.6 122.7Z"/>
+<path class="m-metal1" d="M116.9 187.7L118.4 189L125.3 188.2Z"/>
+<path class="m-metal3" d="M119.8 192.9L120.1 196.6L122 192Z"/>
+<path class="m-secondary1" d="M103.3 95.9L108.8 96.1L102.1 94ZM93 133.3L90.7 134.2L97.2 134Z"/>
+<path class="m-cloth2" d="M110.2 157.3L109.5 191.1L110.8 192.3Z"/>
+<path class="m-cloth1" d="M139.1 192.8L137.7 191.7L131.7 192.4Z"/>
+<path class="m-metal3" d="M118.5 188.1L122 192L120.1 187.4ZM111 196.9L115.5 198.7L113.9 197.4Z"/>
+<path class="m-metal1" d="M139.1 188.9L137.6 187.6L130.7 188.4Z"/>
+<path class="m-metal2" d="M97.1 121.6L100.6 123.5L104.5 123.4Z"/>
+<path class="m-cloth2" d="M118.3 192.7L110.8 192.3L111.3 214.4Z"/>
+<path class="m-cloth3" d="M124.3 192L118.3 192.7L118.1 214.8Z"/>
+<path class="m-metal2" d="M97.1 121.6L89.7 119.8L93.2 121.6Z"/>
+<path class="m-secondary2" d="M86.5 138.1L90.7 138.8L90.7 134.2Z"/>
+<path class="m-trim3" d="M81.2 158.4L101 159.5L99.7 157.3Z"/>
+<path class="m-secondary3" d="M103.6 122.7L100.2 123L95.6 147.5Z"/>
+<path class="m-primary2" d="M148 94.1L162 125L156.1 94.8Z"/>
+<path class="m-primary3" d="M156.1 94.8L163.9 124.1L157.9 94Z"/>
+<path class="m-metal2" d="M93.2 121.6L86.3 136.9L89.5 138.6ZM118.4 189L110.6 215.8L118.3 216.2Z"/>
+<path class="m-secondary3" d="M140.7 238.3L149.7 234.9L149.7 212.8Z"/>
+<path class="m-secondary2" d="M100.2 123L90 146.6L95.6 147.5Z"/>
+<path class="m-metal2" d="M115.5 185.6L118.5 188.1L120.1 187.4Z"/>
+<path class="m-metal3" d="M109.1 192.3L111 196.9L113.9 197.4Z"/>
+<path class="m-metal1" d="M116.9 187.7L110 188.5L118.4 189Z"/>
+<path class="m-secondary1" d="M103.3 95.9L102.1 94L96.6 93.8Z"/>
+<path class="m-metal3" d="M113.9 197.4L115.5 198.7L118.5 197.3Z"/>
+<path class="m-glow2" d="M181.4 149.9L180.8 147.9L179.3 147.1ZM179.9 149L179.3 147.1L179.3 148.9Z"/>
+<path class="m-metal1" d="M128 93.3L124.8 90.3L107.3 91Z"/>
+<path class="m-secondary1" d="M103.6 214.3L118.4 215.1L127.4 211.6Z"/>
+<path class="m-secondary2" d="M90.7 138.8L97.2 138.6L97.2 134Z"/>
+<path class="m-metal2" d="M118.4 189L110 188.5L110.6 215.8Z"/>
+<path class="m-metal3" d="M119.8 192.9L118.5 197.3L120.1 196.6ZM125.3 188.2L118.4 189L118.3 216.2ZM104.5 123.4L100.6 123.5L96.1 140.2Z"/>
+<path class="m-primary1" d="M148 94.1L156.1 94.8L157.9 94Z"/>
+<path class="m-metal1" d="M115.5 185.6L111 187.7L113.9 188.2Z"/>
+<path class="m-cloth1" d="M117.5 156.5L108.6 155.9L110.2 157.3Z"/>
+<path class="m-metal1" d="M128 93.3L144.2 91.3L124.8 90.3Z"/>
+<path class="m-metal3" d="M88.5 99.9L92.4 104.5L92.5 104.3Z"/>
+<path class="m-cloth3" d="M126.4 157.1L118.2 192.8L124.3 192.2Z"/>
+<path class="m-secondary1" d="M97.1 121.6L93.7 121.9L100.2 123Z"/>
+<path class="m-secondary2" d="M90.7 138.8L97.2 134L90.7 134.2Z"/>
+<path class="m-metal3" d="M118.5 188.1L119.8 192.9L122 192ZM87.9 93.9L88.5 99.9L88.6 99.7Z"/>
+<path class="m-secondary1" d="M128 142.7L111.3 141L107 142.6Z"/>
+<path class="m-secondary3" d="M118.4 237.2L127.4 211.6L118.4 215.1Z"/>
+<path class="m-primary1" d="M128 144L112.4 142.3L108.2 144Z"/>
+<path class="m-metal1" d="M111 187.7L109.1 192.3L113.3 193Z"/>
+<path class="m-secondary2" d="M97.8 95.7L96.6 93.8L91.1 119.8ZM100.2 123L93.7 121.9L90 146.6Z"/>
+<path class="m-trim3" d="M99.7 157.3L101 159.5L101.6 156.5Z"/>
+<path class="m-metal2" d="M97.1 121.6L93.2 121.6L100.6 123.5Z"/>
+<path class="m-cloth2" d="M133.1 193.5L131.7 192.4L132.3 214.6Z"/>
+<path class="m-secondary2" d="M97.8 95.7L91.1 119.8L92.2 121.4Z"/>
+<path class="m-metal2" d="M100.6 123.5L89.5 138.6L96.1 140.2Z"/>
+<path class="m-trim1" d="M79.9 156.3L99.7 157.3L100.3 154.4Z"/>
+<path class="m-metal1" d="M115.5 185.6L113.9 188.2L118.5 188.1Z"/>
+<path class="m-primary1" d="M128 144L147.8 144.1L140.5 142.4Z"/>
+<path class="m-cloth1" d="M139.1 192.8L146.5 193.1L145.2 192.1Z"/>
+<path class="m-metal2" d="M132.3 189.7L130.7 188.4L131.5 215.8Z"/>
+<path class="m-primary1" d="M128 90.7L124.7 88L108.7 88.7Z"/>
+<path class="m-metal3" d="M109.1 192.3L113.9 197.4L113.3 193Z"/>
+<path class="m-secondary1" d="M128 142.7L149 142.9L141 141.1ZM103.3 95.9L110 98L108.8 96.1Z"/>
+<path class="m-trim3" d="M99.7 157.3L101.6 156.5L100.3 154.4Z"/>
+<path class="m-cloth1" d="M138.5 157.6L145.8 156.7L136.9 156.4Z"/>
+<path class="m-metal1" d="M139.1 188.9L147.5 189.3L146 188.1ZM111 187.7L113.3 193L113.9 188.2Z"/>
+<path class="m-metal3" d="M113.3 193L113.9 197.4L118.5 197.3Z"/>
+<path class="m-primary1" d="M128 90.7L142.7 88.9L124.7 88Z"/>
+<path class="m-secondary3" d="M110 98L98.2 123.3L103.1 123.5Z"/>
+<path class="m-metal2" d="M100.6 123.5L93.2 121.6L89.5 138.6Z"/>
+<path class="m-metal3" d="M113.3 193L118.5 197.3L119.8 192.9Z"/>
+<path class="m-cloth2" d="M133.1 193.5L132.3 214.6L133.6 215.5Z"/>
+<path class="m-metal2" d="M113.9 188.2L119.8 192.9L118.5 188.1Z"/>
+<path class="m-cloth1" d="M138.5 157.6L136.9 156.4L129.6 157.3Z"/>
+<path class="m-secondary3" d="M107.4 102.8L103.3 104.8L109.5 102Z"/>
+<path class="m-metal2" d="M132.3 189.7L131.5 215.8L132.9 216.9Z"/>
+<path class="m-cloth1" d="M139.1 192.8L131.7 192.4L133.1 193.5Z"/>
+<path class="m-metal2" d="M113.9 188.2L113.3 193L119.8 192.9Z"/>
+<path class="m-cloth2" d="M119.1 157.9L110.8 192.3L118.2 192.8Z"/>
+<path class="m-cloth1" d="M117.5 156.5L119.1 157.9L126.4 157.1Z"/>
+<path class="m-secondary1" d="M103.3 95.9L96.6 93.8L97.8 95.7Z"/>
+<path class="m-metal1" d="M139.1 188.9L130.7 188.4L132.3 189.7Z"/>
+<path class="m-secondary3" d="M109 96.9L109.5 102L112.1 95.7Z"/>
+<path class="m-metal3" d="M88.5 99.9L92.5 104.3L88.6 99.7ZM87.9 93.9L88.6 99.7L88 93.7Z"/>
+<path class="m-secondary3" d="M107.4 90.3L112.1 95.7L109.5 89.5ZM97.1 102.3L103.3 104.8L101.1 103Z"/>
+<path class="m-cloth3" d="M146.5 193.1L140.4 215.9L145.9 215.2Z"/>
+<path class="m-glow2" d="M179.9 149L179.3 148.9L179.9 150.8Z"/>
+<path class="m-glow1" d="M74.6 148.6L76.7 149.6L76.1 147.7Z"/>
+<path class="m-cloth3" d="M126.4 157.1L119.1 157.9L118.2 192.8Z"/>
+<path class="m-glow2" d="M181.4 149.9L179.3 147.1L179.9 149Z"/>
+<path class="m-cloth2" d="M119.1 157.9L110.2 157.3L110.8 192.3Z"/>
+<path class="m-cloth1" d="M117.5 156.5L110.2 157.3L119.1 157.9Z"/>
+<path class="m-secondary2" d="M104.5 97.8L92.2 121.4L98.2 123.3Z"/>
+<path class="m-metal3" d="M147.5 189.3L140.5 217.3L146.8 216.6Z"/>
+<path class="m-metal1" d="M96.2 83.9L99.4 84L103 82.6Z"/>
+<path class="m-secondary2" d="M103.3 87.1L107.4 90.3L109.5 89.5Z"/>
+<path class="m-secondary3" d="M94.5 96.1L97.1 102.3L101.1 103Z"/>
+<path class="m-metal1" d="M96.2 83.9L90.7 87.9L94.4 86.2Z"/>
+<path class="m-secondary3" d="M101.1 103L103.3 104.8L107.4 102.8Z"/>
+<path class="m-secondary2" d="M103.6 236.5L118.4 215.1L103.6 214.3Z"/>
+<path class="m-cloth2" d="M131.3 158.5L129.6 157.3L131.7 192.5Z"/>
+<path class="m-secondary3" d="M109 96.9L107.4 102.8L109.5 102Z"/>
+<path class="m-cloth1" d="M139.1 192.8L140.5 193.8L146.5 193.1Z"/>
+<path class="m-secondary1" d="M103.3 95.9L104.5 97.8L110 98Z"/>
+<path class="m-secondary3" d="M110 98L104.5 97.8L98.2 123.3Z"/>
+<path class="m-secondary1" d="M103.3 87.1L97.1 89.8L101.1 90.5Z"/>
+<path class="m-secondary2" d="M103.6 236.5L118.4 237.2L118.4 215.1Z"/>
+<path class="m-cloth1" d="M138.5 157.6L147.4 157.9L145.8 156.7Z"/>
+<path class="m-metal3" d="M140.8 198.4L137.8 199.8L142.3 197.8Z"/>
+<path class="m-secondary2" d="M104.5 97.8L97.8 95.7L92.2 121.4Z"/>
+<path class="m-metal1" d="M96.2 83.9L94.4 86.2L99.4 84Z"/>
+<path class="m-secondary3" d="M107.4 90.3L109 96.9L112.1 95.7Z"/>
+<path class="m-metal1" d="M99.4 84L109.2 84.5L103 82.6Z"/>
+<path class="m-cloth1" d="M139.1 192.8L133.1 193.5L140.5 193.8Z"/>
+<path class="m-metal1" d="M128 93.3L107.3 91L101.9 93.1Z"/>
+<path class="m-cloth2" d="M131.3 158.5L131.7 192.5L133.1 193.5ZM140.5 193.8L133.6 215.5L140.4 215.9Z"/>
+<path class="m-secondary1" d="M97.1 89.8L94.5 96.1L100.2 97.1ZM103.3 95.9L97.8 95.7L104.5 97.8Z"/>
+<path class="m-metal1" d="M139.1 188.9L140.7 190.1L147.5 189.3Z"/>
+<path class="m-metal3" d="M142 194L142.3 197.8L144.2 193.1Z"/>
+<path class="m-primary2" d="M100.5 177.8L115.5 145.6L108.2 144Z"/>
+<path class="m-metal3" d="M140.8 189.2L144.2 193.1L142.3 188.6ZM133.2 198L137.8 199.8L136.2 198.5Z"/>
+<path class="m-cloth2" d="M140.5 193.8L133.1 193.5L133.6 215.5Z"/>
+<path class="m-cloth3" d="M146.5 193.1L140.5 193.8L140.4 215.9Z"/>
+<path class="m-secondary1" d="M103.3 87.1L101.1 90.5L107.4 90.3Z"/>
+<path class="m-primary1" d="M128 90.7L108.7 88.7L104 90.5Z"/>
+<path class="m-metal2" d="M140.7 190.1L132.9 216.9L140.5 217.3ZM137.8 186.8L140.8 189.2L142.3 188.6Z"/>
+<path class="m-metal3" d="M131.3 193.4L133.2 198L136.2 198.5Z"/>
+<path class="m-metal1" d="M139.1 188.9L132.3 189.7L140.7 190.1Z"/>
+<path class="m-secondary3" d="M94.5 96.1L101.1 103L100.2 97.1Z"/>
+<path class="m-metal3" d="M136.2 198.5L137.8 199.8L140.8 198.4Z"/>
+<path class="m-metal1" d="M128 93.3L154.1 93.4L144.2 91.3Z"/>
+<path class="m-cloth1" d="M138.5 157.6L129.6 157.3L131.3 158.5Z"/>
+<path class="m-primary3" d="M149.6 180.3L155.5 178L147.8 144.1Z"/>
+<path class="m-secondary1" d="M125.9 215.5L140.7 216.2L149.7 212.8Z"/>
+<path class="m-secondary2" d="M107 149.8L115 144.3L107 142.6Z"/>
+<path class="m-metal2" d="M140.7 190.1L132.3 189.7L132.9 216.9Z"/>
+<path class="m-metal3" d="M142 194L140.8 198.4L142.3 197.8ZM147.5 189.3L140.7 190.1L140.5 217.3Z"/>
+<path class="m-cloth3" d="M147.4 157.9L140.5 193.8L146.5 193Z"/>
+<path class="m-metal1" d="M137.8 186.8L133.2 188.8L136.2 189.3Z"/>
+<path class="m-secondary1" d="M97.1 89.8L100.2 97.1L101.1 90.5Z"/>
+<path class="m-metal1" d="M90.7 87.9L88 93.7L94.2 90.8Z"/>
+<path class="m-secondary3" d="M100.2 97.1L101.1 103L107.4 102.8Z"/>
+<path class="m-metal3" d="M140.8 189.2L142 194L144.2 193.1Z"/>
+<path class="m-primary1" d="M128 144L108.2 144L115.5 145.6Z"/>
+<path class="m-secondary1" d="M128 142.7L107 142.6L115 144.3Z"/>
+<path class="m-secondary3" d="M140.7 238.3L149.7 212.8L140.7 216.2Z"/>
+<path class="m-metal1" d="M133.2 188.8L131.3 193.4L135.5 194.1Z"/>
+<path class="m-glow1" d="M74.6 148.6L75.2 150.5L76.7 149.6Z"/>
+<path class="m-primary1" d="M128 90.7L152 90.8L142.7 88.9Z"/>
+<path class="m-metal1" d="M90.7 87.9L94.2 90.8L94.4 86.2Z"/>
+<path class="m-secondary3" d="M100.2 97.1L107.4 102.8L109 96.9Z"/>
+<path class="m-metal2" d="M103 87L113.1 89.1L109.2 84.5Z"/>
+<path class="m-secondary2" d="M101.1 90.5L109 96.9L107.4 90.3Z"/>
+<path class="m-primary1" d="M128 144L143.6 145.7L147.8 144.1Z"/>
+<path class="m-metal1" d="M137.8 186.8L136.2 189.3L140.8 189.2Z"/>
+<path class="m-secondary3" d="M144.7 151.7L149 150L149 142.9Z"/>
+<path class="m-metal1" d="M99.4 84L103 87L109.2 84.5Z"/>
+<path class="m-metal3" d="M88.6 99.7L92.5 104.3L98.8 101.4ZM131.3 193.4L136.2 198.5L135.5 194.1Z"/>
+<path class="m-secondary1" d="M128 142.7L144.7 144.5L149 142.9Z"/>
+<path class="m-metal3" d="M106 92L113.8 95.1L113.1 89.1Z"/>
+<path class="m-secondary2" d="M101.1 90.5L100.2 97.1L109 96.9Z"/>
+<path class="m-metal2" d="M88 93.7L88.6 99.7L95.9 96.4Z"/>
+<path class="m-metal1" d="M133.2 188.8L135.5 194.1L136.2 189.3ZM94.4 86.2L103 87L99.4 84Z"/>
+<path class="m-metal3" d="M135.5 194.1L136.2 198.5L140.8 198.4Z"/>
+<path class="m-metal1" d="M87.1 159.4L78.8 221.5L92.5 159.7Z"/>
+<path class="m-metal3" d="M78.8 221.5L92.9 160.4L92.5 159.7ZM135.5 194.1L140.8 198.4L142 194Z"/>
+<path class="m-primary2" d="M100.5 177.8L110.7 180.1L115.5 145.6Z"/>
+<path class="m-metal2" d="M136.2 189.3L142 194L140.8 189.2Z"/>
+<path class="m-skin1" d="M128 77.6L130.2 76.8L123.8 76.9Z"/>
+<path class="m-cloth1" d="M138.5 157.6L140.1 158.8L147.4 157.9Z"/>
+<path class="m-cloth2" d="M140.1 158.8L133.1 193.5L140.5 193.8Z"/>
+<path class="m-metal2" d="M136.2 189.3L135.5 194.1L142 194Z"/>
+<path class="m-primary3" d="M143.3 150.8L147 149.4L152 90.8Z"/>
+<path class="m-secondary2" d="M107 149.8L115 151.5L115 144.3Z"/>
+<path class="m-metal1" d="M94.4 86.2L94.2 90.8L103 87Z"/>
+<path class="m-metal3" d="M106 92L107.6 97.6L113.8 95.1Z"/>
+<path class="m-skin1" d="M128 77.6L134.5 77.5L130.2 76.8Z"/>
+<path class="m-metal2" d="M88 93.7L95.9 96.4L94.2 90.8ZM103 87L106 92L113.1 89.1Z"/>
+<path class="m-cloth1" d="M138.5 157.6L131.3 158.5L140.1 158.8Z"/>
+<path class="m-cloth3" d="M147.4 157.9L140.1 158.8L140.5 193.8Z"/>
+<path class="m-cloth2" d="M140.1 158.8L131.3 158.5L133.1 193.5Z"/>
+<path class="m-metal3" d="M144.7 145.8L149 144.2L154.1 93.4ZM88.6 99.7L98.8 101.4L95.9 96.4Z"/>
+<path class="m-glow3" d="M76.3 153.8L72.9 150.5L76.1 153.6Z"/>
+<path class="m-primary2" d="M109 149.1L113.3 92.4L104 90.5Z"/>
+<path class="m-skin1" d="M128 77.6L123.8 76.9L121.5 77.8Z"/>
+<path class="m-secondary2" d="M125.9 237.6L140.7 216.2L125.9 215.5Z"/>
+<path class="m-primary3" d="M149.6 180.3L147.8 144.1L143.6 145.7Z"/>
+<path class="m-glow2" d="M178.4 151.8L181.4 149.9L179.9 149Z"/>
+<path class="m-glow1" d="M72.9 150.5L76.3 147.4L76.1 147.2Z"/>
+<path class="m-secondary3" d="M144.7 151.7L149 142.9L144.7 144.5Z"/>
+<path class="m-skin3" d="M132.6 96.6L135.1 95.7L134.5 77.5Z"/>
+<path class="m-metal2" d="M107 143.9L111.8 95.2L101.9 93.1Z"/>
+<path class="m-glow3" d="M76.3 153.8L73.1 150.7L72.9 150.5Z"/>
+<path class="m-glow2" d="M73.1 150.7L76.3 153.8L79.5 150.5Z"/>
+<path class="m-primary2" d="M109 149.1L116.4 150.6L113.3 92.4Z"/>
+<path class="m-secondary2" d="M125.9 237.6L140.7 238.3L140.7 216.2Z"/>
+<path class="m-metal1" d="M94.2 90.8L106 92L103 87Z"/>
+<path class="m-glow1" d="M72.9 150.5L73.1 150.7L76.3 147.4Z"/>
+<path class="m-trim3" d="M125.2 35.4L136.9 30.9L136.9 17.9Z"/>
+<path class="m-glow2" d="M73.1 150.7L79.5 150.5L76.3 147.4Z"/>
+<path class="m-metal3" d="M95.9 96.4L98.8 101.4L107.6 97.6Z"/>
+<path class="m-primary1" d="M128 144L115.5 145.6L130.2 146.4Z"/>
+<path class="m-trim1" d="M120.9 22.1L136.9 17.9L132.6 17.7Z"/>
+<path class="m-primary1" d="M128 144L130.2 146.4L143.6 145.7Z"/>
+<path class="m-secondary1" d="M128 142.7L115 144.3L130.6 145.1Z"/>
+<path class="m-metal1" d="M94.2 90.8L95.9 96.4L106 92Z"/>
+<path class="m-metal3" d="M95.9 96.4L107.6 97.6L106 92Z"/>
+<path class="m-secondary1" d="M128 142.7L130.6 145.1L144.7 144.5ZM158.9 124.8L159.9 124.4L153.8 125.3Z"/>
+<path class="m-metal3" d="M162.1 142.1L156.9 143.1L163.2 141.9Z"/>
+<path class="m-metal2" d="M107 143.9L115 145.6L111.8 95.2Z"/>
+<path class="m-skin1" d="M128 77.6L132.2 78.3L134.5 77.5Z"/>
+<path class="m-primary1" d="M128 90.7L104 90.5L113.3 92.4Z"/>
+<path class="m-secondary1" d="M158.9 124.8L165 123.9L159.9 124.4Z"/>
+<path class="m-metal3" d="M162.1 142.1L163.2 141.9L168.4 140.9Z"/>
+<path class="m-secondary1" d="M162.1 136.8L164.4 136L157.9 136.1Z"/>
+<path class="m-skin2" d="M120.9 96L125.8 78.5L121.5 77.8Z"/>
+<path class="m-metal1" d="M128 93.3L101.9 93.1L111.8 95.2Z"/>
+<path class="m-secondary1" d="M152.7 98.4L158.2 96.9L151.5 98.3Z"/>
+<path class="m-skin3" d="M132.6 96.6L134.5 77.5L132.2 78.3Z"/>
+<path class="m-skin1" d="M128 77.6L121.5 77.8L125.8 78.5Z"/>
+<path class="m-metal3" d="M105 76.1L115 84.2L117.2 85.2Z"/>
+<path class="m-skin3" d="M107 75.2L116.1 82.9L118.1 83.8Z"/>
+<path class="m-secondary1" d="M152.7 98.4L151.5 98.3L146 99.8Z"/>
+<path class="m-skin2" d="M120.9 96L125.5 96.8L125.8 78.5Z"/>
+<path class="m-secondary1" d="M162.1 136.8L168.6 136.7L164.4 136Z"/>
+<path class="m-skin3" d="M164.6 159.1L162.1 160.6L166.2 158.5Z"/>
+<path class="m-glow1" d="M75.2 150.5L80.8 151.4L76.7 149.6Z"/>
+<path class="m-primary1" d="M128 90.7L147.3 92.6L152 90.8Z"/>
+<path class="m-metal1" d="M128 93.3L148.7 95.5L154.1 93.4Z"/>
+<path class="m-glow3" d="M76.7 151.4L79.4 152.4L75.2 150.5Z"/>
+<path class="m-glow2" d="M178.4 151.8L179.9 149L176.9 150.8Z"/>
+<path class="m-primary2" d="M110.7 180.1L130.2 146.4L115.5 145.6Z"/>
+<path class="m-skin1" d="M128 77.6L125.8 78.5L132.2 78.3Z"/>
+<path class="m-secondary2" d="M115 151.5L130.6 145.1L115 144.3Z"/>
+<path class="m-skin3" d="M165.7 154.4L166.2 158.5L167.8 153.6Z"/>
+<path class="m-secondary3" d="M165 123.9L166.5 149.4L167.4 149.1Z"/>
+<path class="m-skin2" d="M125.5 96.8L132.6 96.6L132.2 78.3Z"/>
+<path class="m-skin3" d="M164.6 149.4L167.8 153.6L166.2 148.8Z"/>
+<path class="m-secondary1" d="M158.9 124.8L153.8 125.3L152.8 125.6Z"/>
+<path class="m-skin3" d="M158.1 158.8L162.1 160.6L160.6 159.2Z"/>
+<path class="m-secondary3" d="M130.6 152.3L144.7 151.7L144.7 144.5Z"/>
+<path class="m-metal3" d="M162.1 142.1L155.9 143.2L156.9 143.1Z"/>
+<path class="m-secondary1" d="M162.1 136.8L157.9 136.1L155.7 137Z"/>
+<path class="m-primary3" d="M143.3 150.8L152 90.8L147.3 92.6Z"/>
+<path class="m-metal3" d="M165.9 123.5L167.3 141L168.4 140.9Z"/>
+<path class="m-skin2" d="M162.1 146.9L164.6 149.4L166.2 148.8Z"/>
+<path class="m-primary2" d="M131 181.1L149.6 180.3L143.6 145.7Z"/>
+<path class="m-skin3" d="M156.4 153.9L158.1 158.8L160.6 159.2ZM160.6 159.2L162.1 160.6L164.6 159.1Z"/>
+<path class="m-metal1" d="M127.6 29.4L117.7 31.2L115 32.2Z"/>
+<path class="m-skin2" d="M125.5 96.8L132.2 78.3L125.8 78.5Z"/>
+<path class="m-skin1" d="M127.6 30.9L118.6 32.7L116.1 33.6Z"/>
+<path class="m-skin3" d="M165.7 154.4L164.6 159.1L166.2 158.5Z"/>
+<path class="m-metal3" d="M144.7 145.8L154.1 93.4L148.7 95.5Z"/>
+<path class="m-secondary2" d="M115 151.5L130.6 152.3L130.6 145.1Z"/>
+<path class="m-secondary1" d="M158.9 124.8L164 124.3L165 123.9Z"/>
+<path class="m-skin3" d="M101.9 64.2L107 75.2L110.5 76.9Z"/>
+<path class="m-metal3" d="M78.8 221.5L79.3 222.2L92.9 160.4Z"/>
+<path class="m-secondary1" d="M152.7 98.4L159.4 97L158.2 96.9Z"/>
+<path class="m-secondary3" d="M147.2 100L146 99.8L152.9 126Z"/>
+<path class="m-metal3" d="M162.1 142.1L168.4 140.9L167.3 141ZM99.5 64.6L105 76.1L108.9 78Z"/>
+<path class="m-trim1" d="M117.5 144.9L127 145L118.4 144.6Z"/>
+<path class="m-skin2" d="M127.6 30.9L139 33.7L137 32.8Z"/>
+<path class="m-metal2" d="M127.6 29.4L140.1 32.4L137.9 31.3Z"/>
+<path class="m-metal1" d="M87.1 159.4L73.4 221.2L74.8 227.1Z"/>
+<path class="m-skin3" d="M164.6 149.4L165.7 154.4L167.8 153.6Z"/>
+<path class="m-skin1" d="M162.1 146.9L158.1 149L160.6 149.5Z"/>
+<path class="m-skin3" d="M143.8 77.1L139 83L148.1 75.4Z"/>
+<path class="m-metal2" d="M159.8 87.1L161.6 87.5L156.6 85.4ZM142.9 90.6L142.2 96.5L142.3 99.4Z"/>
+<path class="m-primary2" d="M110.7 180.1L131 181.1L130.2 146.4Z"/>
+<path class="m-skin3" d="M118.1 83.8L127.6 85.6L123.6 84.4Z"/>
+<path class="m-metal3" d="M145.3 78.2L140.1 84.3L150.1 76.4Z"/>
+<path class="m-secondary3" d="M130.6 152.3L144.7 144.5L130.6 145.1Z"/>
+<path class="m-primary3" d="M130.6 151.3L143.3 150.8L147.3 92.6Z"/>
+<path class="m-secondary3" d="M166.4 142.1L168.6 141.2L168.6 136.7Z"/>
+<path class="m-skin1" d="M158.1 149L156.4 153.9L160 154.6Z"/>
+<path class="m-secondary3" d="M165 123.9L164 124.3L166.5 149.4Z"/>
+<path class="m-metal1" d="M87.1 159.4L74.8 227.1L78.8 221.5Z"/>
+<path class="m-skin3" d="M130.7 84.4L127.6 85.6L136.5 83.9Z"/>
+<path class="m-secondary3" d="M156.8 105.3L152.7 107.3L158.9 104.5Z"/>
+<path class="m-primary2" d="M131 181.1L143.6 145.7L130.2 146.4Z"/>
+<path class="m-skin1" d="M162.1 146.9L160.6 149.5L164.6 149.4Z"/>
+<path class="m-metal2" d="M159.8 87.1L165.3 90.1L161.6 87.5Z"/>
+<path class="m-skin3" d="M156.4 153.9L160.6 159.2L160 154.6Z"/>
+<path class="m-secondary1" d="M152.7 98.4L146 99.8L147.2 100Z"/>
+<path class="m-trim2" d="M117.5 152.1L126.1 145.4L117.5 144.9Z"/>
+<path class="m-skin3" d="M107 75.2L118.1 83.8L110.5 76.9Z"/>
+<path class="m-metal3" d="M165.9 123.5L164.7 123.6L167.3 141Z"/>
+<path class="m-secondary1" d="M162.1 136.8L166.4 137.5L168.6 136.7Z"/>
+<path class="m-metal3" d="M165.3 91.8L168 95.1L165.3 90.1Z"/>
+<path class="m-trim3" d="M126.1 152.5L127 152.2L127 145Z"/>
+<path class="m-primary2" d="M116.4 150.6L130.6 151.3L131.3 93.3Z"/>
+<path class="m-skin3" d="M160 154.6L160.6 159.2L164.6 159.1Z"/>
+<path class="m-secondary3" d="M158.5 99.4L158.9 104.5L161.5 98.2Z"/>
+<path class="m-metal3" d="M105 76.1L117.2 85.2L108.9 78Z"/>
+<path class="m-secondary3" d="M147.2 100L152.9 126L153.9 126.1Z"/>
+<path class="m-skin1" d="M158.1 149L160 154.6L160.6 149.5Z"/>
+<path class="m-trim1" d="M117.5 144.9L126.1 145.4L127 145Z"/>
+<path class="m-metal2" d="M159.8 87.1L156.6 85.4L153 85.1Z"/>
+<path class="m-secondary3" d="M156.8 92.8L161.5 98.2L158.9 92ZM146.5 104.8L152.7 107.3L150.5 105.5Z"/>
+<path class="m-skin3" d="M143.8 77.1L136.5 83.9L139 83ZM123.6 84.4L127.6 85.6L130.7 84.4Z"/>
+<path class="m-trim2" d="M117.5 152.1L126.1 152.5L126.1 145.4Z"/>
+<path class="m-glow3" d="M76.7 151.4L80.8 153.2L79.4 152.4Z"/>
+<path class="m-skin3" d="M160 154.6L164.6 159.1L165.7 154.4Z"/>
+<path class="m-secondary1" d="M158.9 124.8L152.8 125.6L157.9 125.1Z"/>
+<path class="m-skin2" d="M160.6 149.5L165.7 154.4L164.6 149.4Z"/>
+<path class="m-glow1" d="M75.2 150.5L79.4 152.4L80.8 151.4Z"/>
+<path class="m-skin2" d="M101.9 52.1L101.9 64.2L106.3 66.4Z"/>
+<path class="m-metal1" d="M146.8 86.4L142.9 90.6L143 93.9Z"/>
+<path class="m-metal3" d="M145.3 78.2L137.4 85.3L140.1 84.3ZM162.1 142.1L161.1 142.2L155.9 143.2Z"/>
+<path class="m-secondary2" d="M157.9 125.1L152.8 125.6L156.9 150.6Z"/>
+<path class="m-secondary1" d="M162.1 136.8L155.7 137L159.9 137.7Z"/>
+<path class="m-glow3" d="M177.7 154.9L180.2 152L177.1 155.1ZM177.7 154.9L180.7 151.8L180.2 152Z"/>
+<path class="m-glow2" d="M177.1 155.1L177.1 148.6L174.1 151.7Z"/>
+<path class="m-trim3" d="M126.1 152.5L127 145L126.1 145.4Z"/>
+<path class="m-metal3" d="M130.6 146.4L144.7 145.8L148.7 95.5Z"/>
+<path class="m-metal2" d="M99.5 51.7L99.5 64.6L104.2 66.9Z"/>
+<path class="m-secondary2" d="M155.7 141.6L159.9 137.7L155.7 137Z"/>
+<path class="m-secondary1" d="M158.9 124.8L157.9 125.1L164 124.3Z"/>
+<path class="m-skin3" d="M147.8 66.6L148.1 75.4L153.2 64.5Z"/>
+<path class="m-skin2" d="M160.6 149.5L160 154.6L165.7 154.4Z"/>
+<path class="m-secondary3" d="M166.4 142.1L168.6 136.7L166.4 137.5Z"/>
+<path class="m-glow2" d="M180.2 152L180.7 151.8L177.7 148.4Z"/>
+<path class="m-secondary2" d="M152.7 89.6L156.8 92.8L158.9 92Z"/>
+<path class="m-secondary3" d="M143.9 98.6L146.5 104.8L150.5 105.5Z"/>
+<path class="m-primary1" d="M128 90.7L113.3 92.4L131.3 93.3Z"/>
+<path class="m-secondary2" d="M164 124.3L161.3 150.2L166.5 149.4Z"/>
+<path class="m-metal3" d="M162.1 142.1L167.3 141L161.1 142.2Z"/>
+<path class="m-glow2" d="M180.2 152L177.7 148.4L177.1 148.6Z"/>
+<path class="m-secondary3" d="M150.5 105.5L152.7 107.3L156.8 105.3Z"/>
+<path class="m-metal3" d="M165.3 91.8L168.1 97.9L168 95.1Z"/>
+<path class="m-secondary2" d="M157.9 125.1L156.9 150.6L161.3 150.2Z"/>
+<path class="m-metal3" d="M149.7 67.1L150.1 76.4L155.6 64.8Z"/>
+<path class="m-glow2" d="M177.1 155.1L180.2 152L177.1 148.6Z"/>
+<path class="m-primary2" d="M116.4 150.6L131.3 93.3L113.3 92.4Z"/>
+<path class="m-metal2" d="M157.7 124.9L151.9 126.1L155.9 143.2Z"/>
+<path class="m-secondary3" d="M159.4 97L159.9 124.9L164.9 123.5ZM158.5 99.4L156.8 105.3L158.9 104.5Z"/>
+<path class="m-primary1" d="M128 90.7L131.3 93.3L147.3 92.6Z"/>
+<path class="m-secondary1" d="M162.1 136.8L159.9 137.7L166.4 137.5ZM152.7 98.4L153.9 98.5L159.4 97ZM152.7 89.6L146.5 92.3L150.5 93Z"/>
+<path class="m-metal2" d="M159.8 87.1L165.3 91.8L165.3 90.1ZM115 145.6L130.6 146.4L131.2 96.2Z"/>
+<path class="m-skin1" d="M127.6 30.9L116.1 33.6L118.1 34.5ZM107 41.1L101.9 52.1L106.3 54.2Z"/>
+<path class="m-metal1" d="M128 93.3L111.8 95.2L131.2 96.2ZM153 85.1L146.8 86.4L146.9 89.2Z"/>
+<path class="m-secondary2" d="M155.7 141.6L159.9 142.3L159.9 137.7Z"/>
+<path class="m-skin2" d="M136.5 34.6L148.1 41.3L139 33.7Z"/>
+<path class="m-secondary3" d="M156.8 92.8L158.5 99.4L161.5 98.2Z"/>
+<path class="m-secondary2" d="M164 124.3L157.9 125.1L161.3 150.2Z"/>
+<path class="m-metal2" d="M142.9 90.6L142.3 99.4L143 93.9Z"/>
+<path class="m-metal1" d="M127.6 29.4L115 32.2L117.2 33.3Z"/>
+<path class="m-skin1" d="M127.6 30.9L136.5 34.6L139 33.7Z"/>
+<path class="m-metal1" d="M105 40.2L99.5 51.7L104.2 54Z"/>
+<path class="m-skin3" d="M147.8 54.4L153.2 64.5L153.2 52.3Z"/>
+<path class="m-metal1" d="M128 93.3L131.2 96.2L148.7 95.5Z"/>
+<path class="m-secondary1" d="M146.5 92.3L143.9 98.6L149.7 99.6ZM152.7 98.4L147.2 100L153.9 98.5Z"/>
+<path class="m-metal2" d="M164.7 123.6L161.1 142.2L167.3 141Z"/>
+<path class="m-skin1" d="M116.1 33.6L107 41.1L110.5 42.8Z"/>
+<path class="m-metal2" d="M137.4 33.4L150.1 40.4L140.1 32.4Z"/>
+<path class="m-skin3" d="M110.5 76.9L118.1 83.8L123.6 84.4Z"/>
+<path class="m-metal2" d="M157.7 124.9L155.9 143.2L161.1 142.2Z"/>
+<path class="m-metal1" d="M127.6 29.4L137.4 33.4L140.1 32.4Z"/>
+<path class="m-skin3" d="M143.8 43L153.2 52.3L148.1 41.3Z"/>
+<path class="m-secondary2" d="M159.9 142.3L166.4 142.1L166.4 137.5Z"/>
+<path class="m-metal1" d="M115 32.2L105 40.2L108.9 42.1Z"/>
+<path class="m-metal3" d="M149.7 54.3L155.6 64.8L155.6 52Z"/>
+<path class="m-metal1" d="M159.8 87.1L153 85.1L153.1 86.8Z"/>
+<path class="m-secondary1" d="M152.7 89.6L150.5 93L156.8 92.8Z"/>
+<path class="m-skin3" d="M101.9 64.2L110.5 76.9L106.3 66.4Z"/>
+<path class="m-metal2" d="M115 145.6L131.2 96.2L111.8 95.2Z"/>
+<path class="m-secondary2" d="M153.9 98.5L147.2 100L153.9 126.1Z"/>
+<path class="m-metal3" d="M108.9 78L117.2 85.2L123.3 85.9Z"/>
+<path class="m-trim3" d="M125.2 35.4L136.9 17.9L125.2 22.3Z"/>
+<path class="m-secondary3" d="M143.9 98.6L150.5 105.5L149.7 99.6Z"/>
+<path class="m-metal3" d="M145.3 42.2L155.6 52L150.1 40.4Z"/>
+<path class="m-metal2" d="M164.7 123.6L157.7 124.9L161.1 142.2Z"/>
+<path class="m-secondary3" d="M159.4 97L153.9 98.5L159.9 124.9Z"/>
+<path class="m-secondary2" d="M153.9 98.5L153.9 126.1L159.9 124.9Z"/>
+<path class="m-trim1" d="M120.9 22.1L125.2 22.3L136.9 17.9Z"/>
+<path class="m-secondary2" d="M159.9 142.3L166.4 137.5L159.9 137.7Z"/>
+<path class="m-primary3" d="M130.6 151.3L147.3 92.6L131.3 93.3Z"/>
+<path class="m-metal3" d="M99.5 64.6L108.9 78L104.2 66.9Z"/>
+<path class="m-metal1" d="M146.8 86.4L143 93.9L146.9 89.2Z"/>
+<path class="m-glow3" d="M170.6 154.3L176.9 152.6L178.4 151.8Z"/>
+<path class="m-skin3" d="M147.8 66.6L143.8 77.1L148.1 75.4Z"/>
+<path class="m-secondary1" d="M146.5 92.3L149.7 99.6L150.5 93Z"/>
+<path class="m-secondary3" d="M149.7 99.6L150.5 105.5L156.8 105.3Z"/>
+<path class="m-glow2" d="M171.9 153.5L178.4 151.8L176.9 150.8Z"/>
+<path class="m-metal1" d="M153 85.1L146.9 89.2L153.1 86.8Z"/>
+<path class="m-secondary3" d="M149.7 99.6L156.8 105.3L158.5 99.4Z"/>
+<path class="m-metal3" d="M149.7 67.1L145.3 78.2L150.1 76.4Z"/>
+<path class="m-secondary2" d="M150.5 93L158.5 99.4L156.8 92.8Z"/>
+<path class="m-metal2" d="M159.8 87.1L161.8 91.5L165.3 91.8Z"/>
+<path class="m-skin1" d="M116.1 33.6L110.5 42.8L118.1 34.5Z"/>
+<path class="m-metal3" d="M160.4 103.3L163.6 108.1L167.5 103.9ZM161.8 91.5L168.1 97.9L165.3 91.8Z"/>
+<path class="m-skin1" d="M127.6 30.9L118.1 34.5L123.6 35.1Z"/>
+<path class="m-skin3" d="M133.2 78.1L130.7 84.4L136.5 83.9Z"/>
+<path class="m-metal3" d="M130.6 146.4L148.7 95.5L131.2 96.2Z"/>
+<path class="m-skin2" d="M101.9 52.1L106.3 66.4L106.3 54.2Z"/>
+<path class="m-secondary2" d="M150.5 93L149.7 99.6L158.5 99.4Z"/>
+<path class="m-skin2" d="M136.5 34.6L143.8 43L148.1 41.3Z"/>
+<path class="m-metal1" d="M159.8 87.1L153.1 86.8L156.7 89.4Z"/>
+<path class="m-skin1" d="M127.6 30.9L130.7 35.2L136.5 34.6Z"/>
+<path class="m-metal1" d="M115 32.2L108.9 42.1L117.2 33.3ZM127.6 29.4L117.2 33.3L123.3 33.9Z"/>
+<path class="m-metal3" d="M162 97.4L167.5 103.9L168.1 97.9Z"/>
+<path class="m-skin1" d="M107 41.1L106.3 54.2L110.5 42.8Z"/>
+<path class="m-skin3" d="M133.2 78.1L136.5 83.9L143.8 77.1Z"/>
+<path class="m-metal2" d="M137.4 33.4L145.3 42.2L150.1 40.4Z"/>
+<path class="m-metal1" d="M127.6 29.4L131 34L137.4 33.4Z"/>
+<path class="m-metal2" d="M159.8 87.1L156.7 89.4L161.8 91.5ZM99.5 51.7L104.2 66.9L104.2 54Z"/>
+<path class="m-metal3" d="M133.8 79.3L131 85.9L137.4 85.3Z"/>
+<path class="m-skin3" d="M120.5 78L123.6 84.4L130.7 84.4ZM147.8 54.4L147.8 66.6L153.2 64.5Z"/>
+<path class="m-metal2" d="M143 93.9L142.3 99.4L148.6 103.9Z"/>
+<path class="m-skin1" d="M127.6 30.9L123.6 35.1L130.7 35.2Z"/>
+<path class="m-metal3" d="M160.4 103.3L157.4 107.6L163.6 108.1Z"/>
+<path class="m-skin3" d="M110.5 76.9L123.6 84.4L120.5 78ZM143.8 43L147.8 54.4L153.2 52.3Z"/>
+<path class="m-metal1" d="M105 40.2L104.2 54L108.9 42.1Z"/>
+<path class="m-metal3" d="M133.8 79.3L137.4 85.3L145.3 78.2ZM149.7 54.3L149.7 67.1L155.6 64.8ZM119.8 79.2L123.3 85.9L131 85.9Z"/>
+<path class="m-metal1" d="M127.6 29.4L123.3 33.9L131 34Z"/>
+<path class="m-metal3" d="M161.8 91.5L162 97.4L168.1 97.9Z"/>
+<path class="m-glow1" d="M79.4 152.4L88.1 153L80.8 151.4Z"/>
+<path class="m-glow2" d="M171.9 153.5L176.9 150.8L170.6 152.5Z"/>
+<path class="m-glow3" d="M170.6 154.3L178.4 151.8L171.9 153.5ZM80.8 153.2L86.9 154L79.4 152.4Z"/>
+<path class="m-metal3" d="M145.3 42.2L149.7 54.3L155.6 52ZM108.9 78L123.3 85.9L119.8 79.2ZM74.8 227.1L79.3 222.2L78.8 221.5Z"/>
+<path class="m-metal1" d="M153.1 86.8L146.9 89.2L153.2 93.8Z"/>
+<path class="m-metal3" d="M74.8 227.1L75.3 227.9L79.3 222.2ZM162 97.4L160.4 103.3L167.5 103.9Z"/>
+<path class="m-metal1" d="M146.9 89.2L143 93.9L150.2 99.1ZM153.1 86.8L153.2 93.8L156.7 89.4Z"/>
+<path class="m-skin3" d="M106.3 66.4L110.5 76.9L120.5 78Z"/>
+<path class="m-skin2" d="M130.7 35.2L143.8 43L136.5 34.6Z"/>
+<path class="m-metal2" d="M156.7 89.4L162 97.4L161.8 91.5ZM143 93.9L148.6 103.9L150.2 99.1Z"/>
+<path class="m-skin3" d="M120.5 78L130.7 84.4L133.2 78.1Z"/>
+<path class="m-metal3" d="M150.2 99.1L148.6 103.9L157.4 107.6ZM104.2 66.9L108.9 78L119.8 79.2Z"/>
+<path class="m-metal2" d="M131 34L145.3 42.2L137.4 33.4Z"/>
+<path class="m-metal1" d="M146.9 89.2L150.2 99.1L153.2 93.8Z"/>
+<path class="m-metal3" d="M150.2 99.1L157.4 107.6L160.4 103.3Z"/>
+<path class="m-metal2" d="M156.7 89.4L153.2 93.8L162 97.4Z"/>
+<path class="m-skin1" d="M118.1 34.5L110.5 42.8L120.5 43.9ZM118.1 34.5L120.5 43.9L123.6 35.1Z"/>
+<path class="m-metal3" d="M119.8 79.2L131 85.9L133.8 79.3Z"/>
+<path class="m-glow3" d="M80.8 153.2L88.1 154.8L86.9 154Z"/>
+<path class="m-metal2" d="M153.2 93.8L160.4 103.3L162 97.4Z"/>
+<path class="m-glow1" d="M79.4 152.4L86.9 154L88.1 153Z"/>
+<path class="m-skin3" d="M134.6 67.8L143.8 77.1L147.8 66.6Z"/>
+<path class="m-metal2" d="M153.2 93.8L150.2 99.1L160.4 103.3Z"/>
+<path class="m-metal1" d="M117.2 33.3L108.9 42.1L119.8 43.2ZM117.2 33.3L119.8 43.2L123.3 33.9Z"/>
+<path class="m-trim2" d="M120.9 35.1L125.2 35.4L125.2 22.3ZM120.9 35.1L125.2 22.3L120.9 22.1Z"/>
+<path class="m-skin1" d="M123.6 35.1L133.2 44L130.7 35.2Z"/>
+<path class="m-skin3" d="M134.6 67.8L133.2 78.1L143.8 77.1Z"/>
+<path class="m-skin2" d="M130.7 35.2L133.2 44L143.8 43ZM106.3 54.2L106.3 66.4L118.8 67.7Z"/>
+<path class="m-skin3" d="M106.3 66.4L120.5 78L118.8 67.7Z"/>
+<path class="m-metal3" d="M135.3 68.4L145.3 78.2L149.7 67.1Z"/>
+<path class="m-skin2" d="M133.2 44L147.8 54.4L143.8 43Z"/>
+<path class="m-skin1" d="M110.5 42.8L106.3 54.2L118.8 55.5Z"/>
+<path class="m-metal1" d="M123.3 33.9L133.8 43.3L131 34Z"/>
+<path class="m-metal2" d="M131 34L133.8 43.3L145.3 42.2Z"/>
+<path class="m-metal3" d="M135.3 68.4L133.8 79.3L145.3 78.2Z"/>
+<path class="m-metal2" d="M104.2 54L104.2 66.9L117.9 68.4Z"/>
+<path class="m-skin3" d="M134.6 55.6L147.8 66.6L147.8 54.4ZM118.8 67.7L120.5 78L133.2 78.1Z"/>
+<path class="m-glow3" d="M161.5 155.7L170.6 154.3L171.9 153.5Z"/>
+<path class="m-skin1" d="M123.6 35.1L120.5 43.9L133.2 44Z"/>
+<path class="m-metal2" d="M133.8 43.3L149.7 54.3L145.3 42.2Z"/>
+<path class="m-metal3" d="M104.2 66.9L119.8 79.2L117.9 68.4Z"/>
+<path class="m-metal1" d="M108.9 42.1L104.2 54L117.9 55.5Z"/>
+<path class="m-glow2" d="M162.5 155L171.9 153.5L170.6 152.5Z"/>
+<path class="m-glow3" d="M88.2 157.3L84.7 154.2L87.2 157.1ZM85.7 154.3L88.2 157.3L90.7 153.7Z"/>
+<path class="m-skin1" d="M110.5 42.8L118.8 55.5L120.5 43.9Z"/>
+<path class="m-glow3" d="M85.7 154.3L90.7 153.7L88.2 150.8Z"/>
+<path class="m-glow1" d="M84.7 154.2L88.2 150.8L87.2 150.6Z"/>
+<path class="m-metal3" d="M135.3 55.6L149.7 67.1L149.7 54.3Z"/>
+<path class="m-glow3" d="M88.2 157.3L85.7 154.3L84.7 154.2Z"/>
+<path class="m-metal3" d="M117.9 68.4L119.8 79.2L133.8 79.3Z"/>
+<path class="m-skin2" d="M106.3 54.2L118.8 67.7L118.8 55.5Z"/>
+<path class="m-metal1" d="M123.3 33.9L119.8 43.2L133.8 43.3Z"/>
+<path class="m-glow1" d="M84.7 154.2L85.7 154.3L88.2 150.8Z"/>
+<path class="m-skin3" d="M134.6 55.6L134.6 67.8L147.8 66.6Z"/>
+<path class="m-skin2" d="M133.2 44L134.6 55.6L147.8 54.4Z"/>
+<path class="m-skin3" d="M118.8 67.7L133.2 78.1L134.6 67.8Z"/>
+<path class="m-metal1" d="M108.9 42.1L117.9 55.5L119.8 43.2Z"/>
+<path class="m-glow1" d="M86.9 154L98.1 154.3L88.1 153Z"/>
+<path class="m-glow2" d="M162.5 155L170.6 152.5L161.5 153.9Z"/>
+<path class="m-glow3" d="M161.5 155.7L171.9 153.5L162.5 155ZM88.1 154.8L97.2 155.4L86.9 154Z"/>
+<path class="m-skin1" d="M120.5 43.9L134.6 55.6L133.2 44Z"/>
+<path class="m-metal2" d="M104.2 54L117.9 68.4L117.9 55.5ZM133.8 43.3L135.3 55.6L149.7 54.3Z"/>
+<path class="m-metal3" d="M135.3 55.6L135.3 68.4L149.7 67.1ZM117.9 68.4L133.8 79.3L135.3 68.4Z"/>
+<path class="m-skin2" d="M118.8 55.5L118.8 67.7L134.6 67.8Z"/>
+<path class="m-skin1" d="M120.5 43.9L118.8 55.5L134.6 55.6Z"/>
+<path class="m-cloth1" d="M102.4 57.9L133.4 58.9L103.7 57.4Z"/>
+<path class="m-skin2" d="M118.8 55.5L134.6 67.8L134.6 55.6Z"/>
+<path class="m-metal1" d="M119.8 43.2L135.3 55.6L133.8 43.3Z"/>
+<path class="m-glow3" d="M88.1 154.8L98.1 156.1L97.2 155.4Z"/>
+<path class="m-glow2" d="M161.2 158.1L161.2 151.7L159.1 154.6Z"/>
+<path class="m-glow1" d="M86.9 154L97.2 155.4L98.1 154.3Z"/>
+<path class="m-metal2" d="M117.9 55.5L117.9 68.4L135.3 68.4Z"/>
+<path class="m-metal1" d="M119.8 43.2L117.9 55.5L135.3 55.6Z"/>
+<path class="m-glow3" d="M162.4 158L163.3 155.3L161.2 158.1Z"/>
+<path class="m-cloth2" d="M102.4 62.5L132 59.4L102.4 57.9Z"/>
+<path class="m-metal2" d="M117.9 55.5L135.3 68.4L135.3 55.6Z"/>
+<path class="m-glow2" d="M163.3 155.3L162.4 151.6L161.2 151.7ZM161.2 158.1L163.3 155.3L161.2 151.7Z"/>
+<path class="m-glow3" d="M162.4 158L164.5 155.1L163.3 155.3Z"/>
+<path class="m-glow2" d="M163.3 155.3L164.5 155.1L162.4 151.6Z"/>
+<path class="m-glow3" d="M150 156.7L161.5 155.7L162.5 155Z"/>
+<path class="m-glow1" d="M150.7 156L162.5 155L161.5 153.9Z"/>
+<path class="m-cloth1" d="M102.4 57.9L132 59.4L133.4 58.9Z"/>
+<path class="m-cloth2" d="M102.4 62.5L132 64L132 59.4Z"/>
+<path class="m-glow1" d="M97.2 155.4L110.2 155.1L98.1 154.3ZM150.7 156L161.5 153.9L150 154.9Z"/>
+<path class="m-cloth3" d="M132 64L133.4 63.4L133.4 58.9Z"/>
+<path class="m-glow3" d="M150 156.7L162.5 155L150.7 156ZM98.1 156.1L109.7 156.3L97.2 155.4Z"/>
+<path class="m-cloth3" d="M132 64L133.4 58.9L132 59.4Z"/>
+<path class="m-glow3" d="M98.1 156.1L110.2 157L109.7 156.3Z"/>
+<path class="m-glow1" d="M97.2 155.4L109.7 156.3L110.2 155.1Z"/>
+<path class="m-glow3" d="M137 157.3L150 156.7L150.7 156ZM109.6 156.6L110.8 159.4L111.9 155.7Z"/>
+<path class="m-glow1" d="M137.3 156.6L150.7 156L150 154.9Z"/>
+<path class="m-glow3" d="M109.6 156.6L111.9 155.7L110.8 152.9ZM110.8 159.4L108.2 156.5L109.3 159.3Z"/>
+<path class="m-glow1" d="M109.7 156.3L123.5 155.6L110.2 155.1ZM137.3 156.6L150 154.9L137 155.5ZM108.2 156.5L110.8 152.9L109.3 152.9Z"/>
+<path class="m-glow2" d="M136.4 159.7L136.4 153.2L135.8 156Z"/>
+<path class="m-glow3" d="M137 157.3L150.7 156L137.3 156.6ZM110.2 157L123.3 156.7L109.7 156.3ZM110.2 157L123.5 157.4L123.3 156.7ZM110.8 159.4L109.6 156.6L108.2 156.5Z"/>
+<path class="m-glow1" d="M108.2 156.5L109.6 156.6L110.8 152.9Z"/>
+<path class="m-glow3" d="M123.5 157.4L137 157.3L137.3 156.6Z"/>
+<path class="m-glow1" d="M109.7 156.3L123.3 156.7L123.5 155.6ZM123.3 156.7L137 155.5L123.5 155.6ZM123.3 156.7L137.3 156.6L137 155.5Z"/>
+<path class="m-glow3" d="M137.9 159.7L136.9 156.9L136.4 159.7ZM123.5 157.4L137.3 156.6L123.3 156.7Z"/>
+<path class="m-glow2" d="M136.4 159.7L136.9 156.9L136.4 153.2Z"/>
+<path class="m-glow1" d="M136.9 156.9L137.9 153.2L136.4 153.2Z"/>
+<path class="m-glow3" d="M137.9 159.7L138.5 156.9L136.9 156.9Z"/>
+<path class="m-glow1" d="M136.9 156.9L138.5 156.9L137.9 153.2Z"/>
+</svg>
