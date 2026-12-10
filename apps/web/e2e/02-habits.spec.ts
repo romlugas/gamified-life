@@ -47,7 +47,6 @@ test("E1 checking a habit updates Gold, History and the dashboard; undo reverts 
   await row.getByRole("button", { name: t("habit.execute") }).click();
   await expect(page.getByRole("button", { name: t("habit.undoLabel", { name: HABIT }) })).toBeVisible();
   await expect.poll(() => readGold(page)).toBeGreaterThan(gold0);
-  const gold1 = await readGold(page);
 
   await page.goto("/history");
   await expect(page.getByText(HABIT).first()).toBeVisible();
