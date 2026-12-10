@@ -58,6 +58,9 @@ describe("seedDatabase", () => {
     expect(await t.db.setting.findUnique({ where: { key: "sceneMode" } })).toMatchObject({
       value: "auto",
     });
+    expect(await t.db.setting.findUnique({ where: { key: "reducedMotion" } })).toMatchObject({
+      value: "auto",
+    });
     expect(await t.db.avatar.findUnique({ where: { id: AVATAR_ID } })).toMatchObject({
       loginExp: 20,
       baseGold: 10,
