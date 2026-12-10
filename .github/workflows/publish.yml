@@ -1,0 +1,56 @@
+name: publish
+
+# Publishes ghcr.io/romlugas/gamified-life (linux/amd64 + linux/arm64).
+# Triggers: a pushed v* tag, or a manual run with the ref to build (e.g. v1.0.0).
+# Never runs on pull requests. Uses only GITHUB_TOKEN.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Existing tag to publish (e.g. v1.0.0)"
+        required: true
+        type: string
+      latest:
+        description: "Also move the latest tag to this version"
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      REF: ${{ github.event_name == 'workflow_dispatch' && inputs.ref || github.ref_name }}
+    steps:
+      - name: Check the version tag
+        run: |
+          [[ "$REF" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "ref must look like vX.Y.Z, got: $REF" >&2; exit 1; }
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.REF }}
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: |
+            ghcr.io/romlugas/gamified-life:${{ env.REF }}
+            ${{ (github.event_name != 'workflow_dispatch' || inputs.latest) && 'ghcr.io/romlugas/gamified-life:latest' || '' }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/romlugas/gamified-life
+            org.opencontainers.image.version=${{ env.REF }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
