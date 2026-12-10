@@ -11,6 +11,7 @@ This file is the index of technical decisions. The CTO keeps it up to date. Any 
 | ADR | Title | Status |
 |---|---|---|
 | [0001](docs/adr/0001-stack.md) | Stack, repository layout and runtime architecture | Accepted (2026-12-09) |
+| [0002](docs/adr/0002-image-publication.md) | Public image on ghcr.io and a pull-only compose file | Accepted (2026-12-10) |
 
 ## Specifications
 
