@@ -272,3 +272,20 @@
   [data-reduced-motion="auto"] .fx-float { display: none; }
 }
 @media (forced-colors: active) { .scene [data-fx] { --fx-color: Highlight; } }
+
+/* 3D Marketplace (ROM-204): the canvas and the HTML labels projected on it. */
+.market3d { position: relative; height: 280px; }
+@media (min-width: 768px) { .market3d { height: 380px; } }
+.market3d canvas { cursor: grab; }
+.market3d__labels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.market3d__name, .market3d__note {
+  position: absolute; left: 0; top: 0; visibility: hidden; max-width: 9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  padding: 2px var(--space-2); border-radius: var(--shape-radius-sm); background: var(--color-surface); color: var(--color-text);
+  border: var(--shape-border-width) solid var(--color-border-strong); font-size: 0.875rem; font-weight: 600;
+}
+.market3d__note { color: var(--color-text); }
+.market3d__label[data-state="locked"] .market3d__note { color: var(--color-text-muted); }
+.market3d__help { margin: 0; }
+.market3d__note:empty { display: none; }
+p.market3d__note { position: static; visibility: visible; max-width: none; border: 0; background: none; padding: 0; white-space: normal; }
+@media (forced-colors: active) { .market3d__name, .market3d__note { border-color: CanvasText; } }

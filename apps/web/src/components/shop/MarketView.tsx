@@ -2,13 +2,17 @@
 
 import { Check, Coins, Lock, Plus, Store, Ticket } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import dynamic from "next/dynamic";
+import { useCallback, useMemo, useState } from "react";
 import { runAction } from "@/client/run-action";
 import { t } from "@/i18n/fr";
 import { formatDay, formatNumber } from "@/lib/format";
 import { MARKET_TABS, canAfford, filterMarketItems, goldProgress, missingGold, type MarketTab } from "@/lib/shop-ui";
 import { buyMarketItemAction, deleteMarketItemAction } from "@/server/actions/market";
 import type { MarketItemDto } from "@/server/services/market";
+import type { ReducedMotionSetting, SceneMode } from "../three/scene-mode";
+import { useSceneChoice } from "../three/use-scene-choice";
+import { stallState } from "../three/market-layout";
 import { ActionMenu } from "../ui/ActionMenu";
 import { ConfirmDialog } from "../ui/ConfirmDialog";
 import { Modal } from "../ui/Modal";
@@ -16,8 +20,11 @@ import { CodeBox } from "./CodeBox";
 import { MarketItemForm } from "./MarketItemForm";
 import { ShopHeader } from "./ShopHeader";
 
+/** three, r3f and the stalls live in this chunk only; it is fetched when the 3D view is shown. */
+const MarketScene3D = dynamic(() => import("../three/MarketScene3D"), { ssr: false, loading: () => <div className="scene3d market3d" aria-hidden="true" /> });
+
 /** Boutique: cards with available / locked / purchased states, buy with confirmation, code reveal (screens.md section 8). */
-export function MarketView({ items, gold }: { items: MarketItemDto[]; gold: number }) {
+export function MarketView({ items, gold, sceneMode, reducedMotion }: { items: MarketItemDto[]; gold: number; sceneMode: SceneMode; reducedMotion: ReducedMotionSetting }) {
   const router = useRouter();
   const [tab, setTab] = useState<MarketTab>("available");
   const [formOpen, setFormOpen] = useState(false);
@@ -26,6 +33,41 @@ export function MarketView({ items, gold }: { items: MarketItemDto[]; gold: numb
   const [buying, setBuying] = useState<MarketItemDto | null>(null);
   const [revealed, setRevealed] = useState<{ name: string; code: string } | null>(null);
   const [busy, setBusy] = useState(false);
+  const choice = useSceneChoice(sceneMode, reducedMotion);
+  const [view, setView] = useState<"3d" | "grid" | null>(null);
+  const [modelFailed, setModelFailed] = useState(false);
+  const [stallNote, setStallNote] = useState("");
+  const sceneAvailable = choice.kind === "3d" && !modelFailed && items.length > 0;
+  // Design: the grid is the default on a phone, the stalls on a desktop.
+  const showScene = sceneAvailable && (view ?? (choice.mobile ? "grid" : "3d")) === "3d";
+  const onModelFailed = useCallback(() => setModelFailed(true), []);
+  const labels = useMemo(
+    () =>
+      Object.fromEntries(
+        items.map((item) => {
+          const state = stallState(item, gold, item.price);
+          const note =
+            state === "purchased" ? t("shop.stall.purchased") : state === "locked" ? t("shop.missing", { amount: formatNumber(missingGold(gold, item.price)) }) : t("shop.price", { amount: formatNumber(item.price) });
+          return [item.id, { name: item.name, note }];
+        }),
+      ),
+    [items, gold],
+  );
+
+  function selectStall(item: MarketItemDto) {
+    const state = stallState(item, gold, item.price);
+    if (state === "available") {
+      setStallNote("");
+      setBuying(item);
+    } else if (state === "locked") {
+      setStallNote(t("shop.stall.lockedNote", { name: item.name, amount: formatNumber(missingGold(gold, item.price)) }));
+    } else if (item.discountCode) {
+      setStallNote("");
+      setRevealed({ name: item.name, code: item.discountCode });
+    } else {
+      setStallNote(t("shop.stall.purchasedNote", { name: item.name, date: item.claimedAt ? formatDay(new Date(item.claimedAt)) : "" }));
+    }
+  }
 
   const itemNames = useMemo(() => Object.fromEntries(items.map((i) => [i.id, i.name])), [items]);
   const visible = filterMarketItems(items, tab);
@@ -79,6 +121,29 @@ export function MarketView({ items, gold }: { items: MarketItemDto[]; gold: numb
         </div>
       ) : (
         <>
+          {sceneAvailable ? (
+            <div className="toolbar">
+              <div role="group" aria-label={t("shop.view")} className="segmented">
+                <button type="button" aria-pressed={showScene} onClick={() => setView("3d")}>{t("shop.view.3d")}</button>
+                <button type="button" aria-pressed={!showScene} onClick={() => setView("grid")}>{t("shop.view.grid")}</button>
+              </div>
+            </div>
+          ) : null}
+          {showScene ? (
+            <>
+              <MarketScene3D
+                items={items}
+                gold={gold}
+                labels={labels}
+                reducedMotion={choice.reduced}
+                mobile={choice.mobile}
+                onSelect={selectStall}
+                onUnavailable={onModelFailed}
+              />
+              <p className="muted market3d__help">{t("shop.stall.help")}</p>
+              <p className="market3d__note" role="status" aria-live="polite">{stallNote}</p>
+            </>
+          ) : null}
           <div className="toolbar">
             <div role="group" aria-label={t("shop.filter")} className="segmented">
               {MARKET_TABS.map((value) => (
