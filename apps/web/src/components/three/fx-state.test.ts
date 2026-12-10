@@ -30,3 +30,15 @@ describe("phase and dolly", () => {
     expect([null, 0, 0.125, 0.5, 0.875, 0.99].map((p) => Math.round(dolly(p) * 100) / 100)).toEqual([0, 0, 0.5, 1, 0.5, 0.04]);
   });
 });
+
+describe("FxState wake listener", () => {
+  it("is called once per push with effects, never for an empty push", () => {
+    const fx = new FxState();
+    let calls = 0;
+    fx.setWakeListener(() => { calls += 1; });
+    fx.push([], 0);
+    expect(calls).toBe(0);
+    fx.push([{ kind: "gold", areaId: null, amount: 5, coins: 3 }], 0);
+    expect(calls).toBe(1);
+  });
+});

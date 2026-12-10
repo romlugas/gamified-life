@@ -20,7 +20,7 @@ export function coinCount(amount: number): number {
  * gains, then levels, then streaks. Merges duplicates: one player level-up burst and one rank-up per
  * batch, one gold effect, one EXP effect per area. Habit streaks are not shown in the scene.
  */
-export function planEffects(events: readonly DomainEvent[], areaOfGold: string | null = null): SceneEffect[] {
+export function planEffects(events: readonly DomainEvent[]): SceneEffect[] {
   const exp = new Map<string | null, number>();
   let gold = 0;
   let playerLevelUp = false;
@@ -57,7 +57,7 @@ export function planEffects(events: readonly DomainEvent[], areaOfGold: string |
 
   const out: SceneEffect[] = [];
   for (const [areaId, amount] of exp) if (amount > 0) out.push({ kind: "exp", areaId, amount });
-  if (gold > 0) out.push({ kind: "gold", areaId: areaOfGold ?? firstExpArea(exp), amount: gold, coins: coinCount(gold) });
+  if (gold > 0) out.push({ kind: "gold", areaId: firstExpArea(exp), amount: gold, coins: coinCount(gold) });
   for (const areaId of areaLevelUps) out.push({ kind: "area-level-up", areaId });
   if (playerLevelUp) out.push({ kind: "player-level-up" });
   if (rankTier !== null) out.push({ kind: "rank-up", toTier: rankTier });

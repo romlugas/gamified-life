@@ -50,18 +50,38 @@ export function SceneEffects({ fx, palette, reducedMotion, fps, areas }: Props) 
   const [highlights, setHighlights] = useState<Highlight[]>([]);
   const counter = useRef(0);
 
-  // While reduced motion stops the main loop, keep rendering at the cap as long as something runs.
-  const ticker = useRef<number | undefined>(undefined);
-  useEffect(() => () => window.clearInterval(ticker.current), []);
+  // Reduced motion stops the Pacer, so render only while an effect is queued or a highlight is showing,
+  // and never while the tab is hidden. The ticker stops itself, then one last render clears the glow.
+  const highlightUntil = useRef(0);
   useEffect(() => {
     if (!reducedMotion) return;
-    const timer = window.setInterval(() => {
+    let timer: number | undefined;
+    const stop = () => {
+      if (timer !== undefined) window.clearInterval(timer);
+      timer = undefined;
+    };
+    const tick = () => {
+      const active = fx.pending || performance.now() < highlightUntil.current;
+      if (document.hidden) { stop(); return; }
+      if (!active) {
+        stop();
+        setHighlights([]);
+      }
       invalidate();
-      setHighlights((h) => (h.length > 0 && h.every((x) => x.until < performance.now()) ? [] : h));
-    }, 1000 / fps);
-    ticker.current = timer;
-    return () => window.clearInterval(timer);
-  }, [reducedMotion, fps, invalidate]);
+    };
+    const wake = () => {
+      if (timer !== undefined || document.hidden) return;
+      timer = window.setInterval(tick, 1000 / fps);
+      invalidate();
+    };
+    fx.setWakeListener(wake);
+    document.addEventListener("visibilitychange", wake);
+    return () => {
+      fx.setWakeListener(undefined);
+      document.removeEventListener("visibilitychange", wake);
+      stop();
+    };
+  }, [reducedMotion, fps, fx, invalidate]);
 
   const areaMap = useMemo(() => new Map(areas.map((a) => [a.id, a])), [areas]);
 
@@ -78,6 +98,7 @@ export function SceneEffects({ fx, palette, reducedMotion, fps, areas }: Props) 
           : area ? [area.position[0], 0.05, area.position[1]] : [0, 0.05, 0];
         const color = e.kind === "gold" ? palette.gold : e.kind === "streak-flare" ? palette.flame : area ? new Color(area.color) : burst;
         counter.current += 1;
+        highlightUntil.current = Math.max(highlightUntil.current, now + 1000);
         setHighlights((h) => [...h.filter((x) => x.until > now), { key: counter.current, pos, color, until: now + 1000 }]);
         continue;
       }

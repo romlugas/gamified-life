@@ -23,6 +23,12 @@ export class FxState {
   areaLevelAt = new Map<string, number>();
   expAt = new Map<string, number>();
   goldAt = -Infinity;
+  /** Called after `push`; lets a demand-driven renderer wake up. */
+  private onPush?: () => void;
+
+  setWakeListener(listener: (() => void) | undefined): void {
+    this.onPush = listener;
+  }
 
   push(effects: readonly SceneEffect[], now = performance.now()): void {
     for (const effect of effects) {
@@ -30,6 +36,7 @@ export class FxState {
       this.queue.push({ effect, startAt });
       this.busyUntil = startAt + EFFECT_MS[effect.kind];
     }
+    if (effects.length > 0) this.onPush?.();
   }
 
   /** Effects whose start time has come; marks the timestamps the parts animate from. */
