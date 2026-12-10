@@ -115,6 +115,7 @@ This ADR fixes the details the engineers need before M1 starts.
 - Environment variables (none secret): `PORT` (default 3000), `TZ` (default `UTC`), `DATABASE_URL` (default as in D4), `DAY_START_HOUR` (default 0), `LOG_LEVEL` (default `info`), `RESET_AUTH` (default `false`).
 - `docker-compose.yml`: build from source, `./data:/data` volume, `PORT`/`TZ` set, `restart: unless-stopped`, healthcheck. A prebuilt-image compose file will be added when an image registry is decided (deferred to M5).
 - We do not publish or deploy images. The board deploys.
+- *Superseded 2026-12-10 by [ADR 0002](0002-image-publication.md) (ROM-222)*: the image is published on `ghcr.io` from `v*` tags, and `docker-compose.yml` pulls it (no `build:`). Building from source uses `docker-compose.build.yml`. The board still deploys.
 
 ### D9. Workflow
 
@@ -142,4 +143,4 @@ This ADR fixes the details the engineers need before M1 starts.
 2. Remote repository and CI: private GitHub repository `romlugas/gamified-life`, CI builds and checks, never publishes (D9).
 3. UI language: French (D10).
 4. Single player: one account and one avatar in V1 (D4).
-5. Image registry for a prebuilt-image compose file: deferred to M5.
+5. Image registry for a prebuilt-image compose file: deferred to M5. *Decided 2026-12-10: ghcr.io, see [ADR 0002](0002-image-publication.md).*

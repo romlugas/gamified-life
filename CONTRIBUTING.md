@@ -75,4 +75,4 @@ The CTO reviews the diff and CI, then either squash-merges the PR into `develop`
 1. The CTO creates `release/X.Y.Z` from `develop` and opens a QA ticket for the head commit.
 2. Fixes for the release branch go on `fix/ROM-NN-slug` branches created from `release/X.Y.Z`.
 3. After QA says "OK to release" for that commit and the board says yes on the release ticket, the CTO merges the release PR into `main` with a merge commit, tags `vX.Y.Z` and merges `main` back into `develop` through a PR.
-4. Nobody publishes images or deploys. The board deploys.
+4. Pushing the `vX.Y.Z` tag runs `publish.yml`, which pushes `ghcr.io/romlugas/gamified-life:vX.Y.Z` and `:latest` (ADR 0002). That is the only way an image is published; nobody pushes images by hand. Nobody deploys: the board deploys.
