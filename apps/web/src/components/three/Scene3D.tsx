@@ -12,7 +12,9 @@ import type { DashboardDto } from "@/server/services/player";
 import { EFFECT_MS, flameHeight, flameMaxed } from "./effects";
 import { FxState, phase } from "./fx-state";
 import { areaPositions, crystalScale, seededRandom, shardCount } from "./layout";
-import { tweenPalette, watchPalette, type Palette } from "./palette";
+import type { Palette } from "./palette";
+import { Pacer } from "./Pacer";
+import { usePalette } from "./use-palette";
 import { SceneEffects } from "./SceneEffects";
 import { useSceneEffects } from "./use-scene-effects";
 import { avatarTierGroup, renderBudget } from "./scene-mode";
@@ -26,22 +28,9 @@ interface Props {
 /** The 3D dashboard scene (docs/design/3d-direction.md). Loaded lazily by `SceneHost`. */
 export default function Scene3D({ dashboard, reducedMotion, mobile }: Props) {
   const budget = renderBudget(mobile);
-  const [palette, setPalette] = useState<Palette | null>(null);
+  const palette = usePalette(reducedMotion);
   const [fx] = useState(() => new FxState());
   useSceneEffects((effects) => fx.push(effects));
-  const current = useRef<Palette | null>(null);
-  // Theme switch: crossfade over 400 ms, instant with reduced motion (design section 7).
-  useEffect(() => {
-    let cancel = () => {};
-    const unwatch = watchPalette((next) => {
-      cancel();
-      cancel = tweenPalette(() => current.current ?? next, next, current.current && !reducedMotion ? 400 : 0, (p) => {
-        current.current = p;
-        setPalette(p);
-      });
-    });
-    return () => { cancel(); unwatch(); };
-  }, [reducedMotion]);
   if (!palette) return <div className="scene3d" aria-hidden="true" />;
   return (
     <div className="scene3d" aria-hidden="true">
@@ -57,32 +46,6 @@ export default function Scene3D({ dashboard, reducedMotion, mobile }: Props) {
       </Canvas>
     </div>
   );
-}
-
-/** Drives `frameloop="demand"`: invalidates at the fps cap while animating, never when hidden. */
-function Pacer({ fps, animate }: { fps: number; animate: boolean }) {
-  const invalidate = useThree((s) => s.invalidate);
-  useEffect(() => {
-    invalidate();
-    if (!animate) return;
-    let timer: number | undefined;
-    const start = () => {
-      stop();
-      timer = window.setInterval(invalidate, 1000 / fps);
-    };
-    const stop = () => {
-      if (timer !== undefined) window.clearInterval(timer);
-      timer = undefined;
-    };
-    const onVisibility = () => (document.hidden ? stop() : start());
-    if (!document.hidden) start();
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => {
-      stop();
-      document.removeEventListener("visibilitychange", onVisibility);
-    };
-  }, [animate, fps, invalidate]);
-  return null;
 }
 
 function World({ dashboard, palette, reducedMotion, fx, fps }: { dashboard: DashboardDto; palette: Palette; reducedMotion: boolean; fx: FxState; fps: number }) {
