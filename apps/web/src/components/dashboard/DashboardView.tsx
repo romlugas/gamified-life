@@ -13,10 +13,11 @@ import { useHabitActions } from "../habits/use-habit-actions";
 import { AreaIcon } from "../ui/AreaIcon";
 import { Bar } from "../ui/Bar";
 import { CheckIn } from "./CheckIn";
-import { Scene2D } from "./Scene2D";
+import { SceneHost } from "../three/SceneHost";
+import type { ReducedMotionSetting, SceneMode } from "../three/scene-mode";
 
 /** Dashboard (screens.md section 2): player card, scene slot, Life Areas, today's habits. */
-export function DashboardView({ dashboard, habits }: { dashboard: DashboardDto; habits: HabitDto[] }) {
+export function DashboardView({ dashboard, habits, sceneMode, reducedMotion }: { dashboard: DashboardDto; habits: HabitDto[]; sceneMode: SceneMode; reducedMotion: ReducedMotionSetting }) {
   const { player, areas, login } = dashboard;
   const areaNames = useMemo(() => Object.fromEntries(areas.map((a) => [a.id, a.name])), [areas]);
   const habitNames = useMemo(() => Object.fromEntries(habits.map((h) => [h.id, h.name])), [habits]);
@@ -62,7 +63,7 @@ export function DashboardView({ dashboard, habits }: { dashboard: DashboardDto; 
           </ul>
           <CheckIn login={login} />
         </article>
-        <Scene2D dashboard={dashboard} />
+        <SceneHost dashboard={dashboard} sceneMode={sceneMode} reducedMotionSetting={reducedMotion} />
       </div>
 
       {firstRun ? (
