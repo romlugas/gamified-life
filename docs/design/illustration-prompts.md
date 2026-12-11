@@ -611,7 +611,7 @@ Production batch 2 (ROM-234). Single reference for every stage: the `fantasy/idr
 
 #### `classic/idris-a`
 
-Source: ROM-234.
+Source: ROM-234. Regenerated at the board's request: the first render had a tote bag on a shoulder strap; the board wants no bag and no strap at this stage.
 
 ```text
 Original character illustration for a role-playing game, single character.
@@ -622,7 +622,7 @@ Transparent background: no scenery, no ground, no cast shadow, no frame, no vign
 Forbidden: any text, letters, numbers, writing-like runes, logos, brand marks, watermarks, signatures, user-interface elements. Not a character from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
 Universe: today's world, timeless everyday hero. Neutral natural palette (denim, stone grey, warm beige, cream) with a few small indigo-violet accents (#5B47E0). Soft morning daylight, neutral white balance, mid-key values so the figure reads on both light and dark backgrounds.
 Character: a man in his early forties, white, fair skin with a light tan, completely bald with a smooth shaved head, a long full dark-brown beard reaching the middle of the chest with a few grey strands, thick dark eyebrows, broad shoulders, sturdy build, kind eyes, calm friendly expression. His head is always uncovered: hood down, no helmet. His main garment is ochre.
-Rank tier a of 5, modest beginner equipment: Plain, slightly worn everyday clothes: a simple sweater or T-shirt, worn jeans, canvas sneakers, a small canvas tote bag.
+Rank tier a of 5, modest beginner equipment: Plain, slightly worn everyday clothes: a simple ochre sweater, worn jeans, canvas sneakers. No bag and no shoulder strap of any kind: no tote bag, no satchel, no backpack, no crossbody strap; both shoulders and hands are free.
 Use the reference image only for the face, hair and painting style; ignore its clothes, gear, accessories and background.
 ```
 
