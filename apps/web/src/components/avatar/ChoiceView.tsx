@@ -27,6 +27,7 @@ export function ChoiceView({ level, tier, rankName }: { level: number; tier: num
     const result = await runAction(updateSettingsAction, { avatarCharacter: choice });
     if (!result.ok) {
       setBusy(false);
+      toastStore.push({ tone: "danger", icon: "circle-alert", title: t("choice.error"), durationMs: 5000 });
       return;
     }
     if (upgrade) {

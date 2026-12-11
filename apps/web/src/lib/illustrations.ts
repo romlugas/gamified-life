@@ -52,3 +52,14 @@ export function avatarSrc(universe: Universe, character: Character, appearance: 
 export function sceneSrc(universe: Universe, scene: SceneName): string {
   return `/illustrations/scenes/${universe}/${scene}.webp`;
 }
+
+/**
+ * The first rank of the next appearance ("Prochaine apparence : Champion, niveau 40"), taken from the
+ * Rank table: tier `2 * appearanceIndex + 1` above the current one. Null at appearance `e`
+ * or when the table has no such tier.
+ */
+export function nextAppearanceRank<R extends { tier: number }>(tier: number, ranks: readonly R[]): R | null {
+  const index = APPEARANCES.indexOf(appearanceForTier(tier));
+  if (index >= APPEARANCES.length - 1) return null;
+  return ranks.find((rank) => rank.tier === 2 * (index + 1) + 1) ?? null;
+}

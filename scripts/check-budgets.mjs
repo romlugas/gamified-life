@@ -83,7 +83,8 @@ if (!existsSync(chunksDir)) {
       .filter((n) => /WebGLRenderer/.test(readFileSync(join(chunksDir, n), "utf8")))
       .map((n) => `static/chunks/${n}`),
   );
-  if (threeChunks.size === 0) fail("no three.js chunk found in the build (check is vacuous)");
+  // ROM-240 unmounted the 3D scene, so three.js is tree-shaken out of the build; ROM-241 deletes this section.
+  if (threeChunks.size === 0) console.log("bundles: no three.js chunk in the build (3D scene unmounted, ROM-241 removes this check)");
   const base = JSON.parse(readFileSync(join(next, "build-manifest.json"), "utf8")).rootMainFiles ?? [];
   const appDir = join(next, "server/app");
   const manifests = [];

@@ -4,6 +4,7 @@ import { useState, type ReactNode } from "react";
 import { t } from "@/i18n/fr";
 import type { PlayerStatus } from "@/server/player-status";
 import { Toaster } from "../Toaster";
+import { PlayerLookProvider } from "../avatar/PlayerLook";
 import { BottomNav } from "./BottomNav";
 import { Sidebar } from "./Sidebar";
 import { TopBar } from "./TopBar";
@@ -35,7 +36,9 @@ export function AppShell({
       <div className="shell__column">
         <TopBar status={status} />
         <main id="main" className="shell__main" tabIndex={-1}>
-          <div className="shell__content">{children}</div>
+          <div className="shell__content">
+            <PlayerLookProvider value={status?.character ? { character: status.character, tier: status.rankTier } : null}>{children}</PlayerLookProvider>
+          </div>
         </main>
       </div>
       <BottomNav statPoints={statPoints} unread={unread} logout={logout} />

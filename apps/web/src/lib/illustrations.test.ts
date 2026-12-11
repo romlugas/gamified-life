@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   APPEARANCES, CHARACTERS, CHARACTER_NAMES, appearanceForTier, avatarSrc, firstTierOf,
-  isCharacter, sceneSrc, universeForTheme,
+  isCharacter, nextAppearanceRank, sceneSrc, universeForTheme,
 } from "./illustrations";
 
 describe("universeForTheme", () => {
@@ -55,5 +55,20 @@ describe("characters", () => {
     expect(isCharacter("idris")).toBe(true);
     expect(isCharacter("bob")).toBe(false);
     expect(isCharacter(null)).toBe(false);
+  });
+});
+
+describe("nextAppearanceRank", () => {
+  const ranks = Array.from({ length: 10 }, (_, i) => ({ tier: i + 1, name: `R${i + 1}`, minLevel: i * 10 + 1 }));
+  it("finds the first rank of the next appearance", () => {
+    expect(nextAppearanceRank(1, ranks)?.tier).toBe(3);
+    expect(nextAppearanceRank(2, ranks)?.tier).toBe(3);
+    expect(nextAppearanceRank(5, ranks)?.tier).toBe(7);
+    expect(nextAppearanceRank(8, ranks)?.tier).toBe(9);
+  });
+  it("is null at appearance e or when the rank is missing", () => {
+    expect(nextAppearanceRank(9, ranks)).toBeNull();
+    expect(nextAppearanceRank(10, ranks)).toBeNull();
+    expect(nextAppearanceRank(1, [])).toBeNull();
   });
 });

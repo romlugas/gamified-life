@@ -9,6 +9,7 @@ import { archiveHabitAction, deleteHabitAction } from "@/server/actions/habits";
 import type { HabitDto } from "@/server/services/habits";
 import { Bar } from "../ui/Bar";
 import { ActionMenu } from "../ui/ActionMenu";
+import { PlayerHead } from "../avatar/PlayerLook";
 import { ConfirmDialog } from "../ui/ConfirmDialog";
 import { HabitForm } from "./HabitForm";
 import { HabitRow, type AreaRef } from "./HabitRow";
@@ -88,7 +89,10 @@ export function HabitsView({ habits, areas }: { habits: HabitDto[]; areas: AreaR
   return (
     <section className="page" aria-busy={busyMutation}>
       <div className="page__head">
-        <h1 className="page__title">{t("page.habits.title")}</h1>
+        <div className="page__head-avatar">
+          <PlayerHead size="thumb" />
+          <h1 className="page__title">{t("page.habits.title")}</h1>
+        </div>
         <button type="button" className="button button--primary page__cta" onClick={() => openForm(null)}>
           <Plus size={20} aria-hidden="true" />
           <span>{t("habit.new")}</span>
