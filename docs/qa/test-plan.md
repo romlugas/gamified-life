@@ -84,7 +84,7 @@ Setup for all: fresh temporary `DATA_PATH`, production build on a free port, acc
 | E10 | Image failure: an illustration that fails to load leaves the layout and the text usable (no broken-image icon, content readable). |
 | E11 | Character choice: first run asks for one of the 4 characters; the choice persists after a reload and can be changed in Paramètres; the avatar follows the rank tier. |
 | E12 | Reduced motion: `reducedMotion: 'reduce'` with setting `auto` gives no illustration animation; `on` / `off` override the browser. |
-| E13 | Illustrations are decorative (`alt=""`, `aria-hidden`) and loaded lazily; no Three.js or WebGL request anywhere, no console error. |
+| E13 | Illustrations are decorative (`alt=""`, `aria-hidden`); below-the-fold images (rank road) load lazily, above-the-fold scene/hero bands load eagerly (intended); no Three.js or WebGL request anywhere, no console error. |
 | E14 | Marketplace: items are listed and purchasable by keyboard, locked items greyed, merchant band does not hide the list. |
 | E15 | Mobile 390 px: no horizontal scroll on the dashboard, map and Marketplace; touch targets reachable. |
 | E16 | Accessibility smoke (axe) on dashboard, habits, Marketplace in Dark and Light. |
