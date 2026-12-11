@@ -32,3 +32,34 @@ for (const [width, height] of [[390, 844], [1366, 900]] as const) {
     await page.screenshot({ path: `/tmp/rom253-${width}.png` });
   });
 }
+
+test("dashboard: second long area name stays fully inside the strip at 390px", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await login(page);
+  for (const n of ["02", "03"]) {
+    await page.goto("/areas");
+    await page.getByRole("button", { name: t("area.new") }).first().click();
+    await page.getByLabel(t("form.name")).fill(NAME.replace("01", n));
+    await submitDialog(page);
+  }
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  const toggles = page.locator(".area-tile .area-card__name--toggle");
+  const second = toggles.nth(1);
+  await expect(second).toBeVisible();
+  let reached = false;
+  for (let i = 0; i < 60 && !reached; i++) {
+    await page.keyboard.press("Tab");
+    reached = await second.evaluate((el) => el === document.activeElement);
+  }
+  expect(reached).toBe(true);
+  await page.keyboard.press("Enter");
+  await expect(second).toHaveAttribute("aria-expanded", "true");
+  await page.waitForTimeout(600);
+  const box = (await second.boundingBox())!;
+  const strip = (await page.locator(".area-strip").boundingBox())!;
+  expect(box.x).toBeGreaterThanOrEqual(strip.x - 1);
+  expect(box.x + box.width).toBeLessThanOrEqual(strip.x + strip.width + 1);
+  expect(box.x + box.width).toBeLessThanOrEqual(390);
+  await page.screenshot({ path: "/tmp/rom253-390-second-open.png" });
+});

@@ -157,10 +157,15 @@ export function DashboardView({ dashboard, habits, character, ranks }: { dashboa
 }
 
 /** Shortened names become a keyboard-reachable disclosure that reveals the full name in place. */
+/** Aligns the tile with the start of the horizontally scrolling strip (mobile); "nearest" is snapped back by scroll-snap proximity. */
+function reveal(el: HTMLElement) {
+  el.closest(".area-tile")?.scrollIntoView({ block: "nearest", inline: "start" });
+}
+
 function AreaTileName({ name }: { name: string }) {
   const [open, setOpen] = useState(false);
-  const short = shortenMiddle(name, 28);
-  if (short === name) return <span className="area-card__name">{name}</span>;
+  const short = shortenMiddle(name.trim(), 28);
+  if (short === name.trim()) return <span className="area-card__name">{name}</span>;
   return (
     <button
       type="button"
@@ -169,7 +174,12 @@ function AreaTileName({ name }: { name: string }) {
       aria-label={name}
       title={name}
       data-open={open}
-      onClick={() => setOpen((v) => !v)}
+      onFocus={(e) => reveal(e.currentTarget)}
+      onClick={(e) => {
+        const el = e.currentTarget;
+        setOpen((v) => !v);
+        requestAnimationFrame(() => reveal(el));
+      }}
       onKeyDown={(e) => { if (e.key === "Escape") setOpen(false); }}
       onBlur={() => setOpen(false)}
     >
