@@ -19,6 +19,7 @@ import type { AreaRef } from "../habits/HabitRow";
 import { ConfirmDialog } from "../ui/ConfirmDialog";
 import { useTaskActions } from "../tasks/use-task-actions";
 import type { NamedRef } from "../tasks/task-meta";
+import { TaskForm } from "../tasks/TaskForm";
 import { OrphanTasks } from "./OrphanTasks";
 import { gt, goalRewardText, reopenAmountsText, toGoalView, type GoalView } from "./goal-kind";
 import { GoalCard } from "./GoalCard";
@@ -43,6 +44,7 @@ export function GoalsView({
   const goals = useMemo(() => rawGoals.map((g) => toGoalView(kind, g)), [kind, rawGoals]);
   const [tab, setTab] = useState<GoalStage>("ADVANCING");
   const [form, setForm] = useState<{ open: boolean; goal: GoalView | null }>({ open: false, goal: null });
+  const [objectiveFor, setObjectiveFor] = useState<string | null>(null);
   const [detailId, setDetailId] = useState<string | null>(null);
   const [pending, setPending] = useState<Pending>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -164,6 +166,7 @@ export function GoalsView({
                   tasks={linked(goal)}
                   taskBusyId={taskActions.busyId}
                   onToggleTask={(task) => void taskActions.toggle(task)}
+                  onAddObjective={kind === "quest" && taskRefs ? () => setObjectiveFor(goal.id) : undefined}
                   onOpen={() => setDetailId(goal.id)}
                   onComplete={() => requestComplete(goal)}
                   onReopen={() => setPending({ type: "reopen", goal })}
@@ -191,6 +194,10 @@ export function GoalsView({
         <Plus size={24} aria-hidden="true" />
       </button>
 
+      {kind === "quest" && taskRefs ? (
+        <TaskForm open={objectiveFor !== null} task={null} defaults={{ questId: objectiveFor }} areas={areas} quests={taskRefs.quests}
+          skills={taskRefs.skills} rewards={taskRefs.rewards} onClose={() => setObjectiveFor(null)} />
+      ) : null}
       <GoalForm kind={kind} open={form.open} goal={form.goal} areas={areas} onClose={() => setForm((f) => ({ ...f, open: false }))} />
       <GoalDetail
         kind={kind}

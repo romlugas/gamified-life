@@ -10,18 +10,18 @@ export function ShopHeader({ gold, current }: { gold: number; current: "market" 
   return (
     <div className="merchant">
       <SceneImage scene="merchant" className="merchant__scene" />
-    <div className="balance">
-      <p className="balance__amount" data-negative={negative ? "true" : undefined}>
-        <span className="balance__label">{t("shop.balance")}</span>
-        <Coins size={20} aria-hidden="true" />
-        <span className="num">{formatNumber(gold)}</span>
-      </p>
-      <nav className="shop-switch" aria-label={t("shop.switch")}>
-        <Link href="/marketplace" aria-current={current === "market" ? "page" : undefined}>{t("shop.tab.market")}</Link>
-        <Link href="/rewards" aria-current={current === "rewards" ? "page" : undefined}>{t("shop.tab.rewards")}</Link>
-      </nav>
-      {negative ? <p className="balance__help" role="status">{t("shop.balanceNegative")}</p> : null}
-    </div>
+      <div className="balance">
+        <p className="balance__amount" data-negative={negative ? "true" : undefined}>
+          <span className="balance__label">{t("shop.balance")}</span>
+          <Coins size={20} aria-hidden="true" />
+          <span className="num">{formatNumber(gold)}</span>
+        </p>
+        <nav className="shop-switch" aria-label={t("shop.switch")}>
+          <Link href="/marketplace" aria-current={current === "market" ? "page" : undefined}>{t("shop.tab.market")}</Link>
+          <Link href="/rewards" aria-current={current === "rewards" ? "page" : undefined}>{t("shop.tab.rewards")}</Link>
+        </nav>
+        {negative ? <p className="balance__help" role="status">{t("shop.balanceNegative")}</p> : null}
+      </div>
     </div>
   );
 }

@@ -42,7 +42,7 @@ export function GoalProgress({ goal }: { goal: GoalView }) {
 }
 
 /** The linked tasks of a quest or skill, shown as its objectives (rpg-screens.md section 4). */
-function Objectives({ tasks, busyId, onToggle }: { tasks: TaskDto[]; busyId: string | null; onToggle: (task: TaskDto) => void }) {
+function Objectives({ tasks, busyId, onToggle, onAdd }: { tasks: TaskDto[]; busyId: string | null; onToggle: (task: TaskDto) => void; onAdd?: () => void }) {
   const [expanded, setExpanded] = useState(false);
   const { shown, hidden } = splitObjectives(tasks, expanded);
   const doneCount = tasks.filter((task) => task.stage === "COMPLETED").length;
@@ -73,16 +73,21 @@ function Objectives({ tasks, busyId, onToggle }: { tasks: TaskDto[]; busyId: str
           {expanded ? t("journal.objectives.fewer") : t("journal.objectives.all", { n: tasks.length })}
         </button>
       ) : null}
+      {onAdd ? (
+        <button type="button" className="link-button" onClick={onAdd}>
+          {t("journal.objectives.add")}
+        </button>
+      ) : null}
     </section>
   );
 }
 
 /** One quest or skill entry: description, objectives, reward, one primary button (rpg-screens.md section 4). */
 export function GoalCard({
-  kind, goal, area, today, busy, tasks, taskBusyId, onToggleTask, onOpen, onComplete, onReopen, onMove, onEdit, onDelete,
+  kind, goal, area, today, busy, tasks, taskBusyId, onToggleTask, onAddObjective, onOpen, onComplete, onReopen, onMove, onEdit, onDelete,
 }: {
   kind: GoalKind; goal: GoalView; area: { name: string; barColor: string } | undefined; today: string; busy: boolean;
-  tasks: TaskDto[]; taskBusyId: string | null; onToggleTask: (task: TaskDto) => void;
+  tasks: TaskDto[]; taskBusyId: string | null; onToggleTask: (task: TaskDto) => void; onAddObjective?: () => void;
   onOpen: () => void; onComplete: () => void; onReopen: () => void; onMove: (stage: GoalStage) => void; onEdit: () => void; onDelete: () => void;
 }) {
   const done = goal.stage === "COMPLETED";
@@ -116,7 +121,7 @@ export function GoalCard({
       </p>
       {goal.description ? <p className="goal__desc">{goal.description}</p> : null}
       <GoalProgress goal={goal} />
-      <Objectives tasks={tasks} busyId={taskBusyId} onToggle={onToggleTask} />
+      <Objectives tasks={tasks} busyId={taskBusyId} onToggle={onToggleTask} onAdd={onAddObjective} />
       <p className="task__meta"><GoalDeadline goal={goal} today={today} /></p>
       <p className="task__reward">{goalRewardText(goal.reward)}</p>
       {done ? (

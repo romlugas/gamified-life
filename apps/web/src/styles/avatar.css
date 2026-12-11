@@ -210,7 +210,6 @@ a.link-button { display: inline-flex; align-items: center; }
 .merchant { position: relative; display: grid; align-items: end; min-height: 140px; border-radius: var(--shape-radius-lg); overflow: hidden; }
 .merchant .scene-band { position: absolute; inset: 0; height: 100%; border-radius: 0; }
 .merchant .balance { position: relative; margin: var(--space-3); background: color-mix(in srgb, var(--color-surface) 92%, transparent); }
-.merchant--sticky .balance { position: sticky; top: var(--space-2); }
 @media (min-width: 640px) { .merchant { min-height: 220px; } .merchant .balance { justify-self: start; margin: var(--space-4); } }
 
 /* ---- Header heads (habits, stats) and other one-liners (rpg-screens.md section 8) */

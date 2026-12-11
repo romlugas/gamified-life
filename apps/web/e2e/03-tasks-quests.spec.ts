@@ -26,6 +26,14 @@ test("E2 create a quest and a task linked to it", async ({ page }) => {
   await expect(page.getByText(TASK).first()).toBeVisible();
 });
 
+test("E2 « Ajouter un objectif » opens the task form with the quest preset", async ({ page }) => {
+  await page.goto("/quests");
+  await page.getByRole("button", { name: t("journal.objectives.add") }).first().click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByLabel(t("task.form.quest"))).not.toHaveValue("");
+  await page.keyboard.press("Escape");
+});
+
 test("E2 completing the task pays Gold and advances the quest", async ({ page }) => {
   await page.goto("/tasks");
   const gold0 = await readGold(page);
