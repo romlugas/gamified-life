@@ -243,6 +243,95 @@ Rank tier e of 5, legendary equipment: ornate radiant armour with gold filigree,
 Use the reference image only for the face, hair and painting style; ignore its clothes, gear, accessories and background.
 ```
 
+### Maël (fantasy)
+
+Production batch 4 (ROM-236). `a`: the ROM-227 trial image, style only. `b` to `e`: the `fantasy/mael-a` master, as the only reference.
+
+#### `fantasy/mael-a`
+
+Source: ROM-236.
+
+```text
+Original character illustration for a role-playing game, single character.
+Painted digital illustration with a hand-made look: soft gouache and watercolour brushwork, fine texture on cloth and leather, light paper grain, muted natural colours, gentle diffuse key light from the upper left, warm fill, no hard shadows.
+Realistic adult proportions (about 7.5 heads tall), natural face with personality, relaxed confident standing pose, body turned very slightly, weight on both feet, arms close to the body.
+Full body from the top of the head to the soles of the boots, centred, small empty margin all around; nothing above the head except hair, hood or circlet; weapons and tools worn or held low, never raised, never pointed at the viewer.
+Transparent background: no scenery, no ground, no cast shadow, no frame, no vignette.
+Forbidden: any text, letters, numbers, writing-like runes, logos, brand marks, watermarks, signatures, user-interface elements. Not a character from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
+Universe: storybook medieval fantasy. Palette of parchment, earthy browns, moss green and brass (#B07D16), golden late-afternoon light (#FFE2B0).
+Character: a man in his late twenties, white with an olive undertone, light-brown wavy hair to the jaw tucked behind his ears, clean-shaven, lean build, slightly short, round thin-rimmed glasses. His main garment is indigo blue.
+Rank tier a of 5, modest beginner equipment: worn linen tunic, short patched hooded travel cape, cloth wrist wraps, plain trousers, scuffed leather boots, small leather satchel. No weapon.
+Use the reference image only for the painting style; the character is a different person, and none of the reference's clothes or gear are reused.
+```
+
+#### `fantasy/mael-b`
+
+Source: ROM-236.
+
+```text
+Original character illustration for a role-playing game, single character.
+Painted digital illustration with a hand-made look: soft gouache and watercolour brushwork, fine texture on cloth and leather, light paper grain, muted natural colours, gentle diffuse key light from the upper left, warm fill, no hard shadows.
+Realistic adult proportions (about 7.5 heads tall), natural face with personality, relaxed confident standing pose, body turned very slightly, weight on both feet, arms close to the body.
+Full body from the top of the head to the soles of the boots, centred, small empty margin all around; nothing above the head except hair, hood or circlet; weapons and tools worn or held low, never raised, never pointed at the viewer.
+Transparent background: no scenery, no ground, no cast shadow, no frame, no vignette.
+Forbidden: any text, letters, numbers, writing-like runes, logos, brand marks, watermarks, signatures, user-interface elements. Not a character from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
+Universe: storybook medieval fantasy. Palette of parchment, earthy browns, moss green and brass (#B07D16), golden late-afternoon light (#FFE2B0).
+Character: a man in his late twenties, white with an olive undertone, light-brown wavy hair to the jaw tucked behind his ears, clean-shaven, lean build, slightly short, round thin-rimmed glasses. His main garment is indigo blue.
+Rank tier b of 5, simple adventurer equipment: leather jerkin over the tunic, hooded travel cloak, belt with pouches, a short sword sheathed at the hip, a small brass lantern hanging from the belt.
+Use the reference image only for the face, hair and painting style; ignore its clothes, gear, accessories and background.
+```
+
+#### `fantasy/mael-c`
+
+Source: ROM-236.
+
+```text
+Original character illustration for a role-playing game, single character.
+Painted digital illustration with a hand-made look: soft gouache and watercolour brushwork, fine texture on cloth and leather, light paper grain, muted natural colours, gentle diffuse key light from the upper left, warm fill, no hard shadows.
+Realistic adult proportions (about 7.5 heads tall), natural face with personality, relaxed confident standing pose, body turned very slightly, weight on both feet, arms close to the body.
+Full body from the top of the head to the soles of the boots, centred, small empty margin all around; nothing above the head except hair, hood or circlet; weapons and tools worn or held low, never raised, never pointed at the viewer.
+Transparent background: no scenery, no ground, no cast shadow, no frame, no vignette.
+Forbidden: any text, letters, numbers, writing-like runes, logos, brand marks, watermarks, signatures, user-interface elements. Not a character from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
+Universe: storybook medieval fantasy. Palette of parchment, earthy browns, moss green and brass (#B07D16), golden late-afternoon light (#FFE2B0).
+Character: a man in his late twenties, white with an olive undertone, light-brown wavy hair to the jaw tucked behind his ears, clean-shaven, lean build, slightly short, round thin-rimmed glasses. His main garment is indigo blue.
+Rank tier c of 5, seasoned equipment: mail shirt under a surcoat, steel pauldrons and bracers, round wooden shield with an iron rim slung on the back, sword at the hip.
+Use the reference image only for the face, hair and painting style; ignore its clothes, gear, accessories and background.
+```
+
+#### `fantasy/mael-d`
+
+Source: ROM-236.
+
+```text
+Original character illustration for a role-playing game, single character.
+Painted digital illustration with a hand-made look: soft gouache and watercolour brushwork, fine texture on cloth and leather, light paper grain, muted natural colours, gentle diffuse key light from the upper left, warm fill, no hard shadows.
+Realistic adult proportions (about 7.5 heads tall), natural face with personality, relaxed confident standing pose, body turned very slightly, weight on both feet, arms close to the body.
+Full body from the top of the head to the soles of the boots, centred, small empty margin all around; nothing above the head except hair, hood or circlet; weapons and tools worn or held low, never raised, never pointed at the viewer.
+Transparent background: no scenery, no ground, no cast shadow, no frame, no vignette.
+Forbidden: any text, letters, numbers, writing-like runes, logos, brand marks, watermarks, signatures, user-interface elements. Not a character from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
+Universe: storybook medieval fantasy. Palette of parchment, earthy browns, moss green and brass (#B07D16), golden late-afternoon light (#FFE2B0).
+Character: a man in his late twenties, white with an olive undertone, light-brown wavy hair to the jaw tucked behind his ears, clean-shaven, lean build, slightly short, round thin-rimmed glasses. His main garment is indigo blue.
+Rank tier d of 5, accomplished and well-equipped: full steel plate with engraved floral (non-letter) ornaments, long cape, a sword held point-down with a faint enchanted glow along the blade.
+Use the reference image only for the face, hair and painting style; ignore its clothes, gear, accessories and background.
+```
+
+#### `fantasy/mael-e`
+
+Source: ROM-236.
+
+```text
+Original character illustration for a role-playing game, single character.
+Painted digital illustration with a hand-made look: soft gouache and watercolour brushwork, fine texture on cloth and leather, light paper grain, muted natural colours, gentle diffuse key light from the upper left, warm fill, no hard shadows.
+Realistic adult proportions (about 7.5 heads tall), natural face with personality, relaxed confident standing pose, body turned very slightly, weight on both feet, arms close to the body.
+Full body from the top of the head to the soles of the boots, centred, small empty margin all around; nothing above the head except hair, hood or circlet; weapons and tools worn or held low, never raised, never pointed at the viewer.
+Transparent background: no scenery, no ground, no cast shadow, no frame, no vignette.
+Forbidden: any text, letters, numbers, writing-like runes, logos, brand marks, watermarks, signatures, user-interface elements. Not a character from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
+Universe: storybook medieval fantasy. Palette of parchment, earthy browns, moss green and brass (#B07D16), golden late-afternoon light (#FFE2B0).
+Character: a man in his late twenties, white with an olive undertone, light-brown wavy hair to the jaw tucked behind his ears, clean-shaven, lean build, slightly short, round thin-rimmed glasses. His main garment is indigo blue.
+Rank tier e of 5, legendary equipment: ornate radiant armour with gold filigree, a thin circlet, a long flowing cape, a soft golden aura hugging the body below the shoulders and a few floating motes of light at shoulder height, nothing glowing above or behind the head, sword point-down. (ROM-231: the aura stays below the shoulders; all characters.)
+Use the reference image only for the face, hair and painting style; ignore its clothes, gear, accessories and background.
+```
+
 ## Cyberpunk
 
 ### Léna (cyberpunk)
@@ -508,6 +597,95 @@ Transparent background: no scenery, no ground, no cast shadow, no frame, no vign
 Forbidden: any text, letters, numbers, writing-like runes, logos, brand marks, watermarks, signatures, user-interface elements. Not a character from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
 Universe: far-future high-tech megacity at night, about a century ahead of today, hopeful rather than grim. Clothing and gear are clearly futuristic and engineered: seamless smart fabrics, moulded matte ceramic and carbon-fibre armour plates, brushed titanium, integrated light lines, small holographic projections. Holograms are abstract shapes of light only: no pictograms, no curves, no interface. Nothing from today's streetwear: no hoodie, no denim, no cargo trousers, no sneakers, no leather or canvas bag. Dark navy and violet base (#13121F, #352B57), magenta rim light (#FF2E88) from the left side and cyan rim light (#00E5FF) from the right, tiny gold accents (#FFE14D). Same painted brushwork as the reference image, not glossy 3D, not anime.
 Character: a woman in her late thirties, East Asian, light tan skin, straight black shoulder-length hair with a blunt fringe, dark brown eyes, a small mole under her right eye, tall and athletic, composed focused look with a slight smile. Her main garment is deep teal.
+Rank tier e of 5, legendary equipment: full high-end exo-suit with glowing circuit lines and smooth armour plates, a long flowing coat of light-reactive fabric, a faint holographic ring of light particles at chest height staying close to the body, the small drone companion right next to the shoulder, confident stance.
+Use the reference image only for the face, hair and painting style; ignore its clothes, gear, accessories and background.
+```
+
+### Maël (cyberpunk)
+
+Production batch 4 (ROM-236). Single reference: the `fantasy/mael-a` master.
+
+#### `cyberpunk/mael-a`
+
+Source: ROM-236.
+
+```text
+Original character illustration for a role-playing game, single character.
+Painted digital illustration with a hand-made look: soft gouache and watercolour brushwork, fine texture on cloth and leather, light paper grain, muted natural colours, gentle diffuse key light from the upper left, warm fill, no hard shadows.
+Realistic adult proportions (about 7.5 heads tall), natural face with personality, relaxed confident standing pose, body turned very slightly, weight on both feet, arms close to the body.
+Full body from the top of the head to the soles of the boots, centred, small empty margin all around; nothing above the head except hair, hood or circlet; weapons and tools worn or held low, never raised, never pointed at the viewer.
+Transparent background: no scenery, no ground, no cast shadow, no frame, no vignette.
+Forbidden: any text, letters, numbers, writing-like runes, logos, brand marks, watermarks, signatures, user-interface elements. Not a character from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
+Universe: far-future high-tech megacity at night, about a century ahead of today, hopeful rather than grim. Clothing and gear are clearly futuristic and engineered: seamless smart fabrics, moulded matte ceramic and carbon-fibre armour plates, brushed titanium, integrated light lines, small holographic projections. Holograms are abstract shapes of light only: no pictograms, no curves, no interface. Nothing from today's streetwear: no hoodie, no denim, no cargo trousers, no sneakers, no leather or canvas bag. Dark navy and violet base (#13121F, #352B57), magenta rim light (#FF2E88) from the left side and cyan rim light (#00E5FF) from the right, tiny gold accents (#FFE14D). Same painted brushwork as the reference image, not glossy 3D, not anime.
+Character: a man in his late twenties, white with an olive undertone, light-brown wavy hair to the jaw tucked behind his ears, clean-shaven, lean build, slightly short, round thin-rimmed glasses. His main garment is indigo blue. His round glasses are smart glasses with the same round shape.
+Rank tier a of 5, modest beginner equipment: plain smart-fabric bodysuit with thin luminous seams under a short asymmetric technical jacket, a slim wrist band projecting a small blank hologram, light magnetic-sole boots, a compact hard-shell pack on the back.
+Use the reference image only for the face, hair and painting style; ignore its clothes, gear, accessories and background.
+```
+
+#### `cyberpunk/mael-b`
+
+Source: ROM-236.
+
+```text
+Original character illustration for a role-playing game, single character.
+Painted digital illustration with a hand-made look: soft gouache and watercolour brushwork, fine texture on cloth and leather, light paper grain, muted natural colours, gentle diffuse key light from the upper left, warm fill, no hard shadows.
+Realistic adult proportions (about 7.5 heads tall), natural face with personality, relaxed confident standing pose, body turned very slightly, weight on both feet, arms close to the body.
+Full body from the top of the head to the soles of the boots, centred, small empty margin all around; nothing above the head except hair, hood or circlet; weapons and tools worn or held low, never raised, never pointed at the viewer.
+Transparent background: no scenery, no ground, no cast shadow, no frame, no vignette.
+Forbidden: any text, letters, numbers, writing-like runes, logos, brand marks, watermarks, signatures, user-interface elements. Not a character from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
+Universe: far-future high-tech megacity at night, about a century ahead of today, hopeful rather than grim. Clothing and gear are clearly futuristic and engineered: seamless smart fabrics, moulded matte ceramic and carbon-fibre armour plates, brushed titanium, integrated light lines, small holographic projections. Holograms are abstract shapes of light only: no pictograms, no curves, no interface. Nothing from today's streetwear: no hoodie, no denim, no cargo trousers, no sneakers, no leather or canvas bag. Dark navy and violet base (#13121F, #352B57), magenta rim light (#FF2E88) from the left side and cyan rim light (#00E5FF) from the right, tiny gold accents (#FFE14D). Same painted brushwork as the reference image, not glossy 3D, not anime.
+Character: a man in his late twenties, white with an olive undertone, light-brown wavy hair to the jaw tucked behind his ears, clean-shaven, lean build, slightly short, round thin-rimmed glasses. His main garment is indigo blue. His round glasses are smart glasses with the same round shape.
+Rank tier b of 5, simple adventurer equipment: fitted high-collar technical jacket with integrated light strips, segmented gloves, a utility harness with small glowing modules, a transparent visor that leaves the eyes visible, sleek armoured boots.
+Use the reference image only for the face, hair and painting style; ignore its clothes, gear, accessories and background.
+```
+
+#### `cyberpunk/mael-c`
+
+Source: ROM-236. Second try kept.
+
+```text
+Original character illustration for a role-playing game, single character.
+Painted digital illustration with a hand-made look: soft gouache and watercolour brushwork, fine texture on cloth and leather, light paper grain, muted natural colours, gentle diffuse key light from the upper left, warm fill, no hard shadows.
+Realistic adult proportions (about 7.5 heads tall), natural face with personality, relaxed confident standing pose, body turned very slightly, weight on both feet, arms close to the body.
+Full body from the top of the head to the soles of the boots, centred, small empty margin all around; nothing above the head except hair, hood or circlet; weapons and tools worn or held low, never raised, never pointed at the viewer.
+Transparent background: no scenery, no ground, no cast shadow, no frame, no vignette.
+Forbidden: any text, letters, numbers, writing-like runes, logos, brand marks, watermarks, signatures, user-interface elements. Not a character from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
+Universe: far-future high-tech megacity at night, about a century ahead of today, hopeful rather than grim. Clothing and gear are clearly futuristic and engineered: seamless smart fabrics, moulded matte ceramic and carbon-fibre armour plates, brushed titanium, integrated light lines, small holographic projections. Holograms are abstract shapes of light only: no pictograms, no curves, no interface. Nothing from today's streetwear: no hoodie, no denim, no cargo trousers, no sneakers, no leather or canvas bag. Dark navy and violet base (#13121F, #352B57), magenta rim light (#FF2E88) from the left side and cyan rim light (#00E5FF) from the right, tiny gold accents (#FFE14D). Same painted brushwork as the reference image, not glossy 3D, not anime.
+Character: a man in his late twenties, white with an olive undertone, light-brown wavy hair to the jaw tucked behind his ears, clean-shaven, lean build, slightly short, round thin-rimmed glasses. His main garment is indigo blue. His round glasses are smart glasses with the same round shape.
+Rank tier c of 5, seasoned equipment: moulded ceramic chest and shoulder plates over a smart-fabric suit, a slim cybernetic forearm with glowing seams, a transparent cyan heads-up visor that leaves the eyes visible, a compact energy tool holstered at the hip.
+Use the reference image only for the face, hair and painting style; ignore its clothes, gear, accessories and background.
+```
+
+#### `cyberpunk/mael-d`
+
+Source: ROM-236.
+
+```text
+Original character illustration for a role-playing game, single character.
+Painted digital illustration with a hand-made look: soft gouache and watercolour brushwork, fine texture on cloth and leather, light paper grain, muted natural colours, gentle diffuse key light from the upper left, warm fill, no hard shadows.
+Realistic adult proportions (about 7.5 heads tall), natural face with personality, relaxed confident standing pose, body turned very slightly, weight on both feet, arms close to the body.
+Full body from the top of the head to the soles of the boots, centred, small empty margin all around; nothing above the head except hair, hood or circlet; weapons and tools worn or held low, never raised, never pointed at the viewer.
+Transparent background: no scenery, no ground, no cast shadow, no frame, no vignette.
+Forbidden: any text, letters, numbers, writing-like runes, logos, brand marks, watermarks, signatures, user-interface elements. Not a character from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
+Universe: far-future high-tech megacity at night, about a century ahead of today, hopeful rather than grim. Clothing and gear are clearly futuristic and engineered: seamless smart fabrics, moulded matte ceramic and carbon-fibre armour plates, brushed titanium, integrated light lines, small holographic projections. Holograms are abstract shapes of light only: no pictograms, no curves, no interface. Nothing from today's streetwear: no hoodie, no denim, no cargo trousers, no sneakers, no leather or canvas bag. Dark navy and violet base (#13121F, #352B57), magenta rim light (#FF2E88) from the left side and cyan rim light (#00E5FF) from the right, tiny gold accents (#FFE14D). Same painted brushwork as the reference image, not glossy 3D, not anime.
+Character: a man in his late twenties, white with an olive undertone, light-brown wavy hair to the jaw tucked behind his ears, clean-shaven, lean build, slightly short, round thin-rimmed glasses. His main garment is indigo blue. His round glasses are smart glasses with the same round shape.
+Rank tier d of 5, accomplished and well-equipped: sleek powered armour with articulated plates and magenta and cyan light lines, a long high-collared coat of smart fabric, a small hovering drone companion right next to the shoulder, within the width of the coat.
+Use the reference image only for the face, hair and painting style; ignore its clothes, gear, accessories and background.
+```
+
+#### `cyberpunk/mael-e`
+
+Source: ROM-236.
+
+```text
+Original character illustration for a role-playing game, single character.
+Painted digital illustration with a hand-made look: soft gouache and watercolour brushwork, fine texture on cloth and leather, light paper grain, muted natural colours, gentle diffuse key light from the upper left, warm fill, no hard shadows.
+Realistic adult proportions (about 7.5 heads tall), natural face with personality, relaxed confident standing pose, body turned very slightly, weight on both feet, arms close to the body.
+Full body from the top of the head to the soles of the boots, centred, small empty margin all around; nothing above the head except hair, hood or circlet; weapons and tools worn or held low, never raised, never pointed at the viewer.
+Transparent background: no scenery, no ground, no cast shadow, no frame, no vignette.
+Forbidden: any text, letters, numbers, writing-like runes, logos, brand marks, watermarks, signatures, user-interface elements. Not a character from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
+Universe: far-future high-tech megacity at night, about a century ahead of today, hopeful rather than grim. Clothing and gear are clearly futuristic and engineered: seamless smart fabrics, moulded matte ceramic and carbon-fibre armour plates, brushed titanium, integrated light lines, small holographic projections. Holograms are abstract shapes of light only: no pictograms, no curves, no interface. Nothing from today's streetwear: no hoodie, no denim, no cargo trousers, no sneakers, no leather or canvas bag. Dark navy and violet base (#13121F, #352B57), magenta rim light (#FF2E88) from the left side and cyan rim light (#00E5FF) from the right, tiny gold accents (#FFE14D). Same painted brushwork as the reference image, not glossy 3D, not anime.
+Character: a man in his late twenties, white with an olive undertone, light-brown wavy hair to the jaw tucked behind his ears, clean-shaven, lean build, slightly short, round thin-rimmed glasses. His main garment is indigo blue. His round glasses are smart glasses with the same round shape.
 Rank tier e of 5, legendary equipment: full high-end exo-suit with glowing circuit lines and smooth armour plates, a long flowing coat of light-reactive fabric, a faint holographic ring of light particles at chest height staying close to the body, the small drone companion right next to the shoulder, confident stance.
 Use the reference image only for the face, hair and painting style; ignore its clothes, gear, accessories and background.
 ```
@@ -780,6 +958,95 @@ Forbidden: any text, letters, numbers, writing-like runes, logos, brand marks, w
 Universe: today's world, timeless everyday hero. Neutral natural palette (denim, stone grey, warm beige, cream) with a few small indigo-violet accents (#5B47E0). Soft morning daylight, neutral white balance, mid-key values so the figure reads on both light and dark backgrounds.
 Character: a woman in her late thirties, East Asian, light tan skin, straight black shoulder-length hair with a blunt fringe, dark brown eyes, a small mole under her right eye, tall and athletic, composed focused look with a slight smile. Her main garment is deep teal.
 Rank tier e of 5, legendary equipment: Legendary: elegant long coat in fine fabric with subtle gold embroidery along the hems, polished brass and gold details, a soft warm rim light around the figure.
+Use the reference image only for the face, hair and painting style; ignore its clothes, gear, accessories and background.
+```
+
+### Maël (classic)
+
+Production batch 4 (ROM-236). Single reference for every stage: the `fantasy/mael-a` master, for the face, hair and painting style.
+
+#### `classic/mael-a`
+
+Source: ROM-236. Regenerated: the first render had a tote bag on a shoulder strap; the board rule since ROM-234 is no bag and no strap at this stage.
+
+```text
+Original character illustration for a role-playing game, single character.
+Painted digital illustration with a hand-made look: soft gouache and watercolour brushwork, fine texture on cloth and leather, light paper grain, muted natural colours, gentle diffuse key light from the upper left, warm fill, no hard shadows.
+Realistic adult proportions (about 7.5 heads tall), natural face with personality, relaxed confident standing pose, body turned very slightly, weight on both feet, arms close to the body.
+Full body from the top of the head to the soles of the boots, centred, small empty margin all around; nothing above the head except hair, hood or circlet; weapons and tools worn or held low, never raised, never pointed at the viewer.
+Transparent background: no scenery, no ground, no cast shadow, no frame, no vignette.
+Forbidden: any text, letters, numbers, writing-like runes, logos, brand marks, watermarks, signatures, user-interface elements. Not a character from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
+Universe: today's world, timeless everyday hero. Neutral natural palette (denim, stone grey, warm beige, cream) with a few small indigo-violet accents (#5B47E0). Soft morning daylight, neutral white balance, mid-key values so the figure reads on both light and dark backgrounds.
+Character: a man in his late twenties, white with an olive undertone, light-brown wavy hair to the jaw tucked behind his ears, clean-shaven, lean build, slightly short, round thin-rimmed glasses. His main garment is indigo blue.
+Rank tier a of 5, modest beginner equipment: Plain, slightly worn everyday clothes: a simple indigo blue sweater, worn jeans, canvas sneakers. No bag and no shoulder strap of any kind: no tote bag, no satchel, no backpack, no crossbody strap; both shoulders and hands are free.
+Use the reference image only for the face, hair and painting style; ignore its clothes, gear, accessories and background.
+```
+
+#### `classic/mael-b`
+
+Source: ROM-236.
+
+```text
+Original character illustration for a role-playing game, single character.
+Painted digital illustration with a hand-made look: soft gouache and watercolour brushwork, fine texture on cloth and leather, light paper grain, muted natural colours, gentle diffuse key light from the upper left, warm fill, no hard shadows.
+Realistic adult proportions (about 7.5 heads tall), natural face with personality, relaxed confident standing pose, body turned very slightly, weight on both feet, arms close to the body.
+Full body from the top of the head to the soles of the boots, centred, small empty margin all around; nothing above the head except hair, hood or circlet; weapons and tools worn or held low, never raised, never pointed at the viewer.
+Transparent background: no scenery, no ground, no cast shadow, no frame, no vignette.
+Forbidden: any text, letters, numbers, writing-like runes, logos, brand marks, watermarks, signatures, user-interface elements. Not a character from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
+Universe: today's world, timeless everyday hero. Neutral natural palette (denim, stone grey, warm beige, cream) with a few small indigo-violet accents (#5B47E0). Soft morning daylight, neutral white balance, mid-key values so the figure reads on both light and dark backgrounds.
+Character: a man in his late twenties, white with an olive undertone, light-brown wavy hair to the jaw tucked behind his ears, clean-shaven, lean build, slightly short, round thin-rimmed glasses. His main garment is indigo blue.
+Rank tier b of 5, simple adventurer equipment: light hooded rain jacket, sturdy trousers, trail shoes, small daypack, a water bottle on the strap.
+Use the reference image only for the face, hair and painting style; ignore its clothes, gear, accessories and background.
+```
+
+#### `classic/mael-c`
+
+Source: ROM-236.
+
+```text
+Original character illustration for a role-playing game, single character.
+Painted digital illustration with a hand-made look: soft gouache and watercolour brushwork, fine texture on cloth and leather, light paper grain, muted natural colours, gentle diffuse key light from the upper left, warm fill, no hard shadows.
+Realistic adult proportions (about 7.5 heads tall), natural face with personality, relaxed confident standing pose, body turned very slightly, weight on both feet, arms close to the body.
+Full body from the top of the head to the soles of the boots, centred, small empty margin all around; nothing above the head except hair, hood or circlet; weapons and tools worn or held low, never raised, never pointed at the viewer.
+Transparent background: no scenery, no ground, no cast shadow, no frame, no vignette.
+Forbidden: any text, letters, numbers, writing-like runes, logos, brand marks, watermarks, signatures, user-interface elements. Not a character from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
+Universe: today's world, timeless everyday hero. Neutral natural palette (denim, stone grey, warm beige, cream) with a few small indigo-violet accents (#5B47E0). Soft morning daylight, neutral white balance, mid-key values so the figure reads on both light and dark backgrounds.
+Character: a man in his late twenties, white with an olive undertone, light-brown wavy hair to the jaw tucked behind his ears, clean-shaven, lean build, slightly short, round thin-rimmed glasses. His main garment is indigo blue.
+Rank tier c of 5, seasoned equipment: waxed cotton field jacket with many pockets, leather shoulder satchel, good leather boots, a wristwatch, a rolled map in hand (no visible writing).
+Use the reference image only for the face, hair and painting style; ignore its clothes, gear, accessories and background.
+```
+
+#### `classic/mael-d`
+
+Source: ROM-236.
+
+```text
+Original character illustration for a role-playing game, single character.
+Painted digital illustration with a hand-made look: soft gouache and watercolour brushwork, fine texture on cloth and leather, light paper grain, muted natural colours, gentle diffuse key light from the upper left, warm fill, no hard shadows.
+Realistic adult proportions (about 7.5 heads tall), natural face with personality, relaxed confident standing pose, body turned very slightly, weight on both feet, arms close to the body.
+Full body from the top of the head to the soles of the boots, centred, small empty margin all around; nothing above the head except hair, hood or circlet; weapons and tools worn or held low, never raised, never pointed at the viewer.
+Transparent background: no scenery, no ground, no cast shadow, no frame, no vignette.
+Forbidden: any text, letters, numbers, writing-like runes, logos, brand marks, watermarks, signatures, user-interface elements. Not a character from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
+Universe: today's world, timeless everyday hero. Neutral natural palette (denim, stone grey, warm beige, cream) with a few small indigo-violet accents (#5B47E0). Soft morning daylight, neutral white balance, mid-key values so the figure reads on both light and dark backgrounds.
+Character: a man in his late twenties, white with an olive undertone, light-brown wavy hair to the jaw tucked behind his ears, clean-shaven, lean build, slightly short, round thin-rimmed glasses. His main garment is indigo blue.
+Rank tier d of 5, accomplished and well-equipped: tailored long wool coat over smart layers, scarf, leather gloves, polished boots, leather messenger bag with brass fittings.
+Use the reference image only for the face, hair and painting style; ignore its clothes, gear, accessories and background.
+```
+
+#### `classic/mael-e`
+
+Source: ROM-236.
+
+```text
+Original character illustration for a role-playing game, single character.
+Painted digital illustration with a hand-made look: soft gouache and watercolour brushwork, fine texture on cloth and leather, light paper grain, muted natural colours, gentle diffuse key light from the upper left, warm fill, no hard shadows.
+Realistic adult proportions (about 7.5 heads tall), natural face with personality, relaxed confident standing pose, body turned very slightly, weight on both feet, arms close to the body.
+Full body from the top of the head to the soles of the boots, centred, small empty margin all around; nothing above the head except hair, hood or circlet; weapons and tools worn or held low, never raised, never pointed at the viewer.
+Transparent background: no scenery, no ground, no cast shadow, no frame, no vignette.
+Forbidden: any text, letters, numbers, writing-like runes, logos, brand marks, watermarks, signatures, user-interface elements. Not a character from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
+Universe: today's world, timeless everyday hero. Neutral natural palette (denim, stone grey, warm beige, cream) with a few small indigo-violet accents (#5B47E0). Soft morning daylight, neutral white balance, mid-key values so the figure reads on both light and dark backgrounds.
+Character: a man in his late twenties, white with an olive undertone, light-brown wavy hair to the jaw tucked behind his ears, clean-shaven, lean build, slightly short, round thin-rimmed glasses. His main garment is indigo blue.
+Rank tier e of 5, legendary equipment: elegant long coat in fine fabric with subtle gold embroidery along the hems, polished brass and gold details, a soft warm rim light around the figure.
 Use the reference image only for the face, hair and painting style; ignore its clothes, gear, accessories and background.
 ```
 
