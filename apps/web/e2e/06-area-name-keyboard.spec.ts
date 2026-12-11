@@ -75,11 +75,15 @@ test("dashboard: collapsed long area tile accessible name contains its visible l
   await page.waitForLoadState("networkidle");
   const toggles = page.locator('.area-tile .area-card__name--toggle[data-open="false"]');
   await expect(toggles.first()).toBeVisible();
+  let sawCreated = false;
   for (const toggle of await toggles.all()) {
     const visible = ((await toggle.textContent()) ?? "").trim();
     const label = (await toggle.getAttribute("aria-label")) ?? "";
     expect(visible.length).toBeGreaterThan(0);
     expect(label.startsWith(visible)).toBe(true);
-    expect(label).toContain(NAME);
+    const full = (await toggle.getAttribute("title")) ?? "";
+    expect(label).toBe(`${visible}. ${full}`);
+    if (full === NAME) sawCreated = true;
   }
+  expect(sawCreated).toBe(true);
 });
