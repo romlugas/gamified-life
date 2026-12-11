@@ -171,7 +171,7 @@ function AreaTileName({ name }: { name: string }) {
       type="button"
       className="area-card__name area-card__name--toggle"
       aria-expanded={open}
-      aria-label={name}
+      aria-label={`${short}. ${name}`}
       title={name}
       data-open={open}
       onFocus={(e) => reveal(e.currentTarget)}
