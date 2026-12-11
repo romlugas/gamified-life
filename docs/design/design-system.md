@@ -10,7 +10,7 @@
 2. **One primary action per card.** A habit card has one "Valider" button and a task card has one "Terminer" button. Everything else goes in a "…" menu.
 3. **Themes change the mood, not the layout.** The four themes share the same components, spacing and keys. Only colours, the display font, corner radius and the 3D palette change.
 4. **Phone first.** The NAS is often used from a phone. Every screen works at 360 px wide with one thumb: primary actions sit in the bottom half and touch targets are at least 44 × 44 px.
-5. **French is long.** Labels are often about 30 % longer than in English ("Tableau de bord", "Domaines de vie", "Récompenses personnalisées"). Buttons never truncate: they grow, or the layout stacks. Card titles may wrap to 2 lines and then end with an ellipsis (the full title is in the detail view and in `title`).
+5. **French is long.** Labels are often about 30 % longer than in English ("Tableau de bord", "Domaines de vie", "Récompenses personnalisées"). Buttons never truncate: they grow, or the layout stacks. Card titles may wrap to 2 lines and then end with an ellipsis (the full title is in the detail view and in `title`). Area names on map pins and dashboard tiles are shortened in the middle (`shortenMiddle`) so the distinguishing end stays visible; the full name stays in `title`, the preview and the detail view.
 
 ## 2. Typography
 

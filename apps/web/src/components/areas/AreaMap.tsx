@@ -3,7 +3,7 @@
 import { Sparkles } from "lucide-react";
 import type { CSSProperties } from "react";
 import { t } from "@/i18n/fr";
-import { formatNumber } from "@/lib/format";
+import { formatNumber, shortenMiddle } from "@/lib/format";
 import { labelAlign, placeAreas } from "@/lib/map-anchors";
 import { useNarrow } from "@/lib/view-pref";
 import type { AreaDto } from "@/server/services/areas";
@@ -38,6 +38,7 @@ export function AreaMap({ areas, expToday, onOpen }: { areas: AreaDto[]; expToda
             className="area-pin"
             style={style}
             data-align={labelAlign(anchor.x)}
+            data-valign={anchor.y > 55 ? "up" : undefined}
             aria-haspopup="dialog"
             aria-label={t("map.open", { name: area.name, level: area.level, percent })}
             onClick={() => onOpen(area)}
@@ -50,8 +51,9 @@ export function AreaMap({ areas, expToday, onOpen }: { areas: AreaDto[]; expToda
               <AreaIcon name={area.icon} size={20} />
               {today > 0 ? <Sparkles className="area-pin__spark" size={14} aria-hidden="true" /> : null}
             </span>
-            <span className="area-pin__label">{t("map.pinLabel", { name: area.name, level: area.level })}</span>
+            <span className="area-pin__label">{t("map.pinLabel", { name: shortenMiddle(area.name, 34), level: area.level })}</span>
             <span className="area-pin__pop" aria-hidden="true">
+              <strong className="area-pin__pop-name">{area.name}</strong>
               {t("area.expOf", { exp: formatNumber(area.expIntoLevel), next: formatNumber(area.expForNext) })}
               {today > 0 ? ` · ${t("map.today", { amount: `+${formatNumber(today)}` })}` : ""}
             </span>

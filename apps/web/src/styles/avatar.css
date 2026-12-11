@@ -151,15 +151,18 @@ a.link-button { display: inline-flex; align-items: center; }
 .area-pin__spark { position: absolute; top: -4px; right: -4px; color: var(--color-gold); filter: drop-shadow(0 0 2px rgb(0 0 0 / 0.6)); }
 .area-pin__label {
   position: absolute; top: 100%; left: 50%; transform: translateX(-50%); max-width: 180px; padding: 2px var(--space-2); background: var(--color-surface); color: var(--color-text); border: var(--shape-border-width) solid var(--color-border);
-  border-radius: var(--shape-radius-sm); font-size: var(--font-size-sm); line-height: var(--line-height-sm); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  border-radius: var(--shape-radius-sm); font-size: var(--font-size-sm); line-height: var(--line-height-sm); font-weight: 600; white-space: normal; overflow-wrap: break-word; overflow: hidden; text-align: center;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; width: max-content;
 }
 /* Near an edge the label grows inwards instead of being centred under the pin (anchors 4 and 7). */
 .area-pin[data-align="start"] .area-pin__label { left: 0; transform: none; }
 .area-pin[data-align="end"] .area-pin__label { left: auto; right: 0; transform: none; }
 .area-pin__pop {
-  position: absolute; top: calc(100% + 28px); left: 50%; transform: translateX(-50%); z-index: 2; display: none; padding: var(--space-1) var(--space-2); white-space: nowrap;
+  position: absolute; top: calc(100% + 28px); left: 50%; transform: translateX(-50%); z-index: 2; display: none; padding: var(--space-1) var(--space-2); width: max-content; max-width: 260px; white-space: normal; text-align: start;
   background: var(--color-surface); color: var(--color-text); border: var(--shape-border-width) solid var(--color-border); border-radius: var(--shape-radius-sm); font-size: var(--font-size-sm);
 }
+.area-pin[data-valign="up"] .area-pin__pop { top: auto; bottom: calc(100% + 4px); }
+.area-pin__pop-name { display: block; overflow-wrap: anywhere; }
 .area-pin[data-align="start"] .area-pin__pop { left: 0; transform: none; }
 .area-pin[data-align="end"] .area-pin__pop { left: auto; right: 0; transform: none; }
 .area-pin:hover .area-pin__pop, .area-pin:focus-visible .area-pin__pop { display: block; }

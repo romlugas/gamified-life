@@ -52,10 +52,10 @@
 .area-tile { flex: 0 0 220px; scroll-snap-align: start; display: grid; gap: var(--space-2); padding: var(--space-3); align-content: start; }
 .area-tile p { margin: 0; }
 .area-tile__head { display: flex; align-items: center; gap: var(--space-2); }
-/* Names wrap on word boundaries (2 lines max) then end with an ellipsis; never split inside a word. */
+/* Names wrap on word boundaries (3 lines max) then end with an ellipsis; never split inside a word. */
 .area-tile .area-card__name {
   overflow: hidden; overflow-wrap: normal; word-break: normal; hyphens: none;
-  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3;
 }
 
 /* Life Areas */

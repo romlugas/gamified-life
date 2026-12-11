@@ -30,3 +30,22 @@ const dayFormat = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "sho
 export function formatDay(date: Date, now: Date = new Date()): string {
   return date.getFullYear() === now.getFullYear() ? dayFormat.format(date) : dateYearFormat.format(date);
 }
+
+/**
+ * Shortens a long name in the middle (`Persistance QA … longue 01`) so the end, where similar names
+ * differ, stays visible. Names up to `max` characters are returned unchanged.
+ */
+export function shortenMiddle(name: string, max: number): string {
+  const text = name.trim();
+  const chars = Array.from(text);
+  if (chars.length <= max) return text;
+  const budget = max - 2; // room for the ellipsis and its space
+  const tailLen = Math.ceil(budget * 0.45);
+  let tail = chars.slice(chars.length - tailLen).join("");
+  const firstSpace = tail.indexOf(" ");
+  if (firstSpace > 0 && firstSpace < tail.length - 1) tail = tail.slice(firstSpace + 1); // start the end on a whole word
+  let head = chars.slice(0, budget - Array.from(tail).length).join("");
+  const lastSpace = head.lastIndexOf(" ");
+  if (lastSpace > head.length / 2) head = head.slice(0, lastSpace);
+  return `${head.trimEnd()}… ${tail.trimStart()}`;
+}
