@@ -3,6 +3,7 @@
 import {
   Bell, ChevronsUp, Flame, FlameKindling, Shield, Sparkles, Undo2, Calendar, SlidersHorizontal, type LucideIcon,
 } from "lucide-react";
+import { PlayerHead } from "../avatar/PlayerLook";
 import { useState } from "react";
 import { runAction } from "@/client/run-action";
 import { t } from "@/i18n/fr";
@@ -121,7 +122,7 @@ export function NotificationsView({
                   return (
                     <li key={item.id} className="notif" data-unread={item.read ? undefined : "true"} data-tone={meta.tone}>
                       <button type="button" className="notif__button" onClick={() => void markRead(item)} aria-disabled={item.read}>
-                        <span className="notif__icon" aria-hidden="true"><Icon size={20} /></span>
+                        {item.kind === "RANK_UP" ? <span className="notif__head"><PlayerHead size="thumb" /></span> : <span className="notif__icon" aria-hidden="true"><Icon size={20} /></span>}
                         <span className="notif__body">
                           <span className="notif__title">
                             {item.read ? null : <span className="sr-only">{t("notif.unread")} </span>}

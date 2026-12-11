@@ -48,7 +48,9 @@ export function CharacterSheet({
           </p>
           <Bar progress={player.progress} label={t("sheet.expLabel", { level: player.level + 1 })} />
           <p className="num">
-            {t("sheet.exp", { current: formatNumber(player.expIntoLevel), needed: formatNumber(player.expForNext) })}
+            {Number.isFinite(player.expForNext) && player.expForNext > 0
+              ? t("sheet.exp", { current: formatNumber(player.expIntoLevel), needed: formatNumber(player.expForNext) })
+              : t("sheet.expMax", { current: formatNumber(player.expIntoLevel) })}
           </p>
           <p className="character-sheet__totals num">
             <span>{t("sheet.totals", { exp: formatNumber(player.totalExp) })}</span>

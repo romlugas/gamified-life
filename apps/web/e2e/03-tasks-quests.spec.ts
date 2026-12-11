@@ -5,6 +5,7 @@ test.describe.configure({ mode: "serial" });
 
 const QUEST = "Quête e2e";
 const TASK = "Tâche e2e";
+const LOOSE = "Tâche seule e2e";
 
 test.beforeEach(async ({ page }) => {
   await login(page);
@@ -41,5 +42,20 @@ test("E2 completing the quest pays a reward", async ({ page }) => {
   const gold0 = await readGold(page);
   await page.getByRole("button", { name: new RegExp(QUEST) }).first().click();
   await page.getByRole("dialog").getByLabel(t("goal.detail.stage")).selectOption({ label: t("quest.done") });
+  await expect.poll(() => readGold(page)).toBeGreaterThan(gold0);
+});
+
+test("E2 the journal lists a task without a quest and lets it be completed", async ({ page }) => {
+  await page.goto("/tasks");
+  await page.getByRole("button", { name: t("task.new") }).first().click();
+  await page.getByLabel(t("task.form.title")).fill(LOOSE);
+  await submitDialog(page);
+  await expect(page.getByText(LOOSE).first()).toBeVisible();
+
+  await page.goto("/quests");
+  await expect(page.getByRole("heading", { name: t("page.quests.title"), level: 1 })).toContainText(t("rpg.subtitle.journal"));
+  await expect(page.getByRole("heading", { name: new RegExp(t("journal.orphans.title")) })).toBeVisible();
+  const gold0 = await readGold(page);
+  await page.getByRole("checkbox", { name: t("journal.objective.toggle", { name: LOOSE }) }).click();
   await expect.poll(() => readGold(page)).toBeGreaterThan(gold0);
 });

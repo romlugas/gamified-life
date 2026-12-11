@@ -23,6 +23,12 @@ async function addItem(page: Page, name: string, price: number, code?: string): 
   await expect(page.getByText(name).first()).toBeVisible();
 }
 
+test("E3 the Boutique keeps its title with the Marchand subtitle and no 3D canvas", async ({ page }) => {
+  await page.goto("/marketplace");
+  await expect(page.getByRole("heading", { name: t("nav.marketplace"), level: 1 })).toContainText(t("rpg.subtitle.merchant"));
+  await expect(page.locator("canvas")).toHaveCount(0);
+});
+
 test("E3 buying with enough Gold debits the price and reveals the code", async ({ page }) => {
   await addItem(page, CHEAP, 3, CODE);
   const gold0 = await readGold(page);

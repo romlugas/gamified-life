@@ -5,18 +5,25 @@ import { useState } from "react";
 import { runAction } from "@/client/run-action";
 import { t } from "@/i18n/fr";
 import { formatNumber } from "@/lib/format";
+import { MAP_ANCHORS, placeAreas } from "@/lib/map-anchors";
+import { setAreasView, useAreasView, useNarrow, type AreasViewMode } from "@/lib/view-pref";
 import { archiveAreaAction, reorderAreasAction } from "@/server/actions/areas";
 import type { AreaDto } from "@/server/services/areas";
 import type { HabitDto } from "@/server/services/habits";
 import { ActionMenu } from "../ui/ActionMenu";
 import { AreaIcon } from "../ui/AreaIcon";
 import { Bar } from "../ui/Bar";
+import { SceneImage } from "../avatar/AvatarFigure";
+import { AreaMap } from "./AreaMap";
 import { AreaDetail } from "./AreaDetail";
 import { AreaForm } from "./AreaForm";
 import type { CSSProperties } from "react";
 
 /** Life Areas page: cards, create/edit, archive, reorder (Monter/Descendre), detail (screens.md section 3). */
-export function AreasView({ areas, habits }: { areas: AreaDto[]; habits: HabitDto[] }) {
+export function AreasView({ areas, habits, expToday }: { areas: AreaDto[]; habits: HabitDto[]; expToday: Record<string, number> }) {
+  const stored = useAreasView();
+  const narrow = useNarrow();
+  const view: AreasViewMode = stored ?? "list";
   const [editing, setEditing] = useState<AreaDto | null>(null);
   const [formOpen, setFormOpen] = useState(false);
   const [detailId, setDetailId] = useState<string | null>(null);
@@ -26,6 +33,7 @@ export function AreasView({ areas, habits }: { areas: AreaDto[]; habits: HabitDt
 
   const active = areas.filter((a) => !a.archived);
   const archived = areas.filter((a) => a.archived);
+  const others = placeAreas(active).others;
   const detail = areas.find((a) => a.id === detailId) ?? null;
 
   function openForm(area: AreaDto | null) {
@@ -51,7 +59,7 @@ export function AreasView({ areas, habits }: { areas: AreaDto[]; habits: HabitDt
     if (result.ok) setAnnounce(t("area.moved", { name: area.name, position: to + 1, total: ids.length }));
   }
 
-  function card(area: AreaDto, index: number) {
+  function card(area: AreaDto, index: number, number?: number) {
     const habitCount = habits.filter((h) => h.lifeAreaId === area.id && !h.archived).length;
     const actions = area.archived
       ? [{ label: t("common.restore"), onSelect: () => void setArchived(area, false) }]
@@ -65,6 +73,7 @@ export function AreasView({ areas, habits }: { areas: AreaDto[]; habits: HabitDt
       <li key={area.id} className="area-card" style={{ "--bar-color": area.barColor } as CSSProperties} data-archived={area.archived ? "true" : undefined}>
         <div className="area-card__head">
           <button type="button" className="area-card__open" onClick={() => setDetailId(area.id)} aria-haspopup="dialog">
+            {number ? <span className="area-card__number" aria-hidden="true">{number}</span> : null}
             <span className="area-card__icon"><AreaIcon name={area.icon} /></span>
             <span className="area-card__name">{area.name}</span>
             <span className="area-card__level">{t("area.level", { level: area.level })}</span>
@@ -83,22 +92,55 @@ export function AreasView({ areas, habits }: { areas: AreaDto[]; habits: HabitDt
   return (
     <section className="page" aria-busy={busy}>
       <div className="page__head">
-        <h1 className="page__title">{t("page.areas.title")}</h1>
-        <button type="button" className="button button--primary page__cta" onClick={() => openForm(null)}>
-          <Plus size={20} aria-hidden="true" />
-          <span>{t("area.new")}</span>
-        </button>
+        <h1 className="page__title">
+          {t("page.areas.title")} <span className="page__subtitle">· {t("rpg.subtitle.map")}</span>
+        </h1>
+        <div className="page__tools">
+          {active.length > 0 ? (
+            <div role="group" aria-label={t("map.view")} className="segmented">
+              <button type="button" aria-pressed={view === "map"} onClick={() => setAreasView("map")}>{t("map.view.map")}</button>
+              <button type="button" aria-pressed={view === "list"} onClick={() => setAreasView("list")}>{t("map.view.list")}</button>
+            </div>
+          ) : null}
+          <button type="button" className="button button--primary page__cta" onClick={() => openForm(null)}>
+            <Plus size={20} aria-hidden="true" />
+            <span>{t("area.new")}</span>
+          </button>
+        </div>
       </div>
 
       {active.length === 0 ? (
-        <div className="empty">
-          <span className="empty__icon" aria-hidden="true"><Orbit size={48} /></span>
-          <p className="empty__title">{t("area.empty.title")}</p>
-          <p className="empty__help">{t("area.empty.help")}</p>
-          <button type="button" className="button button--primary" onClick={() => openForm(null)}>{t("area.empty.cta")}</button>
-        </div>
+        view === "map" && stored !== null ? (
+          <div className="area-map" data-empty="true">
+            <SceneImage scene="map" className="area-map__scene" />
+            <div className="area-map__empty">
+              <p className="empty__title">{t("map.empty.title")}</p>
+              <p className="empty__help">{t("map.empty.help")}</p>
+              <button type="button" className="button button--primary" onClick={() => openForm(null)}>{t("area.empty.cta")}</button>
+            </div>
+          </div>
+        ) : (
+          <div className="empty">
+            <span className="empty__icon" aria-hidden="true"><Orbit size={48} /></span>
+            <p className="empty__title">{t("area.empty.title")}</p>
+            <p className="empty__help">{t("area.empty.help")}</p>
+            <button type="button" className="button button--primary" onClick={() => openForm(null)}>{t("area.empty.cta")}</button>
+          </div>
+        )
+      ) : view === "map" ? (
+        <>
+          <AreaMap areas={active} expToday={expToday} onOpen={(area) => setDetailId(area.id)} />
+          {narrow ? (
+            <ul className="area-grid">{active.map((a, i) => card(a, i, i < MAP_ANCHORS.length ? i + 1 : undefined))}</ul>
+          ) : others.length > 0 ? (
+            <section aria-labelledby="others-title" className="group">
+              <h2 id="others-title" className="section-title">{t("map.others")}</h2>
+              <ul className="area-grid">{others.map((area) => card(area, active.indexOf(area)))}</ul>
+            </section>
+          ) : null}
+        </>
       ) : (
-        <ul className="area-grid">{active.map(card)}</ul>
+        <ul className="area-grid">{active.map((a, i) => card(a, i))}</ul>
       )}
 
       {archived.length > 0 ? (

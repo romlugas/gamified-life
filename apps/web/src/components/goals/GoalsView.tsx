@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { runAction } from "@/client/run-action";
 import { t } from "@/i18n/fr";
 import { formatDay } from "@/lib/format";
+import { tasksWithoutQuest } from "@/lib/journal-ui";
 import { GOAL_TABS, type GoalKind, type GoalStage } from "@/lib/task-ui";
 import {
   completeQuestAction, deleteQuestAction, reopenQuestAction, setQuestStageAction,
@@ -17,6 +18,8 @@ import type { TaskDto } from "@/server/services/tasks";
 import type { AreaRef } from "../habits/HabitRow";
 import { ConfirmDialog } from "../ui/ConfirmDialog";
 import { useTaskActions } from "../tasks/use-task-actions";
+import type { NamedRef } from "../tasks/task-meta";
+import { OrphanTasks } from "./OrphanTasks";
 import { gt, goalRewardText, reopenAmountsText, toGoalView, type GoalView } from "./goal-kind";
 import { GoalCard } from "./GoalCard";
 import { GoalDetail } from "./GoalDetail";
@@ -31,8 +34,12 @@ const ACTIONS = {
 
 /** Quests and Skills share this screen (screens.md sections 6 and 7); only the texts and the button differ. */
 export function GoalsView({
-  kind, goals: rawGoals, tasks, areas, today,
-}: { kind: GoalKind; goals: GoalDto[]; tasks: TaskDto[]; areas: AreaRef[]; today: string }) {
+  kind, goals: rawGoals, tasks, areas, today, taskRefs,
+}: {
+  kind: GoalKind; goals: GoalDto[]; tasks: TaskDto[]; areas: AreaRef[]; today: string;
+  /** Quest journal only: what the task form needs for « Tâches hors quête ». */
+  taskRefs?: { quests: NamedRef[]; skills: NamedRef[]; rewards: NamedRef[] };
+}) {
   const goals = useMemo(() => rawGoals.map((g) => toGoalView(kind, g)), [kind, rawGoals]);
   const [tab, setTab] = useState<GoalStage>("ADVANCING");
   const [form, setForm] = useState<{ open: boolean; goal: GoalView | null }>({ open: false, goal: null });
@@ -114,7 +121,9 @@ export function GoalsView({
   return (
     <section className="page page--wide" aria-busy={busyId !== null}>
       <div className="page__head">
-        <h1 className="page__title">{title}</h1>
+        <h1 className="page__title">
+          {title} <span className="page__subtitle">· {t(kind === "quest" ? "rpg.subtitle.journal" : "rpg.subtitle.skills")}</span>
+        </h1>
         <button type="button" className="button button--primary page__cta" onClick={() => openForm(null)}>
           <Plus size={20} aria-hidden="true" />
           <span>{gt(kind, "new")}</span>
@@ -152,6 +161,9 @@ export function GoalsView({
                   area={goal.lifeAreaId ? areaMap.get(goal.lifeAreaId) : undefined}
                   today={today}
                   busy={busyId === goal.id}
+                  tasks={linked(goal)}
+                  taskBusyId={taskActions.busyId}
+                  onToggleTask={(task) => void taskActions.toggle(task)}
                   onOpen={() => setDetailId(goal.id)}
                   onComplete={() => requestComplete(goal)}
                   onReopen={() => setPending({ type: "reopen", goal })}
@@ -169,6 +181,11 @@ export function GoalsView({
           ) : null}
         </>
       )}
+
+      {kind === "quest" && taskRefs ? (
+        <OrphanTasks tasks={tasksWithoutQuest(tasks)} areas={areas} quests={taskRefs.quests} skills={taskRefs.skills} rewards={taskRefs.rewards}
+          today={today} actions={taskActions} />
+      ) : null}
 
       <button type="button" className="fab" aria-label={gt(kind, "new")} onClick={() => openForm(null)}>
         <Plus size={24} aria-hidden="true" />

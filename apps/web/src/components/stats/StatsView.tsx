@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { PlayerHead } from "../avatar/PlayerLook";
 import { ChartColumn, Diamond } from "lucide-react";
 import { useMemo, useState } from "react";
 import { runAction } from "@/client/run-action";
@@ -55,7 +57,11 @@ export function StatsView({ stats, summary }: { stats: StatsDto; summary: StatsS
 
   return (
     <section className="page" aria-busy={busyId !== null}>
-      <h1 className="page__title">{t("stats.title")}</h1>
+      <div className="stats-wallet">
+        <PlayerHead size="portrait" />
+        <h1 className="page__title">{t("stats.title")}</h1>
+        <Link href="/personnage" className="link-button">{t("stats.sheetLink")}</Link>
+      </div>
 
       <div className="stats-top">
         <div className="card wallet" role="group" aria-labelledby="wallet-title">

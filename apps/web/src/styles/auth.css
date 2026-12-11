@@ -22,7 +22,10 @@
   margin: 0; padding: var(--space-3) var(--space-4); border-radius: var(--shape-radius-md);
   background: var(--color-danger-soft); color: var(--color-text); border: var(--shape-border-width) solid var(--color-danger);
 }
+.auth { position: relative; }
+.auth__card { position: relative; z-index: 1; }
+/* The login card sits on the universe's hub scene, dimmed (rpg-screens.md section 8). Text stays on the surface panel. */
 @media (max-width: 639px) {
   .auth { place-items: start stretch; padding: var(--space-6) var(--space-4); }
-  .auth__card { border: 0; box-shadow: none; background: transparent; padding: 0; }
+  .auth__card { padding: var(--space-4); }
 }

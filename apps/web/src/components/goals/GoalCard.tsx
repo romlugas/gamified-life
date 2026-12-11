@@ -1,9 +1,12 @@
 "use client";
 
 import { CalendarClock, GraduationCap, Medal, ScrollText, TriangleAlert } from "lucide-react";
+import { useState } from "react";
 import { t } from "@/i18n/fr";
 import { areaDisplayName } from "@/lib/game-ui";
-import { formatDay } from "@/lib/format";
+import { formatDay, formatNumber } from "@/lib/format";
+import { splitObjectives } from "@/lib/journal-ui";
+import type { TaskDto } from "@/server/services/tasks";
 import { dayToDate } from "@/lib/game-ui";
 import { GOAL_STAGES, dayDiff, dueDay, overdueDays, type GoalKind, type GoalStage } from "@/lib/task-ui";
 import { Bar } from "../ui/Bar";
@@ -38,11 +41,48 @@ export function GoalProgress({ goal }: { goal: GoalView }) {
   );
 }
 
-/** One quest or skill card: progress from the linked tasks, reward, one primary button (screens.md sections 6 and 7). */
+/** The linked tasks of a quest or skill, shown as its objectives (rpg-screens.md section 4). */
+function Objectives({ tasks, busyId, onToggle }: { tasks: TaskDto[]; busyId: string | null; onToggle: (task: TaskDto) => void }) {
+  const [expanded, setExpanded] = useState(false);
+  const { shown, hidden } = splitObjectives(tasks, expanded);
+  const doneCount = tasks.filter((task) => task.stage === "COMPLETED").length;
+  return (
+    <section className="objectives" aria-label={t("journal.objectives")}>
+      <p className="objectives__head">
+        <span>{t("journal.objectives")}</span>
+        <span className="num">{t("journal.objectives.count", { done: doneCount, total: tasks.length })}</span>
+      </p>
+      {tasks.length === 0 ? (
+        <p className="muted">{t("journal.objectives.none")}</p>
+      ) : (
+        <ul className="objectives__list">
+          {shown.map((task) => (
+            <li key={task.id} data-done={task.stage === "COMPLETED" ? "true" : undefined}>
+              <label className="subtask__check">
+                <input type="checkbox" checked={task.stage === "COMPLETED"} disabled={busyId === task.id}
+                  aria-label={t("journal.objective.toggle", { name: task.title })} onChange={() => onToggle(task)} />
+                <span>{task.title}</span>
+              </label>
+              <span className="muted task__reward num">{t("task.reward", { exp: formatNumber(task.reward.exp), gold: formatNumber(task.reward.gold) })}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {hidden > 0 || expanded ? (
+        <button type="button" className="link-button" aria-expanded={expanded} onClick={() => setExpanded((v) => !v)}>
+          {expanded ? t("journal.objectives.fewer") : t("journal.objectives.all", { n: tasks.length })}
+        </button>
+      ) : null}
+    </section>
+  );
+}
+
+/** One quest or skill entry: description, objectives, reward, one primary button (rpg-screens.md section 4). */
 export function GoalCard({
-  kind, goal, area, today, busy, onOpen, onComplete, onReopen, onMove, onEdit, onDelete,
+  kind, goal, area, today, busy, tasks, taskBusyId, onToggleTask, onOpen, onComplete, onReopen, onMove, onEdit, onDelete,
 }: {
   kind: GoalKind; goal: GoalView; area: { name: string; barColor: string } | undefined; today: string; busy: boolean;
+  tasks: TaskDto[]; taskBusyId: string | null; onToggleTask: (task: TaskDto) => void;
   onOpen: () => void; onComplete: () => void; onReopen: () => void; onMove: (stage: GoalStage) => void; onEdit: () => void; onDelete: () => void;
 }) {
   const done = goal.stage === "COMPLETED";
@@ -76,6 +116,7 @@ export function GoalCard({
       </p>
       {goal.description ? <p className="goal__desc">{goal.description}</p> : null}
       <GoalProgress goal={goal} />
+      <Objectives tasks={tasks} busyId={taskBusyId} onToggle={onToggleTask} />
       <p className="task__meta"><GoalDeadline goal={goal} today={today} /></p>
       <p className="task__reward">{goalRewardText(goal.reward)}</p>
       {done ? (

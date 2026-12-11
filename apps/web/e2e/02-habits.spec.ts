@@ -18,6 +18,18 @@ test("E1 create a Life Area", async ({ page }) => {
   await expect(page.getByText(AREA).first()).toBeVisible();
 });
 
+test("E1 the area is a pin on the map (desktop) and opens its detail", async ({ page }) => {
+  await page.goto("/areas");
+  await expect(page.getByRole("group", { name: t("map.label") })).toBeVisible();
+  await page.getByRole("button", { name: new RegExp(`^${AREA}, niveau`) }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: t("map.view.list") }).click();
+  await expect(page.getByRole("group", { name: t("map.label") })).toHaveCount(0);
+  await expect(page.getByText(AREA).first()).toBeVisible();
+  await page.getByRole("button", { name: t("map.view.map") }).click();
+});
+
 test("E1 create a habit linked to the area", async ({ page }) => {
   await page.goto("/habits");
   await page.getByRole("button", { name: t("habit.new") }).first().click();

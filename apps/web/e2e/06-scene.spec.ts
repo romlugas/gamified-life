@@ -3,6 +3,8 @@ import { login, readGold, submitDialog, t } from "./helpers";
 
 // E10, E11, E13 of docs/qa/test-plan.md: the 2D fallback without WebGL, the "3D scene" setting
 // and the 3D canvas with WebGL (software rendering in headless Chromium).
+// ROM-240: the 3D dashboard scene is gone (hero band with illustrations); these tests are skipped
+// until ROM-241 deletes this file together with the 3D code.
 test.describe.configure({ mode: "serial" });
 
 const AREA = "Scène e2e";
@@ -37,7 +39,7 @@ async function setSceneMode(page: Page, mode: "auto" | "on" | "off"): Promise<vo
   await expect(radio).toBeChecked();
 }
 
-test("seed: an area and a habit for the scene tests", async ({ page }) => {
+test.skip("seed: an area and a habit for the scene tests", async ({ page }) => {
   await login(page);
   await page.goto("/areas");
   await page.getByRole("button", { name: t("area.new") }).first().click();
@@ -52,7 +54,7 @@ test("seed: an area and a habit for the scene tests", async ({ page }) => {
   await expect(page.getByText(HABIT).first()).toBeVisible();
 });
 
-test("E10 without WebGL the dashboard shows the 2D scene and a habit tick still works", async ({ page }) => {
+test.skip("E10 without WebGL the dashboard shows the 2D scene and a habit tick still works", async ({ page }) => {
   const errors = collectErrors(page);
   await disableWebGL(page);
   await login(page);
@@ -78,7 +80,7 @@ test("E10 without WebGL the dashboard shows the 2D scene and a habit tick still 
   await expect(page.getByRole("button", { name: t("habit.execute") }).first()).toBeVisible();
 });
 
-test("E11 setting 'off' gives the 2D scene even with WebGL, and survives a reload", async ({ page }) => {
+test.skip("E11 setting 'off' gives the 2D scene even with WebGL, and survives a reload", async ({ page }) => {
   await login(page);
   await setSceneMode(page, "off");
   await page.goto("/");
@@ -91,7 +93,7 @@ test("E11 setting 'off' gives the 2D scene even with WebGL, and survives a reloa
   await expect(page.locator("#scene").getByRole("radio", { name: t("settings.scene.off"), exact: true })).toBeChecked();
 });
 
-test("E13 with WebGL the 3D canvas is shown, with no console error and none on /login", async ({ page, browser }) => {
+test.skip("E13 with WebGL the 3D canvas is shown, with no console error and none on /login", async ({ page, browser }) => {
   const errors = collectErrors(page);
   await login(page);
   await setSceneMode(page, "on");
@@ -116,7 +118,7 @@ test("E13 with WebGL the 3D canvas is shown, with no console error and none on /
   }
 });
 
-test("restore the default scene setting", async ({ page }) => {
+test.skip("restore the default scene setting", async ({ page }) => {
   await login(page);
   await setSceneMode(page, "auto");
 });
