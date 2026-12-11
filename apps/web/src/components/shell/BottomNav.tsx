@@ -32,7 +32,6 @@ export function BottomNav({ statPoints, unread, logout }: { statPoints: number; 
                   href={item.href}
                   className="bottom-nav__item"
                   aria-current={active ? "page" : undefined}
-                  aria-label={t(item.label)}
                 >
                   <Icon size={22} aria-hidden="true" />
                   <span>{t(item.mobileSlot!.label)}</span>

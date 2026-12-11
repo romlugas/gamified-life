@@ -47,3 +47,15 @@ test("mobile: no horizontal overflow on any screen, theme and phone width", asyn
   }
   expect(overflowing, overflowing.join("\n")).toEqual([]);
 });
+
+// ROM-255: the accessible name of a bottom-navigation link must contain its visible label (WCAG 2.5.3).
+test("mobile: the bottom navigation link named « Accueil » is the dashboard link", async ({ page }) => {
+  await login(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const screen of ["/", "/areas"]) {
+    await page.goto(screen);
+    const link = page.getByRole("navigation", { name: t("nav.mobile") }).getByRole("link", { name: /Accueil/ });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute("href", "/");
+  }
+});
