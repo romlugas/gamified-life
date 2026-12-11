@@ -73,7 +73,7 @@ export function Toaster() {
   );
   const { shown, hidden } = visibleToasts(all);
   return (
-    <div className="toaster" aria-label={t("toast.region")}>
+    <div className="toaster" role="region" aria-label={t("toast.region")}>
       <div role="status" aria-live="polite" className="toaster__list">
         {hidden > 0 ? <p className="toaster__more">{t("toast.more", { n: hidden })}</p> : null}
         {shown
