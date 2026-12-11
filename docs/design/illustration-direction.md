@@ -114,12 +114,14 @@ Kept to the minimum: **3 scenes per universe**, 16:9, opaque, no people, no text
 
 ### 6.1 Map anchors
 
-8 anchors, in % of the image (x from the left, y from the top), the same for the three universes. The `map` prompt asks for an open clearing at each one; after generation the Designer checks them on the final image and corrects this table if needed. Frontend keeps the table as a constant.
+8 anchors, in % of the exported 1536 × 864 image (x from the left, y from the top), the same for the three universes. Frontend keeps the table as a constant.
 
 | Anchor | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|
-| x % | 22 | 50 | 78 | 14 | 38 | 62 | 86 | 50 |
-| y % | 26 | 18 | 26 | 56 | 50 | 50 | 56 | 80 |
+| x % | 16 | 49 | 80 | 9 | 35 | 63 | 90 | 50 |
+| y % | 22 | 11 | 24 | 52 | 46 | 45 | 51 | 83 |
+
+Measured on the three committed `map` scenes (ROM-235): each value is the mean of the three clearing centres, rounded, and every anchor falls on open ground in all three maps. The generator spread the clearings further out than the planned anchors (22/26, 50/18, 78/26, 14/56, 38/50, 62/50, 86/56, 50/80), so the outer pins moved towards the edges and the top-centre pin moved up. Anchors 4 (x 9 %) and 7 (x 90 %) are close to the sides: Frontend keeps each pin label inside the map (shift it inwards rather than centring it under the pin).
 
 Active (non-archived) areas take anchors in `sortOrder`. From the 9th area on, areas are listed under the map (rpg-screens.md §3).
 

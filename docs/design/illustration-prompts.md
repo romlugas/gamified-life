@@ -2,7 +2,7 @@
 
 Final prompt of every committed illustration (ADR 0003 D10), so each image can be regenerated. Templates and rules: [illustration-direction.md](illustration-direction.md) §8. Generator: ImageGen (Codex built-in), 1024 × 1536 PNG master with transparent background; masters are kept outside the repository (ADR D8). Each section names the hand-off ticket the prompt was copied from and the reference image used.
 
-Prompts are copied verbatim from the hand-offs, line breaks included. Exported files: `apps/web/public/illustrations/avatars/{universe}/{character}-{stage}.webp`.
+Prompts are copied verbatim from the hand-offs, line breaks included. Exported files: `apps/web/public/illustrations/avatars/{universe}/{character}-{stage}.webp`. Scenes have their own section at the end ([Scenes](#scenes)): 1536 × 1024 opaque masters, no reference image.
 
 ## Fantasy
 
@@ -781,4 +781,140 @@ Universe: today's world, timeless everyday hero. Neutral natural palette (denim,
 Character: a woman in her late thirties, East Asian, light tan skin, straight black shoulder-length hair with a blunt fringe, dark brown eyes, a small mole under her right eye, tall and athletic, composed focused look with a slight smile. Her main garment is deep teal.
 Rank tier e of 5, legendary equipment: Legendary: elegant long coat in fine fabric with subtle gold embroidery along the hems, polished brass and gold details, a soft warm rim light around the figure.
 Use the reference image only for the face, hair and painting style; ignore its clothes, gear, accessories and background.
+```
+
+## Scenes
+
+Production batch 3 (ROM-235). Generator: ImageGen (Codex built-in), no reference image. The tool returned 1672 × 941 PNG; the Illustrator centre-cropped and resampled each output to the 1536 × 1024 opaque master, then `export.mjs` cover-crops it to 1536 × 864 (§9). One attempt per scene. Exported files: `apps/web/public/illustrations/scenes/{universe}/{scene}.webp`.
+
+### `classic/hub`
+
+Source: ROM-235.
+
+```text
+Original background illustration for a role-playing game, wide 16:9 landscape format.
+Painted digital illustration with a hand-made look: soft gouache and watercolour brushwork, light paper grain, muted natural colours, atmospheric depth, slightly soft focus in the distance.
+No people, no animals in the foreground, no characters.
+Forbidden: any text, letters, numbers, signs with writing, compass roses, map labels, logos, brand marks, watermarks, signatures, frames, user-interface elements. Not a location from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
+Universe: today's world, timeless everyday hero. Neutral natural palette (denim, stone grey, warm beige, cream) with a few small indigo-violet accents (#5B47E0). Soft morning daylight, neutral white balance, mid-key values so the figure reads on both light and dark backgrounds.
+A place where a hero would stand: a calm park terrace at morning: stone paving, a bench, trees, distant low-rise town. Open, flat, uncluttered ground in the lower third, between 30 % and 45 % from the left; the right half of the picture is calm with soft detail; depth and a distant view behind.
+1536 × 1024 opaque master, high quality. Keep the 16:9 composition within the centered crop. No pseudo-writing; all signs, books, scrolls and labels are blank.
+Keep the standing spot clear at 30–45% from the left with feet at 85% height.
+```
+
+### `classic/map`
+
+Source: ROM-235.
+
+```text
+Original background illustration for a role-playing game, wide 16:9 landscape format.
+Painted digital illustration with a hand-made look: soft gouache and watercolour brushwork, light paper grain, muted natural colours, atmospheric depth, slightly soft focus in the distance.
+No people, no animals in the foreground, no characters.
+Forbidden: any text, letters, numbers, signs with writing, compass roses, map labels, logos, brand marks, watermarks, signatures, frames, user-interface elements. Not a location from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
+Universe: today's world, timeless everyday hero. Neutral natural palette (denim, stone grey, warm beige, cream) with a few small indigo-violet accents (#5B47E0). Soft morning daylight, neutral white balance, mid-key values so the figure reads on both light and dark backgrounds.
+Seen from high above in a three-quarter top-down view, an illustrated region: a small town and its countryside: river, park, hill, lake, fields, harbour, old quarter, woods. Eight open, flat, uncluttered clearings spread over the picture: top left, top centre, top right, middle far left, middle left of centre, middle right of centre, middle far right, bottom centre. Nothing written anywhere.
+1536 × 1024 opaque master, high quality. Keep the 16:9 composition within the centered crop. No pseudo-writing; all signs, books, scrolls and labels are blank.
+Clearing centers as (x%, y%) from the upper left: (22, 26), (50, 18), (78, 26), (14, 56), (38, 50), (62, 50), (86, 56), (50, 80).
+```
+
+### `classic/merchant`
+
+Source: ROM-235.
+
+```text
+Original background illustration for a role-playing game, wide 16:9 landscape format.
+Painted digital illustration with a hand-made look: soft gouache and watercolour brushwork, light paper grain, muted natural colours, atmospheric depth, slightly soft focus in the distance.
+No people, no animals in the foreground, no characters.
+Forbidden: any text, letters, numbers, signs with writing, compass roses, map labels, logos, brand marks, watermarks, signatures, frames, user-interface elements. Not a location from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
+Universe: today's world, timeless everyday hero. Neutral natural palette (denim, stone grey, warm beige, cream) with a few small indigo-violet accents (#5B47E0). Soft morning daylight, neutral white balance, mid-key values so the figure reads on both light and dark backgrounds.
+A cosy corner market stand under a striped awning, gift boxes, plants, books with blank covers, seen from the front at eye level, goods spread along the counter, the left 40 % of the picture calmer and darker, nobody behind the counter.
+1536 × 1024 opaque master, high quality. Keep the 16:9 composition within the centered crop. No pseudo-writing; all signs, books, scrolls and labels are blank.
+```
+
+### `fantasy/hub`
+
+Source: ROM-235.
+
+```text
+Original background illustration for a role-playing game, wide 16:9 landscape format.
+Painted digital illustration with a hand-made look: soft gouache and watercolour brushwork, light paper grain, muted natural colours, atmospheric depth, slightly soft focus in the distance.
+No people, no animals in the foreground, no characters.
+Forbidden: any text, letters, numbers, signs with writing, compass roses, map labels, logos, brand marks, watermarks, signatures, frames, user-interface elements. Not a location from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
+Universe: storybook medieval fantasy. Palette of parchment, earthy browns, moss green and brass (#B07D16), golden late-afternoon light (#FFE2B0).
+A place where a hero would stand: a clearing at the edge of a village at golden hour: campfire stones, a path, cottages and a hill behind. Open, flat, uncluttered ground in the lower third, between 30 % and 45 % from the left; the right half of the picture is calm with soft detail; depth and a distant view behind.
+1536 × 1024 opaque master, high quality. Keep the 16:9 composition within the centered crop. No pseudo-writing; all signs, books, scrolls and labels are blank.
+Keep the standing spot clear at 30–45% from the left with feet at 85% height.
+```
+
+### `fantasy/map`
+
+Source: ROM-235.
+
+```text
+Original background illustration for a role-playing game, wide 16:9 landscape format.
+Painted digital illustration with a hand-made look: soft gouache and watercolour brushwork, light paper grain, muted natural colours, atmospheric depth, slightly soft focus in the distance.
+No people, no animals in the foreground, no characters.
+Forbidden: any text, letters, numbers, signs with writing, compass roses, map labels, logos, brand marks, watermarks, signatures, frames, user-interface elements. Not a location from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
+Universe: storybook medieval fantasy. Palette of parchment, earthy browns, moss green and brass (#B07D16), golden late-afternoon light (#FFE2B0).
+Seen from high above in a three-quarter top-down view, an illustrated region: a region: forest, river, village, mountains, lake, farmland, tower ruin, harbour. Eight open, flat, uncluttered clearings spread over the picture: top left, top centre, top right, middle far left, middle left of centre, middle right of centre, middle far right, bottom centre. Nothing written anywhere.
+1536 × 1024 opaque master, high quality. Keep the 16:9 composition within the centered crop. No pseudo-writing; all signs, books, scrolls and labels are blank.
+Clearing centers as (x%, y%) from the upper left: (22, 26), (50, 18), (78, 26), (14, 56), (38, 50), (62, 50), (86, 56), (50, 80).
+```
+
+### `fantasy/merchant`
+
+Source: ROM-235.
+
+```text
+Original background illustration for a role-playing game, wide 16:9 landscape format.
+Painted digital illustration with a hand-made look: soft gouache and watercolour brushwork, light paper grain, muted natural colours, atmospheric depth, slightly soft focus in the distance.
+No people, no animals in the foreground, no characters.
+Forbidden: any text, letters, numbers, signs with writing, compass roses, map labels, logos, brand marks, watermarks, signatures, frames, user-interface elements. Not a location from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
+Universe: storybook medieval fantasy. Palette of parchment, earthy browns, moss green and brass (#B07D16), golden late-afternoon light (#FFE2B0).
+A market stall under a canvas awning: potion bottles, rolled scrolls (blank), small chests, lanterns, seen from the front at eye level, goods spread along the counter, the left 40 % of the picture calmer and darker, nobody behind the counter.
+1536 × 1024 opaque master, high quality. Keep the 16:9 composition within the centered crop. No pseudo-writing; all signs, books, scrolls and labels are blank.
+```
+
+### `cyberpunk/hub`
+
+Source: ROM-235.
+
+```text
+Original background illustration for a role-playing game, wide 16:9 landscape format.
+Painted digital illustration with a hand-made look: soft gouache and watercolour brushwork, light paper grain, muted natural colours, atmospheric depth, slightly soft focus in the distance.
+No people, no animals in the foreground, no characters.
+Forbidden: any text, letters, numbers, signs with writing, compass roses, map labels, logos, brand marks, watermarks, signatures, frames, user-interface elements. Not a location from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
+Universe: far-future high-tech megacity at night, about a century ahead of today, hopeful rather than grim. Clothing and gear are clearly futuristic and engineered: seamless smart fabrics, moulded matte ceramic and carbon-fibre armour plates, brushed titanium, integrated light lines, small holographic projections. Holograms are abstract shapes of light only: no pictograms, no curves, no interface. Nothing from today's streetwear: no hoodie, no denim, no cargo trousers, no sneakers, no leather or canvas bag. Dark navy and violet base (#13121F, #352B57), magenta rim light (#FF2E88) from the left side and cyan rim light (#00E5FF) from the right, tiny gold accents (#FFE14D). Same painted brushwork as the reference image, not glossy 3D, not anime.
+A place where a hero would stand: a rooftop above a neon city at night: railings, vents, cables, the skyline glowing behind. Open, flat, uncluttered ground in the lower third, between 30 % and 45 % from the left; the right half of the picture is calm with soft detail; depth and a distant view behind.
+1536 × 1024 opaque master, high quality. Keep the 16:9 composition within the centered crop. No pseudo-writing; all signs, books, scrolls and labels are blank.
+Keep the standing spot clear at 30–45% from the left with feet at 85% height.
+```
+
+### `cyberpunk/map`
+
+Source: ROM-235.
+
+```text
+Original background illustration for a role-playing game, wide 16:9 landscape format.
+Painted digital illustration with a hand-made look: soft gouache and watercolour brushwork, light paper grain, muted natural colours, atmospheric depth, slightly soft focus in the distance.
+No people, no animals in the foreground, no characters.
+Forbidden: any text, letters, numbers, signs with writing, compass roses, map labels, logos, brand marks, watermarks, signatures, frames, user-interface elements. Not a location from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
+Universe: far-future high-tech megacity at night, about a century ahead of today, hopeful rather than grim. Clothing and gear are clearly futuristic and engineered: seamless smart fabrics, moulded matte ceramic and carbon-fibre armour plates, brushed titanium, integrated light lines, small holographic projections. Holograms are abstract shapes of light only: no pictograms, no curves, no interface. Nothing from today's streetwear: no hoodie, no denim, no cargo trousers, no sneakers, no leather or canvas bag. Dark navy and violet base (#13121F, #352B57), magenta rim light (#FF2E88) from the left side and cyan rim light (#00E5FF) from the right, tiny gold accents (#FFE14D). Same painted brushwork as the reference image, not glossy 3D, not anime.
+Seen from high above in a three-quarter top-down view, an illustrated region: city districts at night: glowing streets, a park dome, a harbour, a market, towers, a river of light. Eight open, flat, uncluttered clearings spread over the picture: top left, top centre, top right, middle far left, middle left of centre, middle right of centre, middle far right, bottom centre. Nothing written anywhere.
+1536 × 1024 opaque master, high quality. Keep the 16:9 composition within the centered crop. No pseudo-writing; all signs, books, scrolls and labels are blank.
+Clearing centers as (x%, y%) from the upper left: (22, 26), (50, 18), (78, 26), (14, 56), (38, 50), (62, 50), (86, 56), (50, 80).
+```
+
+### `cyberpunk/merchant`
+
+Source: ROM-235.
+
+```text
+Original background illustration for a role-playing game, wide 16:9 landscape format.
+Painted digital illustration with a hand-made look: soft gouache and watercolour brushwork, light paper grain, muted natural colours, atmospheric depth, slightly soft focus in the distance.
+No people, no animals in the foreground, no characters.
+Forbidden: any text, letters, numbers, signs with writing, compass roses, map labels, logos, brand marks, watermarks, signatures, frames, user-interface elements. Not a location from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
+Universe: far-future high-tech megacity at night, about a century ahead of today, hopeful rather than grim. Clothing and gear are clearly futuristic and engineered: seamless smart fabrics, moulded matte ceramic and carbon-fibre armour plates, brushed titanium, integrated light lines, small holographic projections. Holograms are abstract shapes of light only: no pictograms, no curves, no interface. Nothing from today's streetwear: no hoodie, no denim, no cargo trousers, no sneakers, no leather or canvas bag. Dark navy and violet base (#13121F, #352B57), magenta rim light (#FF2E88) from the left side and cyan rim light (#00E5FF) from the right, tiny gold accents (#FFE14D). Same painted brushwork as the reference image, not glossy 3D, not anime.
+A neon kiosk with holographic goods in glass cases; all signs are blank shapes or abstract light patterns, seen from the front at eye level, goods spread along the counter, the left 40 % of the picture calmer and darker, nobody behind the counter.
+1536 × 1024 opaque master, high quality. Keep the 16:9 composition within the centered crop. No pseudo-writing; all signs, books, scrolls and labels are blank.
 ```
