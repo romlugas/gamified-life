@@ -7,6 +7,6 @@ for step in typecheck lint test build; do
   echo "==> npm run $step"
   npm run "$step"
 done
-echo "==> asset and bundle budgets"
+echo "==> asset budgets"
 node scripts/check-budgets.mjs
 echo "OK: typecheck, lint, test, build, budgets passed"

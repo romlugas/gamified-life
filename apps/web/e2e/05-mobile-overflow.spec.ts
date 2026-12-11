@@ -4,7 +4,7 @@ import { login, submitDialog, t } from "./helpers";
 // ROM-212 / ROM-211: no screen may scroll horizontally on a phone, in any theme.
 const THEMES = ["dark", "light", "fantasy", "cyberpunk"] as const;
 const WIDTHS = [360, 375, 390] as const;
-const SCREENS = ["/", "/areas", "/habits", "/tasks", "/quests", "/skills", "/notifications"] as const;
+const SCREENS = ["/", "/areas", "/habits", "/tasks", "/quests", "/skills", "/notifications", "/personnage", "/settings"] as const;
 
 const AREAS = ["Corps overflow", "Esprit overflow", "Social overflow"];
 const HABITS = ["Courir overflow", "Lire overflow", "Appeler overflow"];
@@ -46,4 +46,16 @@ test("mobile: no horizontal overflow on any screen, theme and phone width", asyn
     }
   }
   expect(overflowing, overflowing.join("\n")).toEqual([]);
+});
+
+// ROM-255: the accessible name of a bottom-navigation link must contain its visible label (WCAG 2.5.3).
+test("mobile: the bottom navigation link named « Accueil » is the dashboard link", async ({ page }) => {
+  await login(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const screen of ["/", "/areas"]) {
+    await page.goto(screen);
+    const link = page.getByRole("navigation", { name: t("nav.mobile") }).getByRole("link", { name: /Accueil/ });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute("href", "/");
+  }
 });

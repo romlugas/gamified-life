@@ -18,7 +18,6 @@ playwright-report
 test-results
 e2e/**/artefacts
 GamifiedLife-wt
-docs/design/3d-src
 Dockerfile
 docker-compose.yml
 .dockerignore

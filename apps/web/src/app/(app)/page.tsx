@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import { DashboardView } from "@/components/dashboard/DashboardView";
 import { getDb } from "@/server/db";
 import { requireSession } from "@/server/auth/next";
@@ -7,5 +8,6 @@ export default async function Home() {
   await requireSession();
   const ctx = createContext(getDb());
   const [dashboard, habits, settings] = await Promise.all([getDashboard(ctx), listHabits(ctx), getSettings(ctx)]);
-  return <DashboardView dashboard={dashboard} habits={habits} sceneMode={settings.sceneMode} reducedMotion={settings.reducedMotion} />;
+  if (!settings.avatarCharacter) redirect("/personnage/choix");
+  return <DashboardView dashboard={dashboard} habits={habits} character={settings.avatarCharacter} ranks={settings.ranks} />;
 }

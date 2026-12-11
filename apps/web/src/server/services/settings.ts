@@ -6,12 +6,14 @@ import { inTransaction, type Db, type ServiceContext, type ServiceResult } from 
 import { ServiceError, type FieldErrors } from "./errors";
 import { ERROR_MESSAGES } from "./messages";
 import {
+  AVATAR_CHARACTERS,
   parseInput,
   REDUCED_MOTION_MODES,
   SCENE_MODES,
   THEMES,
   updateRanksSchema,
   updateSettingsSchema,
+  type AvatarCharacter,
   type EngineOverrides,
   type UpdateRanksInput,
   type UpdateSettingsInput,
@@ -35,6 +37,8 @@ export const THEME_KEY = "theme";
 export const SCENE_MODE_KEY = "sceneMode";
 export const REDUCED_MOTION_KEY = "reducedMotion";
 export const CONFIRM_STAT_UPGRADE_KEY = "confirmStatUpgrade";
+/** The avatar the player picked (ADR 0003 D5). Absent = not chosen yet. */
+export const AVATAR_CHARACTER_KEY = "avatar.character";
 
 function oneOf<T extends string>(allowed: readonly T[], value: unknown, fallback: T): T {
   return typeof value === "string" && (allowed as readonly string[]).includes(value)
@@ -48,6 +52,20 @@ export async function getConfirmStatUpgrade(db: Db): Promise<boolean> {
   return typeof value === "boolean" ? value : true;
 }
 
+function toAvatarCharacter(value: unknown): AvatarCharacter | null {
+  return typeof value === "string" && (AVATAR_CHARACTERS as readonly string[]).includes(value)
+    ? (value as AvatarCharacter)
+    : null;
+}
+
+/**
+ * The chosen avatar character, or `null` when none is chosen yet (or the stored value is not a
+ * known id). One single-row read, cheap enough for the `(app)` layout to call on every request.
+ */
+export async function getAvatarCharacter(db: Db): Promise<AvatarCharacter | null> {
+  return toAvatarCharacter(await getSetting(db, AVATAR_CHARACTER_KEY));
+}
+
 export interface RankDto {
   tier: number;
   name: string;
@@ -59,6 +77,8 @@ export interface SettingsDto {
   sceneMode: (typeof SCENE_MODES)[number];
   reducedMotion: (typeof REDUCED_MOTION_MODES)[number];
   confirmStatUpgrade: boolean;
+  /** `null` until the player has chosen (or when the stored value is not a known id). */
+  avatarCharacter: AvatarCharacter | null;
   ranks: RankDto[];
   /** The overrides the player set (a subset of the engine configuration). `{}` = the defaults. */
   engineOverrides: EngineOverrides;
@@ -72,7 +92,15 @@ async function readSettings(ctx: ServiceContext, db: Db): Promise<SettingsDto> {
   const [rows, ranks, engineOverrides, engine] = await Promise.all([
     db.setting.findMany({
       where: {
-        key: { in: [THEME_KEY, SCENE_MODE_KEY, REDUCED_MOTION_KEY, CONFIRM_STAT_UPGRADE_KEY] },
+        key: {
+          in: [
+            THEME_KEY,
+            SCENE_MODE_KEY,
+            REDUCED_MOTION_KEY,
+            CONFIRM_STAT_UPGRADE_KEY,
+            AVATAR_CHARACTER_KEY,
+          ],
+        },
       },
     }),
     db.rank.findMany({ orderBy: { tier: "asc" } }),
@@ -86,6 +114,7 @@ async function readSettings(ctx: ServiceContext, db: Db): Promise<SettingsDto> {
     sceneMode: oneOf(SCENE_MODES, values.get(SCENE_MODE_KEY), "auto"),
     reducedMotion: oneOf(REDUCED_MOTION_MODES, values.get(REDUCED_MOTION_KEY), "auto"),
     confirmStatUpgrade: typeof confirm === "boolean" ? confirm : true,
+    avatarCharacter: toAvatarCharacter(values.get(AVATAR_CHARACTER_KEY)),
     ranks: ranks.map((r) => ({ tier: r.tier, name: r.name, minLevel: r.minLevel })),
     engineOverrides,
     engine,
@@ -98,8 +127,9 @@ export function getSettings(ctx: ServiceContext): Promise<SettingsDto> {
 }
 
 /**
- * Updates any subset of `theme`, `sceneMode`, `reducedMotion`, `confirmStatUpgrade` and
- * `engineOverrides` (the whole set of overrides: it replaces the previous one, `null` resets it).
+ * Updates any subset of `theme`, `sceneMode`, `reducedMotion`, `confirmStatUpgrade`,
+ * `avatarCharacter` (stored under the `avatar.character` key; a plain setting write that never
+ * touches the avatar row, the ledger or the totals) and `engineOverrides` (the whole set of overrides: it replaces the previous one, `null` resets it).
  * Overrides change how levels and rewards are computed from now on and from the stored totals:
  * they never rewrite the ledger.
  */
@@ -107,11 +137,12 @@ export async function updateSettings(
   ctx: ServiceContext,
   input: UpdateSettingsInput,
 ): Promise<ServiceResult<SettingsDto>> {
-  const { engineOverrides, ...simple } = parseInput(updateSettingsSchema, input);
+  const { engineOverrides, avatarCharacter, ...simple } = parseInput(updateSettingsSchema, input);
   return inTransaction(ctx, async (tx) => {
     for (const [key, value] of Object.entries(simple)) {
       if (value !== undefined) await setSetting(tx, key, value);
     }
+    if (avatarCharacter !== undefined) await setSetting(tx, AVATAR_CHARACTER_KEY, avatarCharacter);
     if (engineOverrides !== undefined) {
       await setSetting(tx, ENGINE_OVERRIDES_KEY, engineOverrides ?? {});
     }

@@ -1,11 +1,11 @@
 "use client";
 
 import { Check } from "lucide-react";
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useId, useState, type FormEvent, type ReactNode } from "react";
 import { runAction } from "@/client/run-action";
 import { toastStore } from "@/client/toast-store";
 import { t } from "@/i18n/fr";
-import { HEX_COLOR, parseAmount } from "@/lib/game-ui";
+import { parseAmount } from "@/lib/game-ui";
 import { rowsToRanks, validateRankRows, type RankRow } from "@/lib/settings-ui";
 import { THEMES, type Theme } from "@/lib/themes";
 import { updateAvatarAction } from "@/server/actions/player";
@@ -13,7 +13,10 @@ import { resetRanksAction, updateRanksAction, updateSettingsAction } from "@/ser
 import type { AvatarDto } from "@/server/services/player";
 import type { SettingsDto } from "@/server/services/settings";
 import { ConfirmDialog } from "../ui/ConfirmDialog";
-import { ColorPicker } from "../ui/Pickers";
+import { Modal } from "../ui/Modal";
+import { AvatarFigure } from "../avatar/AvatarFigure";
+import { CharacterPicker } from "../avatar/CharacterPicker";
+import { CHARACTER_NAMES, appearanceForTier, type Character } from "@/lib/illustrations";
 
 type Mode = "auto" | "on" | "off";
 
@@ -25,19 +28,18 @@ function toRows(ranks: SettingsDto["ranks"]): RankRow[] {
   return ranks.map((rank) => ({ tier: rank.tier, name: rank.name, minLevel: String(rank.minLevel) }));
 }
 
-/** Paramètres: theme, motion, 3D scene, avatar, ranks, read-only engine rules and account (screens.md section 12). */
+/** Paramètres: theme, motion, avatar, ranks, read-only engine rules and account (screens.md section 12). */
 export function SettingsView({
-  settings, avatar, username, currentTier, logout,
+  settings, avatar, username, currentTier, rankName, logout,
 }: {
-  settings: SettingsDto; avatar: AvatarDto; username: string; currentTier: number; logout: ReactNode;
+  settings: SettingsDto; avatar: AvatarDto; username: string; currentTier: number; rankName: string; logout: ReactNode;
 }) {
   const [theme, setTheme] = useState<Theme>(settings.theme);
   const [reducedMotion, setReducedMotion] = useState<Mode>(settings.reducedMotion);
-  const [sceneMode, setSceneMode] = useState<Mode>(settings.sceneMode);
   const [confirmUpgrade, setConfirmUpgrade] = useState(settings.confirmStatUpgrade);
 
   /** Applies at once (optimistic), saves, and goes back when the server refuses. */
-  async function save<K extends "theme" | "sceneMode" | "reducedMotion" | "confirmStatUpgrade">(
+  async function save<K extends "theme" | "reducedMotion" | "confirmStatUpgrade">(
     key: K,
     value: SettingsDto[K],
     apply: (value: SettingsDto[K]) => void,
@@ -73,7 +75,6 @@ export function SettingsView({
       <div className="settings">
         <nav className="settings__nav" aria-label={t("settings.sections")}>
           <a href="#appearance">{t("settings.appearance")}</a>
-          <a href="#scene">{t("settings.scene")}</a>
           <a href="#avatar">{t("settings.avatar")}</a>
           <a href="#ranks">{t("settings.ranks")}</a>
           <a href="#engine">{t("settings.engine")}</a>
@@ -110,21 +111,7 @@ export function SettingsView({
             </label>
           </section>
 
-          <section className="settings__section" id="scene" aria-labelledby="scene-title">
-            <h2 id="scene-title">{t("settings.scene")}</h2>
-            <fieldset className="radio-list">
-              <legend className="sr-only">{t("settings.scene")}</legend>
-              {(["auto", "on", "off"] as const).map((value) => (
-                <label key={value} className="radio">
-                  <input type="radio" name="sceneMode" checked={sceneMode === value} onChange={() => void save("sceneMode", value, setSceneMode, sceneMode)} />
-                  <span>{t(`settings.scene.${value}` as Parameters<typeof t>[0])}</span>
-                </label>
-              ))}
-            </fieldset>
-            <p className="muted">{t("settings.scene.help")}</p>
-          </section>
-
-          <AvatarSection avatar={avatar} />
+          <AvatarSection avatar={avatar} character={settings.avatarCharacter} tier={currentTier} rankName={rankName} />
           <RanksSection ranks={settings.ranks} currentTier={currentTier} />
 
           <section className="settings__section" id="engine" aria-labelledby="engine-title">
@@ -157,10 +144,8 @@ export function SettingsView({
   );
 }
 
-function AvatarSection({ avatar }: { avatar: AvatarDto }) {
+function AvatarSection({ avatar, character, tier, rankName }: { avatar: AvatarDto; character: Character | null; tier: number; rankName: string }) {
   const [name, setName] = useState(avatar.name);
-  const [primary, setPrimary] = useState(avatar.primaryColor);
-  const [secondary, setSecondary] = useState(avatar.secondaryColor);
   const [loginExp, setLoginExp] = useState(String(avatar.loginExp));
   const [baseGold, setBaseGold] = useState(String(avatar.baseGold));
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -174,13 +159,12 @@ function AvatarSection({ avatar }: { avatar: AvatarDto }) {
     if (!name.trim() || name.trim().length > 60) next.name = t("settings.avatar.error.name");
     if (exp === null) next.loginExp = t("form.error.amount");
     if (gold === null) next.baseGold = t("form.error.amount");
-    if (!HEX_COLOR.test(primary)) next.primary = t("form.error.color");
-    if (!HEX_COLOR.test(secondary)) next.secondary = t("form.error.color");
     setErrors(next);
     if (Object.keys(next).length > 0 || exp === null || gold === null) return;
     setBusy(true);
     const result = await runAction(updateAvatarAction, {
-      name: name.trim(), primaryColor: primary, secondaryColor: secondary, loginExp: exp, baseGold: gold,
+      // The 1.0 colour fields stay in the database but are hidden: illustrations cannot use them.
+      name: name.trim(), loginExp: exp, baseGold: gold,
     });
     setBusy(false);
     if (result.ok) notify(t("settings.avatar.saved"));
@@ -192,24 +176,13 @@ function AvatarSection({ avatar }: { avatar: AvatarDto }) {
   return (
     <section className="settings__section" id="avatar" aria-labelledby="avatar-title">
       <h2 id="avatar-title">{t("settings.avatar")}</h2>
+      <CharacterSettings character={character} tier={tier} rankName={rankName} />
       <form className="form" onSubmit={submit} noValidate>
         <div className="field">
           <label htmlFor="avatar-name">{t("settings.avatar.name")}</label>
           <input id="avatar-name" value={name} maxLength={80} onChange={(e) => setName(e.target.value)}
             aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? "avatar-name-err" : undefined} />
           {errors.name ? <p className="field__error" id="avatar-name-err">{errors.name}</p> : null}
-        </div>
-        <div className="avatar-grid avatar-grid--colors">
-          <fieldset className="field field--set">
-            <legend>{t("settings.avatar.primary")}</legend>
-            <ColorPicker value={primary} onChange={setPrimary} />
-            {errors.primary ? <p className="field__error">{errors.primary}</p> : null}
-          </fieldset>
-          <fieldset className="field field--set">
-            <legend>{t("settings.avatar.secondary")}</legend>
-            <ColorPicker value={secondary} onChange={setSecondary} />
-            {errors.secondary ? <p className="field__error">{errors.secondary}</p> : null}
-          </fieldset>
         </div>
         <div className="avatar-grid avatar-grid--amounts">
           <div className="field">
@@ -343,5 +316,63 @@ function RanksSection({ ranks, currentTier }: { ranks: SettingsDto["ranks"]; cur
         onCancel={() => setConfirmReset(false)}
       />
     </section>
+  );
+}
+
+/** Current character, and the dialog that changes it (rpg-screens.md section 7). Level, rank, EXP and Gold are untouched. */
+function CharacterSettings({ character: saved, tier, rankName }: { character: Character | null; tier: number; rankName: string }) {
+  const [current, setCurrent] = useState<Character | null>(saved);
+  const [open, setOpen] = useState(false);
+  const [choice, setChoice] = useState<Character | null>(saved);
+  const [busy, setBusy] = useState(false);
+  const labelId = useId();
+  const appearance = appearanceForTier(tier);
+
+  function show() {
+    setChoice(current);
+    setOpen(true);
+  }
+
+  async function confirm() {
+    if (!choice || choice === current) return;
+    setBusy(true);
+    const result = await runAction(updateSettingsAction, { avatarCharacter: choice });
+    setBusy(false);
+    if (!result.ok) return;
+    setCurrent(choice);
+    setOpen(false);
+    notify(t("settings.character.saved", { name: CHARACTER_NAMES[choice] }));
+  }
+
+  const changed = choice !== null && choice !== current;
+  return (
+    <div className="character-settings">
+      {current ? <AvatarFigure character={current} tier={tier} size="portrait" decorative /> : null}
+      <div className="character-settings__text">
+        <p className="character-settings__name">
+          {current ? t("settings.character.summary", { name: CHARACTER_NAMES[current], rank: rankName }) : t("settings.character.pick")}
+        </p>
+        <p className="muted">{t("settings.character.help")}</p>
+        <button type="button" className="button button--secondary" aria-haspopup="dialog" onClick={show}>
+          {t("settings.character.change")}
+        </button>
+      </div>
+      <Modal
+        open={open}
+        onClose={() => setOpen(false)}
+        title={t("settings.character.dialogTitle")}
+        footer={
+          <>
+            <button type="button" className="button button--secondary" onClick={() => setOpen(false)}>{t("common.cancel")}</button>
+            <button type="button" className="button button--primary" disabled={!changed || busy} onClick={() => void confirm()}>
+              {choice ? t("settings.character.confirm", { name: CHARACTER_NAMES[choice] }) : t("settings.character.pick")}
+            </button>
+          </>
+        }
+      >
+        <p id={labelId}>{t("settings.character.dialogHelp")}</p>
+        <CharacterPicker value={choice} onChange={setChoice} appearance={appearance} current={current} labelledBy={labelId} compact />
+      </Modal>
+    </div>
   );
 }

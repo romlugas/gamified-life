@@ -1,0 +1,312 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="400" viewBox="0 0 960 400" font-family="Inter, system-ui, sans-serif" font-size="13">
+<title>Avatar framing guide: 2:3 canvas, figure 90 % of the height, feet line at 96 %, same scale for the 5 appearances (schematic figures, not the art).</title>
+<rect width="960" height="400" fill="#F3EAD7"/>
+<text x="24" y="32" fill="#2B1E12" font-size="16" font-weight="700">Avatar framing: same scale, same feet line (export 768 × 1152, shown at 160 × 240)</text>
+<g transform="translate(40 60)">
+<rect width="160" height="240" fill="#FFFFFF" stroke="#D8C7A4"/>
+<rect x="0" y="0" width="20" height="20" fill="#ECE4D3"/>
+<rect x="0" y="40" width="20" height="20" fill="#ECE4D3"/>
+<rect x="0" y="80" width="20" height="20" fill="#ECE4D3"/>
+<rect x="0" y="120" width="20" height="20" fill="#ECE4D3"/>
+<rect x="0" y="160" width="20" height="20" fill="#ECE4D3"/>
+<rect x="0" y="200" width="20" height="20" fill="#ECE4D3"/>
+<rect x="20" y="20" width="20" height="20" fill="#ECE4D3"/>
+<rect x="20" y="60" width="20" height="20" fill="#ECE4D3"/>
+<rect x="20" y="100" width="20" height="20" fill="#ECE4D3"/>
+<rect x="20" y="140" width="20" height="20" fill="#ECE4D3"/>
+<rect x="20" y="180" width="20" height="20" fill="#ECE4D3"/>
+<rect x="20" y="220" width="20" height="20" fill="#ECE4D3"/>
+<rect x="40" y="0" width="20" height="20" fill="#ECE4D3"/>
+<rect x="40" y="40" width="20" height="20" fill="#ECE4D3"/>
+<rect x="40" y="80" width="20" height="20" fill="#ECE4D3"/>
+<rect x="40" y="120" width="20" height="20" fill="#ECE4D3"/>
+<rect x="40" y="160" width="20" height="20" fill="#ECE4D3"/>
+<rect x="40" y="200" width="20" height="20" fill="#ECE4D3"/>
+<rect x="60" y="20" width="20" height="20" fill="#ECE4D3"/>
+<rect x="60" y="60" width="20" height="20" fill="#ECE4D3"/>
+<rect x="60" y="100" width="20" height="20" fill="#ECE4D3"/>
+<rect x="60" y="140" width="20" height="20" fill="#ECE4D3"/>
+<rect x="60" y="180" width="20" height="20" fill="#ECE4D3"/>
+<rect x="60" y="220" width="20" height="20" fill="#ECE4D3"/>
+<rect x="80" y="0" width="20" height="20" fill="#ECE4D3"/>
+<rect x="80" y="40" width="20" height="20" fill="#ECE4D3"/>
+<rect x="80" y="80" width="20" height="20" fill="#ECE4D3"/>
+<rect x="80" y="120" width="20" height="20" fill="#ECE4D3"/>
+<rect x="80" y="160" width="20" height="20" fill="#ECE4D3"/>
+<rect x="80" y="200" width="20" height="20" fill="#ECE4D3"/>
+<rect x="100" y="20" width="20" height="20" fill="#ECE4D3"/>
+<rect x="100" y="60" width="20" height="20" fill="#ECE4D3"/>
+<rect x="100" y="100" width="20" height="20" fill="#ECE4D3"/>
+<rect x="100" y="140" width="20" height="20" fill="#ECE4D3"/>
+<rect x="100" y="180" width="20" height="20" fill="#ECE4D3"/>
+<rect x="100" y="220" width="20" height="20" fill="#ECE4D3"/>
+<rect x="120" y="0" width="20" height="20" fill="#ECE4D3"/>
+<rect x="120" y="40" width="20" height="20" fill="#ECE4D3"/>
+<rect x="120" y="80" width="20" height="20" fill="#ECE4D3"/>
+<rect x="120" y="120" width="20" height="20" fill="#ECE4D3"/>
+<rect x="120" y="160" width="20" height="20" fill="#ECE4D3"/>
+<rect x="120" y="200" width="20" height="20" fill="#ECE4D3"/>
+<rect x="140" y="20" width="20" height="20" fill="#ECE4D3"/>
+<rect x="140" y="60" width="20" height="20" fill="#ECE4D3"/>
+<rect x="140" y="100" width="20" height="20" fill="#ECE4D3"/>
+<rect x="140" y="140" width="20" height="20" fill="#ECE4D3"/>
+<rect x="140" y="180" width="20" height="20" fill="#ECE4D3"/>
+<rect x="140" y="220" width="20" height="20" fill="#ECE4D3"/>
+<line x1="0" y1="14.4" x2="160" y2="14.4" stroke="#7A3FB8" stroke-dasharray="4 3"/>
+<line x1="0" y1="230.4" x2="160" y2="230.4" stroke="#B3261E" stroke-width="1.5"/>
+<line x1="80.0" y1="0" x2="80.0" y2="240" stroke="#64503B" stroke-dasharray="2 4"/>
+    <circle cx="80.0" cy="28.4" r="14.0" fill="#E8C9A8" stroke="#2B1E12" stroke-width="1"/>
+    <path d="M56.2 45.3 L103.8 45.3 L108.1 133.2 L51.9 133.2 Z" fill="#7A5636"/>
+    <rect x="60.6" y="133.2" width="15.1" height="97.2" fill="#4A3A2A"/>
+    <rect x="84.3" y="133.2" width="15.1" height="97.2" fill="#4A3A2A"/>
+</g>
+<text x="120.0" y="324" fill="#2B1E12" text-anchor="middle" font-weight="600">a · rangs 1-2</text>
+<g transform="translate(220 60)">
+<rect width="160" height="240" fill="#FFFFFF" stroke="#D8C7A4"/>
+<rect x="0" y="0" width="20" height="20" fill="#ECE4D3"/>
+<rect x="0" y="40" width="20" height="20" fill="#ECE4D3"/>
+<rect x="0" y="80" width="20" height="20" fill="#ECE4D3"/>
+<rect x="0" y="120" width="20" height="20" fill="#ECE4D3"/>
+<rect x="0" y="160" width="20" height="20" fill="#ECE4D3"/>
+<rect x="0" y="200" width="20" height="20" fill="#ECE4D3"/>
+<rect x="20" y="20" width="20" height="20" fill="#ECE4D3"/>
+<rect x="20" y="60" width="20" height="20" fill="#ECE4D3"/>
+<rect x="20" y="100" width="20" height="20" fill="#ECE4D3"/>
+<rect x="20" y="140" width="20" height="20" fill="#ECE4D3"/>
+<rect x="20" y="180" width="20" height="20" fill="#ECE4D3"/>
+<rect x="20" y="220" width="20" height="20" fill="#ECE4D3"/>
+<rect x="40" y="0" width="20" height="20" fill="#ECE4D3"/>
+<rect x="40" y="40" width="20" height="20" fill="#ECE4D3"/>
+<rect x="40" y="80" width="20" height="20" fill="#ECE4D3"/>
+<rect x="40" y="120" width="20" height="20" fill="#ECE4D3"/>
+<rect x="40" y="160" width="20" height="20" fill="#ECE4D3"/>
+<rect x="40" y="200" width="20" height="20" fill="#ECE4D3"/>
+<rect x="60" y="20" width="20" height="20" fill="#ECE4D3"/>
+<rect x="60" y="60" width="20" height="20" fill="#ECE4D3"/>
+<rect x="60" y="100" width="20" height="20" fill="#ECE4D3"/>
+<rect x="60" y="140" width="20" height="20" fill="#ECE4D3"/>
+<rect x="60" y="180" width="20" height="20" fill="#ECE4D3"/>
+<rect x="60" y="220" width="20" height="20" fill="#ECE4D3"/>
+<rect x="80" y="0" width="20" height="20" fill="#ECE4D3"/>
+<rect x="80" y="40" width="20" height="20" fill="#ECE4D3"/>
+<rect x="80" y="80" width="20" height="20" fill="#ECE4D3"/>
+<rect x="80" y="120" width="20" height="20" fill="#ECE4D3"/>
+<rect x="80" y="160" width="20" height="20" fill="#ECE4D3"/>
+<rect x="80" y="200" width="20" height="20" fill="#ECE4D3"/>
+<rect x="100" y="20" width="20" height="20" fill="#ECE4D3"/>
+<rect x="100" y="60" width="20" height="20" fill="#ECE4D3"/>
+<rect x="100" y="100" width="20" height="20" fill="#ECE4D3"/>
+<rect x="100" y="140" width="20" height="20" fill="#ECE4D3"/>
+<rect x="100" y="180" width="20" height="20" fill="#ECE4D3"/>
+<rect x="100" y="220" width="20" height="20" fill="#ECE4D3"/>
+<rect x="120" y="0" width="20" height="20" fill="#ECE4D3"/>
+<rect x="120" y="40" width="20" height="20" fill="#ECE4D3"/>
+<rect x="120" y="80" width="20" height="20" fill="#ECE4D3"/>
+<rect x="120" y="120" width="20" height="20" fill="#ECE4D3"/>
+<rect x="120" y="160" width="20" height="20" fill="#ECE4D3"/>
+<rect x="120" y="200" width="20" height="20" fill="#ECE4D3"/>
+<rect x="140" y="20" width="20" height="20" fill="#ECE4D3"/>
+<rect x="140" y="60" width="20" height="20" fill="#ECE4D3"/>
+<rect x="140" y="100" width="20" height="20" fill="#ECE4D3"/>
+<rect x="140" y="140" width="20" height="20" fill="#ECE4D3"/>
+<rect x="140" y="180" width="20" height="20" fill="#ECE4D3"/>
+<rect x="140" y="220" width="20" height="20" fill="#ECE4D3"/>
+<line x1="0" y1="14.4" x2="160" y2="14.4" stroke="#7A3FB8" stroke-dasharray="4 3"/>
+<line x1="0" y1="230.4" x2="160" y2="230.4" stroke="#B3261E" stroke-width="1.5"/>
+<line x1="80.0" y1="0" x2="80.0" y2="240" stroke="#64503B" stroke-dasharray="2 4"/>
+    <circle cx="80.0" cy="28.4" r="14.0" fill="#E8C9A8" stroke="#2B1E12" stroke-width="1"/>
+    <path d="M56.2 45.3 L103.8 45.3 L108.1 133.2 L51.9 133.2 Z" fill="#7A5636"/>
+    <rect x="60.6" y="133.2" width="15.1" height="97.2" fill="#4A3A2A"/>
+    <rect x="84.3" y="133.2" width="15.1" height="97.2" fill="#4A3A2A"/>
+    <path d="M54.1 48.1 L36.8 165.6 L54.1 144.0 Z" fill="#2F6B4F"/>
+</g>
+<text x="300.0" y="324" fill="#2B1E12" text-anchor="middle" font-weight="600">b · rangs 3-4</text>
+<g transform="translate(400 60)">
+<rect width="160" height="240" fill="#FFFFFF" stroke="#D8C7A4"/>
+<rect x="0" y="0" width="20" height="20" fill="#ECE4D3"/>
+<rect x="0" y="40" width="20" height="20" fill="#ECE4D3"/>
+<rect x="0" y="80" width="20" height="20" fill="#ECE4D3"/>
+<rect x="0" y="120" width="20" height="20" fill="#ECE4D3"/>
+<rect x="0" y="160" width="20" height="20" fill="#ECE4D3"/>
+<rect x="0" y="200" width="20" height="20" fill="#ECE4D3"/>
+<rect x="20" y="20" width="20" height="20" fill="#ECE4D3"/>
+<rect x="20" y="60" width="20" height="20" fill="#ECE4D3"/>
+<rect x="20" y="100" width="20" height="20" fill="#ECE4D3"/>
+<rect x="20" y="140" width="20" height="20" fill="#ECE4D3"/>
+<rect x="20" y="180" width="20" height="20" fill="#ECE4D3"/>
+<rect x="20" y="220" width="20" height="20" fill="#ECE4D3"/>
+<rect x="40" y="0" width="20" height="20" fill="#ECE4D3"/>
+<rect x="40" y="40" width="20" height="20" fill="#ECE4D3"/>
+<rect x="40" y="80" width="20" height="20" fill="#ECE4D3"/>
+<rect x="40" y="120" width="20" height="20" fill="#ECE4D3"/>
+<rect x="40" y="160" width="20" height="20" fill="#ECE4D3"/>
+<rect x="40" y="200" width="20" height="20" fill="#ECE4D3"/>
+<rect x="60" y="20" width="20" height="20" fill="#ECE4D3"/>
+<rect x="60" y="60" width="20" height="20" fill="#ECE4D3"/>
+<rect x="60" y="100" width="20" height="20" fill="#ECE4D3"/>
+<rect x="60" y="140" width="20" height="20" fill="#ECE4D3"/>
+<rect x="60" y="180" width="20" height="20" fill="#ECE4D3"/>
+<rect x="60" y="220" width="20" height="20" fill="#ECE4D3"/>
+<rect x="80" y="0" width="20" height="20" fill="#ECE4D3"/>
+<rect x="80" y="40" width="20" height="20" fill="#ECE4D3"/>
+<rect x="80" y="80" width="20" height="20" fill="#ECE4D3"/>
+<rect x="80" y="120" width="20" height="20" fill="#ECE4D3"/>
+<rect x="80" y="160" width="20" height="20" fill="#ECE4D3"/>
+<rect x="80" y="200" width="20" height="20" fill="#ECE4D3"/>
+<rect x="100" y="20" width="20" height="20" fill="#ECE4D3"/>
+<rect x="100" y="60" width="20" height="20" fill="#ECE4D3"/>
+<rect x="100" y="100" width="20" height="20" fill="#ECE4D3"/>
+<rect x="100" y="140" width="20" height="20" fill="#ECE4D3"/>
+<rect x="100" y="180" width="20" height="20" fill="#ECE4D3"/>
+<rect x="100" y="220" width="20" height="20" fill="#ECE4D3"/>
+<rect x="120" y="0" width="20" height="20" fill="#ECE4D3"/>
+<rect x="120" y="40" width="20" height="20" fill="#ECE4D3"/>
+<rect x="120" y="80" width="20" height="20" fill="#ECE4D3"/>
+<rect x="120" y="120" width="20" height="20" fill="#ECE4D3"/>
+<rect x="120" y="160" width="20" height="20" fill="#ECE4D3"/>
+<rect x="120" y="200" width="20" height="20" fill="#ECE4D3"/>
+<rect x="140" y="20" width="20" height="20" fill="#ECE4D3"/>
+<rect x="140" y="60" width="20" height="20" fill="#ECE4D3"/>
+<rect x="140" y="100" width="20" height="20" fill="#ECE4D3"/>
+<rect x="140" y="140" width="20" height="20" fill="#ECE4D3"/>
+<rect x="140" y="180" width="20" height="20" fill="#ECE4D3"/>
+<rect x="140" y="220" width="20" height="20" fill="#ECE4D3"/>
+<line x1="0" y1="14.4" x2="160" y2="14.4" stroke="#7A3FB8" stroke-dasharray="4 3"/>
+<line x1="0" y1="230.4" x2="160" y2="230.4" stroke="#B3261E" stroke-width="1.5"/>
+<line x1="80.0" y1="0" x2="80.0" y2="240" stroke="#64503B" stroke-dasharray="2 4"/>
+    <circle cx="80.0" cy="28.4" r="14.0" fill="#E8C9A8" stroke="#2B1E12" stroke-width="1"/>
+    <path d="M56.2 45.3 L103.8 45.3 L108.1 133.2 L51.9 133.2 Z" fill="#7A5636"/>
+    <rect x="60.6" y="133.2" width="15.1" height="97.2" fill="#4A3A2A"/>
+    <rect x="84.3" y="133.2" width="15.1" height="97.2" fill="#4A3A2A"/>
+    <path d="M54.1 48.1 L36.8 165.6 L54.1 144.0 Z" fill="#2F6B4F"/>
+    <circle cx="116.7" cy="100.8" r="17.3" fill="#8A6A3A" stroke="#555" stroke-width="2"/>
+</g>
+<text x="480.0" y="324" fill="#2B1E12" text-anchor="middle" font-weight="600">c · rangs 5-6</text>
+<g transform="translate(580 60)">
+<rect width="160" height="240" fill="#FFFFFF" stroke="#D8C7A4"/>
+<rect x="0" y="0" width="20" height="20" fill="#ECE4D3"/>
+<rect x="0" y="40" width="20" height="20" fill="#ECE4D3"/>
+<rect x="0" y="80" width="20" height="20" fill="#ECE4D3"/>
+<rect x="0" y="120" width="20" height="20" fill="#ECE4D3"/>
+<rect x="0" y="160" width="20" height="20" fill="#ECE4D3"/>
+<rect x="0" y="200" width="20" height="20" fill="#ECE4D3"/>
+<rect x="20" y="20" width="20" height="20" fill="#ECE4D3"/>
+<rect x="20" y="60" width="20" height="20" fill="#ECE4D3"/>
+<rect x="20" y="100" width="20" height="20" fill="#ECE4D3"/>
+<rect x="20" y="140" width="20" height="20" fill="#ECE4D3"/>
+<rect x="20" y="180" width="20" height="20" fill="#ECE4D3"/>
+<rect x="20" y="220" width="20" height="20" fill="#ECE4D3"/>
+<rect x="40" y="0" width="20" height="20" fill="#ECE4D3"/>
+<rect x="40" y="40" width="20" height="20" fill="#ECE4D3"/>
+<rect x="40" y="80" width="20" height="20" fill="#ECE4D3"/>
+<rect x="40" y="120" width="20" height="20" fill="#ECE4D3"/>
+<rect x="40" y="160" width="20" height="20" fill="#ECE4D3"/>
+<rect x="40" y="200" width="20" height="20" fill="#ECE4D3"/>
+<rect x="60" y="20" width="20" height="20" fill="#ECE4D3"/>
+<rect x="60" y="60" width="20" height="20" fill="#ECE4D3"/>
+<rect x="60" y="100" width="20" height="20" fill="#ECE4D3"/>
+<rect x="60" y="140" width="20" height="20" fill="#ECE4D3"/>
+<rect x="60" y="180" width="20" height="20" fill="#ECE4D3"/>
+<rect x="60" y="220" width="20" height="20" fill="#ECE4D3"/>
+<rect x="80" y="0" width="20" height="20" fill="#ECE4D3"/>
+<rect x="80" y="40" width="20" height="20" fill="#ECE4D3"/>
+<rect x="80" y="80" width="20" height="20" fill="#ECE4D3"/>
+<rect x="80" y="120" width="20" height="20" fill="#ECE4D3"/>
+<rect x="80" y="160" width="20" height="20" fill="#ECE4D3"/>
+<rect x="80" y="200" width="20" height="20" fill="#ECE4D3"/>
+<rect x="100" y="20" width="20" height="20" fill="#ECE4D3"/>
+<rect x="100" y="60" width="20" height="20" fill="#ECE4D3"/>
+<rect x="100" y="100" width="20" height="20" fill="#ECE4D3"/>
+<rect x="100" y="140" width="20" height="20" fill="#ECE4D3"/>
+<rect x="100" y="180" width="20" height="20" fill="#ECE4D3"/>
+<rect x="100" y="220" width="20" height="20" fill="#ECE4D3"/>
+<rect x="120" y="0" width="20" height="20" fill="#ECE4D3"/>
+<rect x="120" y="40" width="20" height="20" fill="#ECE4D3"/>
+<rect x="120" y="80" width="20" height="20" fill="#ECE4D3"/>
+<rect x="120" y="120" width="20" height="20" fill="#ECE4D3"/>
+<rect x="120" y="160" width="20" height="20" fill="#ECE4D3"/>
+<rect x="120" y="200" width="20" height="20" fill="#ECE4D3"/>
+<rect x="140" y="20" width="20" height="20" fill="#ECE4D3"/>
+<rect x="140" y="60" width="20" height="20" fill="#ECE4D3"/>
+<rect x="140" y="100" width="20" height="20" fill="#ECE4D3"/>
+<rect x="140" y="140" width="20" height="20" fill="#ECE4D3"/>
+<rect x="140" y="180" width="20" height="20" fill="#ECE4D3"/>
+<rect x="140" y="220" width="20" height="20" fill="#ECE4D3"/>
+<line x1="0" y1="14.4" x2="160" y2="14.4" stroke="#7A3FB8" stroke-dasharray="4 3"/>
+<line x1="0" y1="230.4" x2="160" y2="230.4" stroke="#B3261E" stroke-width="1.5"/>
+<line x1="80.0" y1="0" x2="80.0" y2="240" stroke="#64503B" stroke-dasharray="2 4"/>
+    <circle cx="80.0" cy="28.4" r="14.0" fill="#E8C9A8" stroke="#2B1E12" stroke-width="1"/>
+    <path d="M56.2 45.3 L103.8 45.3 L108.1 133.2 L51.9 133.2 Z" fill="#7A5636"/>
+    <rect x="60.6" y="133.2" width="15.1" height="97.2" fill="#4A3A2A"/>
+    <rect x="84.3" y="133.2" width="15.1" height="97.2" fill="#4A3A2A"/>
+    <path d="M54.1 48.1 L36.8 165.6 L54.1 144.0 Z" fill="#2F6B4F"/>
+    <circle cx="116.7" cy="100.8" r="17.3" fill="#8A6A3A" stroke="#555" stroke-width="2"/>
+    <ellipse cx="56.2" cy="49.5" rx="10.8" ry="6.5" fill="#9AA3AD"/><ellipse cx="103.8" cy="49.5" rx="10.8" ry="6.5" fill="#9AA3AD"/>
+</g>
+<text x="660.0" y="324" fill="#2B1E12" text-anchor="middle" font-weight="600">d · rangs 7-8</text>
+<g transform="translate(760 60)">
+<rect width="160" height="240" fill="#FFFFFF" stroke="#D8C7A4"/>
+<rect x="0" y="0" width="20" height="20" fill="#ECE4D3"/>
+<rect x="0" y="40" width="20" height="20" fill="#ECE4D3"/>
+<rect x="0" y="80" width="20" height="20" fill="#ECE4D3"/>
+<rect x="0" y="120" width="20" height="20" fill="#ECE4D3"/>
+<rect x="0" y="160" width="20" height="20" fill="#ECE4D3"/>
+<rect x="0" y="200" width="20" height="20" fill="#ECE4D3"/>
+<rect x="20" y="20" width="20" height="20" fill="#ECE4D3"/>
+<rect x="20" y="60" width="20" height="20" fill="#ECE4D3"/>
+<rect x="20" y="100" width="20" height="20" fill="#ECE4D3"/>
+<rect x="20" y="140" width="20" height="20" fill="#ECE4D3"/>
+<rect x="20" y="180" width="20" height="20" fill="#ECE4D3"/>
+<rect x="20" y="220" width="20" height="20" fill="#ECE4D3"/>
+<rect x="40" y="0" width="20" height="20" fill="#ECE4D3"/>
+<rect x="40" y="40" width="20" height="20" fill="#ECE4D3"/>
+<rect x="40" y="80" width="20" height="20" fill="#ECE4D3"/>
+<rect x="40" y="120" width="20" height="20" fill="#ECE4D3"/>
+<rect x="40" y="160" width="20" height="20" fill="#ECE4D3"/>
+<rect x="40" y="200" width="20" height="20" fill="#ECE4D3"/>
+<rect x="60" y="20" width="20" height="20" fill="#ECE4D3"/>
+<rect x="60" y="60" width="20" height="20" fill="#ECE4D3"/>
+<rect x="60" y="100" width="20" height="20" fill="#ECE4D3"/>
+<rect x="60" y="140" width="20" height="20" fill="#ECE4D3"/>
+<rect x="60" y="180" width="20" height="20" fill="#ECE4D3"/>
+<rect x="60" y="220" width="20" height="20" fill="#ECE4D3"/>
+<rect x="80" y="0" width="20" height="20" fill="#ECE4D3"/>
+<rect x="80" y="40" width="20" height="20" fill="#ECE4D3"/>
+<rect x="80" y="80" width="20" height="20" fill="#ECE4D3"/>
+<rect x="80" y="120" width="20" height="20" fill="#ECE4D3"/>
+<rect x="80" y="160" width="20" height="20" fill="#ECE4D3"/>
+<rect x="80" y="200" width="20" height="20" fill="#ECE4D3"/>
+<rect x="100" y="20" width="20" height="20" fill="#ECE4D3"/>
+<rect x="100" y="60" width="20" height="20" fill="#ECE4D3"/>
+<rect x="100" y="100" width="20" height="20" fill="#ECE4D3"/>
+<rect x="100" y="140" width="20" height="20" fill="#ECE4D3"/>
+<rect x="100" y="180" width="20" height="20" fill="#ECE4D3"/>
+<rect x="100" y="220" width="20" height="20" fill="#ECE4D3"/>
+<rect x="120" y="0" width="20" height="20" fill="#ECE4D3"/>
+<rect x="120" y="40" width="20" height="20" fill="#ECE4D3"/>
+<rect x="120" y="80" width="20" height="20" fill="#ECE4D3"/>
+<rect x="120" y="120" width="20" height="20" fill="#ECE4D3"/>
+<rect x="120" y="160" width="20" height="20" fill="#ECE4D3"/>
+<rect x="120" y="200" width="20" height="20" fill="#ECE4D3"/>
+<rect x="140" y="20" width="20" height="20" fill="#ECE4D3"/>
+<rect x="140" y="60" width="20" height="20" fill="#ECE4D3"/>
+<rect x="140" y="100" width="20" height="20" fill="#ECE4D3"/>
+<rect x="140" y="140" width="20" height="20" fill="#ECE4D3"/>
+<rect x="140" y="180" width="20" height="20" fill="#ECE4D3"/>
+<rect x="140" y="220" width="20" height="20" fill="#ECE4D3"/>
+<line x1="0" y1="14.4" x2="160" y2="14.4" stroke="#7A3FB8" stroke-dasharray="4 3"/>
+<line x1="0" y1="230.4" x2="160" y2="230.4" stroke="#B3261E" stroke-width="1.5"/>
+<line x1="80.0" y1="0" x2="80.0" y2="240" stroke="#64503B" stroke-dasharray="2 4"/>
+    <ellipse cx="80.0" cy="122.4" rx="64.8" ry="112.3" fill="#FFD86B" opacity="0.35"/>
+    <circle cx="80.0" cy="28.4" r="14.0" fill="#E8C9A8" stroke="#2B1E12" stroke-width="1"/>
+    <path d="M56.2 45.3 L103.8 45.3 L108.1 133.2 L51.9 133.2 Z" fill="#7A5636"/>
+    <rect x="60.6" y="133.2" width="15.1" height="97.2" fill="#4A3A2A"/>
+    <rect x="84.3" y="133.2" width="15.1" height="97.2" fill="#4A3A2A"/>
+    <path d="M54.1 48.1 L36.8 165.6 L54.1 144.0 Z" fill="#2F6B4F"/>
+    <circle cx="116.7" cy="100.8" r="17.3" fill="#8A6A3A" stroke="#555" stroke-width="2"/>
+    <ellipse cx="56.2" cy="49.5" rx="10.8" ry="6.5" fill="#9AA3AD"/><ellipse cx="103.8" cy="49.5" rx="10.8" ry="6.5" fill="#9AA3AD"/>
+</g>
+<text x="840.0" y="324" fill="#2B1E12" text-anchor="middle" font-weight="600">e · rangs 9-10</text>
+<g transform="translate(40 352)"><line x1="0" y1="0" x2="24" y2="0" stroke="#7A3FB8" stroke-dasharray="4 3"/><text x="32" y="4" fill="#2B1E12">top of the figure: 6 % (90 % figure height)</text><line x1="330" y1="0" x2="354" y2="0" stroke="#B3261E" stroke-width="1.5"/><text x="362" y="4" fill="#2B1E12">feet line: 96 % of the height (4 % margin)</text><rect x="650" y="-8" width="16" height="16" fill="#ECE4D3" stroke="#D8C7A4"/><text x="674" y="4" fill="#2B1E12">transparent background</text></g>
+<text x="40" y="384" fill="#64503B">The export script trims the empty border and applies this framing; no ground and no cast shadow in the image (CSS draws the shadow).</text>
+</svg>

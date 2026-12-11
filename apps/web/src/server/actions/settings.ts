@@ -4,7 +4,10 @@ import type { UpdateRanksInput, UpdateSettingsInput } from "../services/schemas"
 import { resetRanks, updateRanks, updateSettings } from "../services/settings";
 import { runAction } from "./result";
 
-/** Any subset of `theme`, `sceneMode`, `reducedMotion`, `confirmStatUpgrade`, `engineOverrides`. */
+/**
+ * Any subset of `theme`, `sceneMode`, `reducedMotion`, `confirmStatUpgrade`, `avatarCharacter`
+ * (`lena` | `sana` | `idris` | `mael`, stored as the `avatar.character` setting) and `engineOverrides`.
+ */
 export async function updateSettingsAction(input: UpdateSettingsInput) {
   return runAction((ctx) => updateSettings(ctx, input));
 }

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { PASSWORD, USER, login, t } from "./helpers";
+import { PASSWORD, USER, chooseCharacter, login, t } from "./helpers";
 
 test.describe.configure({ mode: "serial" });
 
@@ -13,8 +13,21 @@ test("E0 first run: / redirects to /setup, account is created, dashboard opens",
   await page.getByLabel(t("auth.setup.confirmation")).fill(PASSWORD);
   await page.getByRole("button", { name: t("auth.setup.submit") }).click();
 
-  await expect(page).toHaveURL(/\/$/);
+  // New game: no character yet, so the app leads to the one-time choice (ADR 0003 D5).
+  await expect(page).toHaveURL(/\/personnage\/choix/);
+  await expect(page.getByRole("heading", { name: t("choice.title") })).toBeVisible();
+  await expect(page.getByRole("button", { name: t("choice.submit.none") })).toBeDisabled();
+
+  // Every other page redirects there until a character is saved.
+  await page.goto("/tasks");
+  await expect(page).toHaveURL(/\/personnage\/choix/);
+
+  await chooseCharacter(page, "Idris");
   await expect(page.getByRole("heading", { name: t("page.dashboard.title") }).first()).toBeVisible();
+
+  // Chosen once: the choice page leads back to the dashboard.
+  await page.goto("/personnage/choix");
+  await expect(page).toHaveURL(/\/$/);
 });
 
 test("E0 setup is closed once the account exists", async ({ page }) => {

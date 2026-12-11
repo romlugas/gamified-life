@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { connection } from "next/server";
+import { AppearanceProvider } from "@/components/avatar/appearance";
 import { t } from "@/i18n/fr";
 import { getAppearance } from "@/server/appearance";
 import "@/styles/fonts.css";
@@ -12,6 +13,7 @@ import "@/styles/screens.css";
 import "@/styles/tasks.css";
 import "@/styles/m2b.css";
 import "@/styles/auth.css";
+import "@/styles/avatar.css";
 
 export const metadata: Metadata = { title: t("app.name") };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
@@ -22,7 +24,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const { theme, reducedMotion } = await getAppearance();
   return (
     <html lang="fr" data-theme={theme} data-reduced-motion={reducedMotion}>
-      <body>{children}</body>
+      <body>
+        <AppearanceProvider theme={theme} reducedMotion={reducedMotion}>{children}</AppearanceProvider>
+      </body>
     </html>
   );
 }

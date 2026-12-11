@@ -56,7 +56,9 @@ export function RewardsView({ rewards, gold }: { rewards: CustomRewardDto[]; gol
   return (
     <section className="page" aria-busy={busy}>
       <div className="page__head">
-        <h1 className="page__title">{t("reward.title")}</h1>
+        <h1 className="page__title">
+          {t("reward.title")} <span className="page__subtitle">· {t("rpg.subtitle.merchant")}</span>
+        </h1>
         <button type="button" className="button button--primary page__cta" onClick={() => openForm(null)}>
           <Plus size={20} aria-hidden="true" />
           <span>{t("reward.new")}</span>
