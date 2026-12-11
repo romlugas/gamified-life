@@ -756,7 +756,7 @@ export const fr = {
   "map.label": "Carte des domaines de vie",
   "map.others": "Autres domaines",
   "map.pinLabel": "{name} · Niv. {level}",
-  "map.open": "Ouvrir {name}, niveau {level}, {percent} %",
+  "map.open": "{label}. Ouvrir {name}, {percent} %",
   "map.empty.title": "Votre carte est vide",
   "map.empty.help": "Chaque domaine de vie devient un lieu de la carte (Santé, Carrière…). Il monte de niveau avec vous.",
   "map.today": "{amount} EXP aujourd'hui",

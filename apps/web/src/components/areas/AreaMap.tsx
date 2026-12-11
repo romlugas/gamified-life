@@ -27,6 +27,7 @@ export function AreaMap({ areas, expToday, onOpen }: { areas: AreaDto[]; expToda
       {placed.map(({ area, number, anchor }) => {
         const style = { left: `${anchor.x}%`, top: `${anchor.y}%`, "--bar-color": area.barColor } as CSSProperties;
         const percent = Math.floor(area.progress * 100);
+        const visibleLabel = t("map.pinLabel", { name: shortenMiddle(area.name, 34), level: area.level });
         const today = expToday[area.id] ?? 0;
         if (narrow) {
           return <span key={area.id} className="area-pin area-pin--dot" style={style} aria-hidden="true">{number}</span>;
@@ -40,7 +41,7 @@ export function AreaMap({ areas, expToday, onOpen }: { areas: AreaDto[]; expToda
             data-align={labelAlign(anchor.x)}
             data-valign={anchor.y > 55 ? "up" : undefined}
             aria-haspopup="dialog"
-            aria-label={t("map.open", { name: area.name, level: area.level, percent })}
+            aria-label={t("map.open", { label: visibleLabel, name: area.name, percent })}
             onClick={() => onOpen(area)}
           >
             <span className="area-pin__disc">
@@ -51,7 +52,7 @@ export function AreaMap({ areas, expToday, onOpen }: { areas: AreaDto[]; expToda
               <AreaIcon name={area.icon} size={20} />
               {today > 0 ? <Sparkles className="area-pin__spark" size={14} aria-hidden="true" /> : null}
             </span>
-            <span className="area-pin__label">{t("map.pinLabel", { name: shortenMiddle(area.name, 34), level: area.level })}</span>
+            <span className="area-pin__label">{visibleLabel}</span>
             <span className="area-pin__pop" aria-hidden="true">
               <strong className="area-pin__pop-name">{area.name}</strong>
               {t("area.expOf", { exp: formatNumber(area.expIntoLevel), next: formatNumber(area.expForNext) })}

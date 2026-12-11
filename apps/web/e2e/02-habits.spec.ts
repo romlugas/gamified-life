@@ -21,7 +21,7 @@ test("E1 create a Life Area", async ({ page }) => {
 test("E1 the area is a pin on the map (desktop) and opens its detail", async ({ page }) => {
   await page.goto("/areas");
   await expect(page.getByRole("group", { name: t("map.label") })).toBeVisible();
-  await page.getByRole("button", { name: new RegExp(`^Ouvrir ${AREA}, niveau`) }).click();
+  await page.getByRole("button", { name: new RegExp(`Ouvrir ${AREA}, \\d+ %`) }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: t("map.view.list") }).click();
