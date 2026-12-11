@@ -60,7 +60,7 @@ describe("proxy", () => {
     for (const path of [
       "/api/health",
       "/_next/static/chunk.js",
-      "/models/avatar-tier-a.glb",
+      "/illustrations/scenes/classic/hub.webp",
       "/favicon.ico",
       "/x/file.png",
     ]) {

@@ -28,7 +28,7 @@ function toRows(ranks: SettingsDto["ranks"]): RankRow[] {
   return ranks.map((rank) => ({ tier: rank.tier, name: rank.name, minLevel: String(rank.minLevel) }));
 }
 
-/** Paramètres: theme, motion, 3D scene, avatar, ranks, read-only engine rules and account (screens.md section 12). */
+/** Paramètres: theme, motion, avatar, ranks, read-only engine rules and account (screens.md section 12). */
 export function SettingsView({
   settings, avatar, username, currentTier, rankName, logout,
 }: {
@@ -36,11 +36,10 @@ export function SettingsView({
 }) {
   const [theme, setTheme] = useState<Theme>(settings.theme);
   const [reducedMotion, setReducedMotion] = useState<Mode>(settings.reducedMotion);
-  const [sceneMode, setSceneMode] = useState<Mode>(settings.sceneMode);
   const [confirmUpgrade, setConfirmUpgrade] = useState(settings.confirmStatUpgrade);
 
   /** Applies at once (optimistic), saves, and goes back when the server refuses. */
-  async function save<K extends "theme" | "sceneMode" | "reducedMotion" | "confirmStatUpgrade">(
+  async function save<K extends "theme" | "reducedMotion" | "confirmStatUpgrade">(
     key: K,
     value: SettingsDto[K],
     apply: (value: SettingsDto[K]) => void,
@@ -76,7 +75,6 @@ export function SettingsView({
       <div className="settings">
         <nav className="settings__nav" aria-label={t("settings.sections")}>
           <a href="#appearance">{t("settings.appearance")}</a>
-          <a href="#scene">{t("settings.scene")}</a>
           <a href="#avatar">{t("settings.avatar")}</a>
           <a href="#ranks">{t("settings.ranks")}</a>
           <a href="#engine">{t("settings.engine")}</a>
@@ -111,20 +109,6 @@ export function SettingsView({
               <input type="checkbox" checked={confirmUpgrade} onChange={(e) => void save("confirmStatUpgrade", e.target.checked, setConfirmUpgrade, confirmUpgrade)} />
               <span>{t("settings.confirmUpgrade")}</span>
             </label>
-          </section>
-
-          <section className="settings__section" id="scene" aria-labelledby="scene-title">
-            <h2 id="scene-title">{t("settings.scene")}</h2>
-            <fieldset className="radio-list">
-              <legend className="sr-only">{t("settings.scene")}</legend>
-              {(["auto", "on", "off"] as const).map((value) => (
-                <label key={value} className="radio">
-                  <input type="radio" name="sceneMode" checked={sceneMode === value} onChange={() => void save("sceneMode", value, setSceneMode, sceneMode)} />
-                  <span>{t(`settings.scene.${value}` as Parameters<typeof t>[0])}</span>
-                </label>
-              ))}
-            </fieldset>
-            <p className="muted">{t("settings.scene.help")}</p>
           </section>
 
           <AvatarSection avatar={avatar} character={settings.avatarCharacter} tier={currentTier} rankName={rankName} />

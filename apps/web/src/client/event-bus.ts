@@ -1,7 +1,7 @@
 import type { DomainEvent } from "@gamified-life/engine";
 
 /**
- * Client-side bus for engine events. `runAction` publishes every batch of events here; the 3D scene
+ * Client-side bus for engine events. `runAction` publishes every batch of events here; the toasts
  * (M3), sounds and counters subscribe. Listeners must not throw; one that does is isolated.
  */
 export type EventListener = (events: readonly DomainEvent[]) => void;

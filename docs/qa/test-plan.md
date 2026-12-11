@@ -24,7 +24,7 @@ Rules for every level: deterministic (no real clock, no network, no shared state
 | A3 | Data persists after restart | Smoke | M1 | `down`/`up` on the same `./data`; add an e2e "create habit, restart, still there" at M2 |
 | A4 | Ticking a habit creates the transaction | Service + e2e | M2 | `services/habits.test.ts`; e2e E2 |
 | A5 | ... and updates EXP, Gold, streak, level | Engine unit + service + e2e | M2 | engine rewards/levels tests, `services/habits.test.ts`, `services/player.test.ts`; e2e E2 |
-| A6 | ... and the 3D scene reacts | e2e (+ manual) | M3 | e2e E8 (event bus -> scene/fallback); visual check by hand |
+| A6 | ... and the illustrated presentation updates | e2e (+ manual) | M3 | e2e E8; visual check by hand |
 | A7 | A Marketplace purchase debits Gold | Engine unit + service + e2e | M2 | `checkPurchase` tests; service test to add with the Marketplace; e2e E5 |
 | A8 | Engine unit tests green | Engine unit | M1 | 181 tests, 100 % coverage |
 | A9 | e2e tests green | e2e | M2/M3 | Scenarios of §4 |
@@ -76,20 +76,20 @@ Setup for all: fresh temporary `DATA_PATH`, production build on a free port, acc
 | E7 | Settings: change theme (Dark, Light, Fantasy, Cyberpunk) and reload, no flash of the wrong theme; rename a rank. |
 | E9 | Persistence: create data, `docker compose restart`, data and session behaviour as expected; `RESET_AUTH=true` keeps game data and forces `/setup`. (Smoke script, not Playwright.) |
 
-**M3 (3D)**
+**M3 (illustrations, replaces the 3D scene in 1.1.0)**
 
 | ID | Scenario |
 |---|---|
-| E8 | Scene reacts to events: tick a habit, the level-up / gold / streak effect starts (test hook or DOM marker exposed by the scene wrapper), and stops. |
-| E10 | **2D fallback without WebGL** (the e2e baseline, ADR D7): launch Chromium with WebGL disabled (`--disable-gpu --disable-webgl --disable-webgl2`, or `addInitScript` making `getContext('webgl2'|'webgl')` return `null`). The dashboard shows the 2D avatar card and one gauge per Life Area with the right level and EXP; no console error; habit tick updates the 2D view and shows the CSS/SVG effect. |
-| E11 | Setting "3D scene: on / off / auto": `off` shows the 2D view even with WebGL; `auto` falls back without WebGL; the choice survives a reload. |
-| E12 | Reduced motion: `reducedMotion: 'reduce'` with setting `auto` gives no animation; `on` / `off` override the browser. |
-| E13 | With WebGL (headless Chromium with SwiftShader): the canvas is present, loaded lazily (no Three.js request on `/login`), and no console error. |
-| E14 | 3D Marketplace: stalls are clickable, locked items greyed, keyboard access to the same list in 2D. |
-| E15 | Mobile 390 px: no horizontal scroll on the dashboard, scene and Marketplace; touch targets reachable. |
+| E8 | Illustrations: the dashboard hero band, the map, the merchant and the character sheet show the avatar and scene images of the current theme (`classic` for Dark/Light, `fantasy`, `cyberpunk`); switching theme swaps them without reload. |
+| E10 | Image failure: an illustration that fails to load leaves the layout and the text usable (no broken-image icon, content readable). |
+| E11 | Character choice: first run asks for one of the 4 characters; the choice persists after a reload and can be changed in Paramètres; the avatar follows the rank tier. |
+| E12 | Reduced motion: `reducedMotion: 'reduce'` with setting `auto` gives no illustration animation; `on` / `off` override the browser. |
+| E13 | Illustrations are decorative (`alt=""`, `aria-hidden`) and loaded lazily; no Three.js or WebGL request anywhere, no console error. |
+| E14 | Marketplace: items are listed and purchasable by keyboard, locked items greyed, merchant band does not hide the list. |
+| E15 | Mobile 390 px: no horizontal scroll on the dashboard, map and Marketplace; touch targets reachable. |
 | E16 | Accessibility smoke (axe) on dashboard, habits, Marketplace in Dark and Light. |
 
-Not in Playwright, kept manual: visual quality of the 3D scene, FPS cap on a real phone, comparison with `docs/design`.
+Not in Playwright, kept manual: visual quality of the illustrations, comparison with `docs/design`.
 
 ## 5. Release checklist (every milestone)
 
