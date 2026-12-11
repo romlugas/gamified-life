@@ -352,10 +352,9 @@ Batches, in this order:
 1. **Sana, Fantasy and Cyberpunk** (10 images). This batch's PR also commits the **30 WebP** files of `lena`, `idris` and `sana` (Fantasy and Cyberpunk).
 2. **Classic** for `lena`, `sana` and `idris` (15 images).
 3. **The 9 scenes** (`hub`, `map`, `merchant` × 3 universes; §6). The Designer then checks the map anchors (§6.1).
-
-**`mael` waits** for the board's answer on ROM-226 (does the request for Idris also apply to Maël?). His §3 and §8 lines are unchanged until then.
+4. **`mael`, Fantasy, Cyberpunk and Classic** (15 images, [ROM-236](/ROM/issues/ROM-236)), after the scenes. The board answered on ROM-226 that Maël keeps his appearance: his §3 and §8 lines are unchanged.
 
 For each batch:
 
 - The **Illustrator** generates the masters with the §8 prompts and the reference rules (`sana`: `fantasy/sana-a` first, style reference only, then the face reference for her 14 other images). Masters go to `GamifiedLife-art/masters/` (ADR D8), outside the repository.
-- The **Designer** checks every master against §1 and the reject list of §5, exports them with [`export.mjs`](tools/illustrations/export.mjs) (§9) and commits, in one PR to `develop`, the WebP files under `apps/web/public/illustrations/` and the final prompt of each image in `docs/design/illustration-prompts.md` (ADR D10). For the batch 1 PR, the prompts of the 20 trial masters come from the ROM-230 and ROM-231 hand-offs.
+- The **Designer** checks every master against §1 and the reject list of §5, exports them with [`export.mjs`](tools/illustrations/export.mjs) (§9) and commits, in one PR to `develop`, the WebP files under `apps/web/public/illustrations/` and the final prompt of each image in `docs/design/illustration-prompts.md` (ADR D10). For the batch 1 PR, the prompts of the 20 trial masters come from the ROM-229 (Fantasy `lena`), ROM-230 (Cyberpunk `lena`) and ROM-231 (`idris`) hand-offs.
