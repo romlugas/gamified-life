@@ -1,4 +1,6 @@
 /* App shell (screens.md section 0): sidebar >= 1024 px, bottom bar below. */
+html { scroll-padding-bottom: calc(var(--size-bottom-nav) + var(--space-4)); }
+@media (min-width: 1024px) { html { scroll-padding-bottom: 0; } }
 .shell { min-height: 100dvh; display: flex; }
 .shell__column { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .shell__main { flex: 1; min-width: 0; padding: var(--space-4); padding-bottom: calc(var(--size-bottom-nav) + var(--space-4) + env(safe-area-inset-bottom)); }

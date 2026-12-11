@@ -6,7 +6,7 @@
   position: relative; display: inline-block; flex: none; height: var(--avatar-h); aspect-ratio: 2 / 3;
   border-radius: var(--shape-radius-md); background: var(--color-surface-sunken); overflow: visible;
 }
-.avatar-figure[data-size="hero"] { --avatar-h: 240px; }
+.avatar-figure[data-size="hero"] { --avatar-h: 170px; }
 .avatar-figure[data-size="choice"] { --avatar-h: 200px; }
 .avatar-figure[data-size="sheet"] { --avatar-h: 300px; }
 .avatar-figure[data-size="road"] { --avatar-h: 120px; }
@@ -151,15 +151,18 @@ a.link-button { display: inline-flex; align-items: center; }
 .area-pin__spark { position: absolute; top: -4px; right: -4px; color: var(--color-gold); filter: drop-shadow(0 0 2px rgb(0 0 0 / 0.6)); }
 .area-pin__label {
   position: absolute; top: 100%; left: 50%; transform: translateX(-50%); max-width: 180px; padding: 2px var(--space-2); background: var(--color-surface); color: var(--color-text); border: var(--shape-border-width) solid var(--color-border);
-  border-radius: var(--shape-radius-sm); font-size: var(--font-size-sm); line-height: var(--line-height-sm); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  border-radius: var(--shape-radius-sm); font-size: var(--font-size-sm); line-height: var(--line-height-sm); font-weight: 600; white-space: normal; overflow-wrap: break-word; overflow: hidden; text-align: center;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; width: max-content;
 }
 /* Near an edge the label grows inwards instead of being centred under the pin (anchors 4 and 7). */
 .area-pin[data-align="start"] .area-pin__label { left: 0; transform: none; }
 .area-pin[data-align="end"] .area-pin__label { left: auto; right: 0; transform: none; }
 .area-pin__pop {
-  position: absolute; top: calc(100% + 28px); left: 50%; transform: translateX(-50%); z-index: 2; display: none; padding: var(--space-1) var(--space-2); white-space: nowrap;
+  position: absolute; top: calc(100% + 28px); left: 50%; transform: translateX(-50%); z-index: 2; display: none; padding: var(--space-1) var(--space-2); width: max-content; max-width: 260px; white-space: normal; text-align: start;
   background: var(--color-surface); color: var(--color-text); border: var(--shape-border-width) solid var(--color-border); border-radius: var(--shape-radius-sm); font-size: var(--font-size-sm);
 }
+.area-pin[data-valign="up"] .area-pin__pop { top: auto; bottom: calc(100% + 4px); }
+.area-pin__pop-name { display: block; overflow-wrap: anywhere; }
 .area-pin[data-align="start"] .area-pin__pop { left: 0; transform: none; }
 .area-pin[data-align="end"] .area-pin__pop { left: auto; right: 0; transform: none; }
 .area-pin:hover .area-pin__pop, .area-pin:focus-visible .area-pin__pop { display: block; }
@@ -180,11 +183,14 @@ a.link-button { display: inline-flex; align-items: center; }
 
 /* ---- Dashboard hero band (rpg-screens.md section 2) */
 .hero { position: relative; display: grid; }
-.hero__stage { position: relative; height: 280px; display: grid; place-items: end center; padding-bottom: var(--space-4); border-radius: var(--shape-radius-lg); overflow: hidden; }
+.hero__stage { position: relative; height: 200px; display: grid; place-items: end center; padding-bottom: var(--space-4); border-radius: var(--shape-radius-lg); overflow: hidden; }
 .hero__stage .scene-band { position: absolute; inset: 0; height: 100%; border-radius: 0; }
 .hero__avatar { position: relative; display: inline-flex; border-radius: var(--shape-radius-md); }
 .hero__avatar:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
 .hero__card { position: relative; margin: calc(-1 * var(--space-6)) var(--space-3) 0; background: color-mix(in srgb, var(--color-surface) 92%, transparent); }
+@media (min-width: 640px) {
+  .hero__stage { height: 280px; }
+}
 @media (min-width: 1024px) {
   .hero__stage { height: 420px; place-items: end start; padding-left: 30%; padding-bottom: var(--space-6); }
   .hero__card { position: absolute; top: var(--space-4); right: var(--space-4); width: 400px; margin: 0; }

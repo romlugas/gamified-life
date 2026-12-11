@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { Check, Coins, Diamond, Flame, Shield } from "lucide-react";
-import { useMemo, type CSSProperties } from "react";
+import { useMemo, useState, type CSSProperties } from "react";
 import { t } from "@/i18n/fr";
-import { formatDate, formatNumber } from "@/lib/format";
+import { formatDate, formatNumber, shortenMiddle } from "@/lib/format";
 import { dayToDate, sortHabits } from "@/lib/game-ui";
 import type { HabitDto } from "@/server/services/habits";
 import type { DashboardDto } from "@/server/services/player";
@@ -112,7 +112,7 @@ export function DashboardView({ dashboard, habits, character, ranks }: { dashboa
                   <li key={area.id} className="area-tile" style={{ "--bar-color": area.barColor } as CSSProperties}>
                     <p className="area-tile__head">
                       <span className="area-card__icon"><AreaIcon name={area.icon} size={18} /></span>
-                      <span className="area-card__name" title={area.name}>{area.name}</span>
+                      <AreaTileName name={area.name} />
                       <span className="area-card__level">{t("area.levelShort", { level: area.level })}</span>
                     </p>
                     <Bar progress={area.progress} color={area.barColor} label={t("area.barLabel", { name: area.name, level: area.level, percent: Math.floor(area.progress * 100) })} />
@@ -153,5 +153,37 @@ export function DashboardView({ dashboard, habits, character, ranks }: { dashboa
         </>
       )}
     </section>
+  );
+}
+
+/** Shortened names become a keyboard-reachable disclosure that reveals the full name in place. */
+/** Aligns the tile with the start of the horizontally scrolling strip (mobile); "nearest" is snapped back by scroll-snap proximity. */
+function reveal(el: HTMLElement) {
+  el.closest(".area-tile")?.scrollIntoView({ block: "nearest", inline: "start" });
+}
+
+function AreaTileName({ name }: { name: string }) {
+  const [open, setOpen] = useState(false);
+  const short = shortenMiddle(name.trim(), 28);
+  if (short === name.trim()) return <span className="area-card__name">{name}</span>;
+  return (
+    <button
+      type="button"
+      className="area-card__name area-card__name--toggle"
+      aria-expanded={open}
+      aria-label={`${short}. ${name}`}
+      title={name}
+      data-open={open}
+      onFocus={(e) => reveal(e.currentTarget)}
+      onClick={(e) => {
+        const el = e.currentTarget;
+        setOpen((v) => !v);
+        requestAnimationFrame(() => reveal(el));
+      }}
+      onKeyDown={(e) => { if (e.key === "Escape") setOpen(false); }}
+      onBlur={() => setOpen(false)}
+    >
+      {open ? name : short}
+    </button>
   );
 }

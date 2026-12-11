@@ -52,11 +52,16 @@
 .area-tile { flex: 0 0 220px; scroll-snap-align: start; display: grid; gap: var(--space-2); padding: var(--space-3); align-content: start; }
 .area-tile p { margin: 0; }
 .area-tile__head { display: flex; align-items: center; gap: var(--space-2); }
-/* Names wrap on word boundaries (2 lines max) then end with an ellipsis; never split inside a word. */
+/* Names wrap on word boundaries (3 lines max) then end with an ellipsis; never split inside a word. */
 .area-tile .area-card__name {
   overflow: hidden; overflow-wrap: normal; word-break: normal; hyphens: none;
-  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3;
 }
+.area-tile .area-card__name--toggle {
+  padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 600; text-align: left; cursor: pointer;
+  min-height: var(--size-touch-target); align-self: stretch; align-content: center;
+}
+.area-tile .area-card__name--toggle[data-open="true"] { display: block; overflow: visible; overflow-wrap: anywhere; }
 
 /* Life Areas */
 .area-grid { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; grid-template-columns: 1fr; }
