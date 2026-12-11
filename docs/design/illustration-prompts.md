@@ -511,3 +511,274 @@ Character: a woman in her late thirties, East Asian, light tan skin, straight bl
 Rank tier e of 5, legendary equipment: full high-end exo-suit with glowing circuit lines and smooth armour plates, a long flowing coat of light-reactive fabric, a faint holographic ring of light particles at chest height staying close to the body, the small drone companion right next to the shoulder, confident stance.
 Use the reference image only for the face, hair and painting style; ignore its clothes, gear, accessories and background.
 ```
+
+## Classic
+
+Used by the `light` and `dark` themes (Clair and Sombre). The E stage prompts ran twice for each character; the retained attempt is the one exported.
+
+### Léna (classic)
+
+Production batch 2 (ROM-234). Single reference for every stage: the ROM-227 trial image (`fantasy/lena-a`), for the face, hair and painting style.
+
+#### `classic/lena-a`
+
+Source: ROM-234.
+
+```text
+Original character illustration for a role-playing game, single character.
+Painted digital illustration with a hand-made look: soft gouache and watercolour brushwork, fine texture on cloth and leather, light paper grain, muted natural colours, gentle diffuse key light from the upper left, warm fill, no hard shadows.
+Realistic adult proportions (about 7.5 heads tall), natural face with personality, relaxed confident standing pose, body turned very slightly, weight on both feet, arms close to the body.
+Full body from the top of the head to the soles of the boots, centred, small empty margin all around; nothing above the head except hair, hood or circlet; weapons and tools worn or held low, never raised, never pointed at the viewer.
+Transparent background: no scenery, no ground, no cast shadow, no frame, no vignette.
+Forbidden: any text, letters, numbers, writing-like runes, logos, brand marks, watermarks, signatures, user-interface elements. Not a character from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
+Universe: today's world, timeless everyday hero. Neutral natural palette (denim, stone grey, warm beige, cream) with a few small indigo-violet accents (#5B47E0). Soft morning daylight, neutral white balance, mid-key values so the figure reads on both light and dark backgrounds.
+Character: a woman in her late twenties, fair skin with many freckles, copper-red wavy hair in a long loose braid over her left shoulder with a few loose strands, green-brown eyes, slim build, medium height, warm half-smile. Her main garment is moss green.
+Rank tier a of 5, modest beginner equipment: Plain, slightly worn everyday clothes: a simple sweater or T-shirt, worn jeans, canvas sneakers, a small canvas tote bag.
+Use the reference image only for the face, hair and painting style; ignore its clothes, gear, accessories and background.
+```
+
+#### `classic/lena-b`
+
+Source: ROM-234.
+
+```text
+Original character illustration for a role-playing game, single character.
+Painted digital illustration with a hand-made look: soft gouache and watercolour brushwork, fine texture on cloth and leather, light paper grain, muted natural colours, gentle diffuse key light from the upper left, warm fill, no hard shadows.
+Realistic adult proportions (about 7.5 heads tall), natural face with personality, relaxed confident standing pose, body turned very slightly, weight on both feet, arms close to the body.
+Full body from the top of the head to the soles of the boots, centred, small empty margin all around; nothing above the head except hair, hood or circlet; weapons and tools worn or held low, never raised, never pointed at the viewer.
+Transparent background: no scenery, no ground, no cast shadow, no frame, no vignette.
+Forbidden: any text, letters, numbers, writing-like runes, logos, brand marks, watermarks, signatures, user-interface elements. Not a character from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
+Universe: today's world, timeless everyday hero. Neutral natural palette (denim, stone grey, warm beige, cream) with a few small indigo-violet accents (#5B47E0). Soft morning daylight, neutral white balance, mid-key values so the figure reads on both light and dark backgrounds.
+Character: a woman in her late twenties, fair skin with many freckles, copper-red wavy hair in a long loose braid over her left shoulder with a few loose strands, green-brown eyes, slim build, medium height, warm half-smile. Her main garment is moss green.
+Rank tier b of 5, simple adventurer equipment: Practical active outfit: light hooded rain jacket, sturdy trousers, trail shoes, small daypack, a water bottle on the strap.
+Use the reference image only for the face, hair and painting style; ignore its clothes, gear, accessories and background.
+```
+
+#### `classic/lena-c`
+
+Source: ROM-234.
+
+```text
+Original character illustration for a role-playing game, single character.
+Painted digital illustration with a hand-made look: soft gouache and watercolour brushwork, fine texture on cloth and leather, light paper grain, muted natural colours, gentle diffuse key light from the upper left, warm fill, no hard shadows.
+Realistic adult proportions (about 7.5 heads tall), natural face with personality, relaxed confident standing pose, body turned very slightly, weight on both feet, arms close to the body.
+Full body from the top of the head to the soles of the boots, centred, small empty margin all around; nothing above the head except hair, hood or circlet; weapons and tools worn or held low, never raised, never pointed at the viewer.
+Transparent background: no scenery, no ground, no cast shadow, no frame, no vignette.
+Forbidden: any text, letters, numbers, writing-like runes, logos, brand marks, watermarks, signatures, user-interface elements. Not a character from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
+Universe: today's world, timeless everyday hero. Neutral natural palette (denim, stone grey, warm beige, cream) with a few small indigo-violet accents (#5B47E0). Soft morning daylight, neutral white balance, mid-key values so the figure reads on both light and dark backgrounds.
+Character: a woman in her late twenties, fair skin with many freckles, copper-red wavy hair in a long loose braid over her left shoulder with a few loose strands, green-brown eyes, slim build, medium height, warm half-smile. Her main garment is moss green.
+Rank tier c of 5, seasoned equipment: Capable traveller: waxed cotton field jacket with many pockets, leather shoulder satchel, good leather boots, a wristwatch, a rolled map in hand (no visible writing).
+Use the reference image only for the face, hair and painting style; ignore its clothes, gear, accessories and background.
+```
+
+#### `classic/lena-d`
+
+Source: ROM-234.
+
+```text
+Original character illustration for a role-playing game, single character.
+Painted digital illustration with a hand-made look: soft gouache and watercolour brushwork, fine texture on cloth and leather, light paper grain, muted natural colours, gentle diffuse key light from the upper left, warm fill, no hard shadows.
+Realistic adult proportions (about 7.5 heads tall), natural face with personality, relaxed confident standing pose, body turned very slightly, weight on both feet, arms close to the body.
+Full body from the top of the head to the soles of the boots, centred, small empty margin all around; nothing above the head except hair, hood or circlet; weapons and tools worn or held low, never raised, never pointed at the viewer.
+Transparent background: no scenery, no ground, no cast shadow, no frame, no vignette.
+Forbidden: any text, letters, numbers, writing-like runes, logos, brand marks, watermarks, signatures, user-interface elements. Not a character from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
+Universe: today's world, timeless everyday hero. Neutral natural palette (denim, stone grey, warm beige, cream) with a few small indigo-violet accents (#5B47E0). Soft morning daylight, neutral white balance, mid-key values so the figure reads on both light and dark backgrounds.
+Character: a woman in her late twenties, fair skin with many freckles, copper-red wavy hair in a long loose braid over her left shoulder with a few loose strands, green-brown eyes, slim build, medium height, warm half-smile. Her main garment is moss green.
+Rank tier d of 5, accomplished and well-equipped: Accomplished: tailored long wool coat over smart layers, scarf, leather gloves, polished boots, leather messenger bag with brass fittings.
+Use the reference image only for the face, hair and painting style; ignore its clothes, gear, accessories and background.
+```
+
+#### `classic/lena-e`
+
+Source: ROM-234.
+
+```text
+Original character illustration for a role-playing game, single character.
+Painted digital illustration with a hand-made look: soft gouache and watercolour brushwork, fine texture on cloth and leather, light paper grain, muted natural colours, gentle diffuse key light from the upper left, warm fill, no hard shadows.
+Realistic adult proportions (about 7.5 heads tall), natural face with personality, relaxed confident standing pose, body turned very slightly, weight on both feet, arms close to the body.
+Full body from the top of the head to the soles of the boots, centred, small empty margin all around; nothing above the head except hair, hood or circlet; weapons and tools worn or held low, never raised, never pointed at the viewer.
+Transparent background: no scenery, no ground, no cast shadow, no frame, no vignette.
+Forbidden: any text, letters, numbers, writing-like runes, logos, brand marks, watermarks, signatures, user-interface elements. Not a character from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
+Universe: today's world, timeless everyday hero. Neutral natural palette (denim, stone grey, warm beige, cream) with a few small indigo-violet accents (#5B47E0). Soft morning daylight, neutral white balance, mid-key values so the figure reads on both light and dark backgrounds.
+Character: a woman in her late twenties, fair skin with many freckles, copper-red wavy hair in a long loose braid over her left shoulder with a few loose strands, green-brown eyes, slim build, medium height, warm half-smile. Her main garment is moss green.
+Rank tier e of 5, legendary equipment: Legendary: elegant long coat in fine fabric with subtle gold embroidery along the hems, polished brass and gold details, a soft warm rim light around the figure.
+Use the reference image only for the face, hair and painting style; ignore its clothes, gear, accessories and background.
+```
+
+### Idris (classic)
+
+Production batch 2 (ROM-234). Single reference for every stage: the `fantasy/idris-a` master, for the face, hair and painting style.
+
+#### `classic/idris-a`
+
+Source: ROM-234. Regenerated at the board's request: the first render had a tote bag on a shoulder strap; the board wants no bag and no strap at this stage.
+
+```text
+Original character illustration for a role-playing game, single character.
+Painted digital illustration with a hand-made look: soft gouache and watercolour brushwork, fine texture on cloth and leather, light paper grain, muted natural colours, gentle diffuse key light from the upper left, warm fill, no hard shadows.
+Realistic adult proportions (about 7.5 heads tall), natural face with personality, relaxed confident standing pose, body turned very slightly, weight on both feet, arms close to the body.
+Full body from the top of the head to the soles of the boots, centred, small empty margin all around; nothing above the head except hair, hood or circlet; weapons and tools worn or held low, never raised, never pointed at the viewer.
+Transparent background: no scenery, no ground, no cast shadow, no frame, no vignette.
+Forbidden: any text, letters, numbers, writing-like runes, logos, brand marks, watermarks, signatures, user-interface elements. Not a character from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
+Universe: today's world, timeless everyday hero. Neutral natural palette (denim, stone grey, warm beige, cream) with a few small indigo-violet accents (#5B47E0). Soft morning daylight, neutral white balance, mid-key values so the figure reads on both light and dark backgrounds.
+Character: a man in his early forties, white, fair skin with a light tan, completely bald with a smooth shaved head, a long full dark-brown beard reaching the middle of the chest with a few grey strands, thick dark eyebrows, broad shoulders, sturdy build, kind eyes, calm friendly expression. His head is always uncovered: hood down, no helmet. His main garment is ochre.
+Rank tier a of 5, modest beginner equipment: Plain, slightly worn everyday clothes: a simple ochre sweater, worn jeans, canvas sneakers. No bag and no shoulder strap of any kind: no tote bag, no satchel, no backpack, no crossbody strap; both shoulders and hands are free.
+Use the reference image only for the face, hair and painting style; ignore its clothes, gear, accessories and background.
+```
+
+#### `classic/idris-b`
+
+Source: ROM-234.
+
+```text
+Original character illustration for a role-playing game, single character.
+Painted digital illustration with a hand-made look: soft gouache and watercolour brushwork, fine texture on cloth and leather, light paper grain, muted natural colours, gentle diffuse key light from the upper left, warm fill, no hard shadows.
+Realistic adult proportions (about 7.5 heads tall), natural face with personality, relaxed confident standing pose, body turned very slightly, weight on both feet, arms close to the body.
+Full body from the top of the head to the soles of the boots, centred, small empty margin all around; nothing above the head except hair, hood or circlet; weapons and tools worn or held low, never raised, never pointed at the viewer.
+Transparent background: no scenery, no ground, no cast shadow, no frame, no vignette.
+Forbidden: any text, letters, numbers, writing-like runes, logos, brand marks, watermarks, signatures, user-interface elements. Not a character from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
+Universe: today's world, timeless everyday hero. Neutral natural palette (denim, stone grey, warm beige, cream) with a few small indigo-violet accents (#5B47E0). Soft morning daylight, neutral white balance, mid-key values so the figure reads on both light and dark backgrounds.
+Character: a man in his early forties, white, fair skin with a light tan, completely bald with a smooth shaved head, a long full dark-brown beard reaching the middle of the chest with a few grey strands, thick dark eyebrows, broad shoulders, sturdy build, kind eyes, calm friendly expression. His head is always uncovered: hood down, no helmet. His main garment is ochre.
+Rank tier b of 5, simple adventurer equipment: Practical active outfit: light hooded rain jacket, sturdy trousers, trail shoes, small daypack, a water bottle on the strap.
+Use the reference image only for the face, hair and painting style; ignore its clothes, gear, accessories and background.
+```
+
+#### `classic/idris-c`
+
+Source: ROM-234.
+
+```text
+Original character illustration for a role-playing game, single character.
+Painted digital illustration with a hand-made look: soft gouache and watercolour brushwork, fine texture on cloth and leather, light paper grain, muted natural colours, gentle diffuse key light from the upper left, warm fill, no hard shadows.
+Realistic adult proportions (about 7.5 heads tall), natural face with personality, relaxed confident standing pose, body turned very slightly, weight on both feet, arms close to the body.
+Full body from the top of the head to the soles of the boots, centred, small empty margin all around; nothing above the head except hair, hood or circlet; weapons and tools worn or held low, never raised, never pointed at the viewer.
+Transparent background: no scenery, no ground, no cast shadow, no frame, no vignette.
+Forbidden: any text, letters, numbers, writing-like runes, logos, brand marks, watermarks, signatures, user-interface elements. Not a character from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
+Universe: today's world, timeless everyday hero. Neutral natural palette (denim, stone grey, warm beige, cream) with a few small indigo-violet accents (#5B47E0). Soft morning daylight, neutral white balance, mid-key values so the figure reads on both light and dark backgrounds.
+Character: a man in his early forties, white, fair skin with a light tan, completely bald with a smooth shaved head, a long full dark-brown beard reaching the middle of the chest with a few grey strands, thick dark eyebrows, broad shoulders, sturdy build, kind eyes, calm friendly expression. His head is always uncovered: hood down, no helmet. His main garment is ochre.
+Rank tier c of 5, seasoned equipment: Capable traveller: waxed cotton field jacket with many pockets, leather shoulder satchel, good leather boots, a wristwatch, a rolled map in hand (no visible writing).
+Use the reference image only for the face, hair and painting style; ignore its clothes, gear, accessories and background.
+```
+
+#### `classic/idris-d`
+
+Source: ROM-234.
+
+```text
+Original character illustration for a role-playing game, single character.
+Painted digital illustration with a hand-made look: soft gouache and watercolour brushwork, fine texture on cloth and leather, light paper grain, muted natural colours, gentle diffuse key light from the upper left, warm fill, no hard shadows.
+Realistic adult proportions (about 7.5 heads tall), natural face with personality, relaxed confident standing pose, body turned very slightly, weight on both feet, arms close to the body.
+Full body from the top of the head to the soles of the boots, centred, small empty margin all around; nothing above the head except hair, hood or circlet; weapons and tools worn or held low, never raised, never pointed at the viewer.
+Transparent background: no scenery, no ground, no cast shadow, no frame, no vignette.
+Forbidden: any text, letters, numbers, writing-like runes, logos, brand marks, watermarks, signatures, user-interface elements. Not a character from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
+Universe: today's world, timeless everyday hero. Neutral natural palette (denim, stone grey, warm beige, cream) with a few small indigo-violet accents (#5B47E0). Soft morning daylight, neutral white balance, mid-key values so the figure reads on both light and dark backgrounds.
+Character: a man in his early forties, white, fair skin with a light tan, completely bald with a smooth shaved head, a long full dark-brown beard reaching the middle of the chest with a few grey strands, thick dark eyebrows, broad shoulders, sturdy build, kind eyes, calm friendly expression. His head is always uncovered: hood down, no helmet. His main garment is ochre.
+Rank tier d of 5, accomplished and well-equipped: Accomplished: tailored long wool coat over smart layers, scarf, leather gloves, polished boots, leather messenger bag with brass fittings.
+Use the reference image only for the face, hair and painting style; ignore its clothes, gear, accessories and background.
+```
+
+#### `classic/idris-e`
+
+Source: ROM-234.
+
+```text
+Original character illustration for a role-playing game, single character.
+Painted digital illustration with a hand-made look: soft gouache and watercolour brushwork, fine texture on cloth and leather, light paper grain, muted natural colours, gentle diffuse key light from the upper left, warm fill, no hard shadows.
+Realistic adult proportions (about 7.5 heads tall), natural face with personality, relaxed confident standing pose, body turned very slightly, weight on both feet, arms close to the body.
+Full body from the top of the head to the soles of the boots, centred, small empty margin all around; nothing above the head except hair, hood or circlet; weapons and tools worn or held low, never raised, never pointed at the viewer.
+Transparent background: no scenery, no ground, no cast shadow, no frame, no vignette.
+Forbidden: any text, letters, numbers, writing-like runes, logos, brand marks, watermarks, signatures, user-interface elements. Not a character from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
+Universe: today's world, timeless everyday hero. Neutral natural palette (denim, stone grey, warm beige, cream) with a few small indigo-violet accents (#5B47E0). Soft morning daylight, neutral white balance, mid-key values so the figure reads on both light and dark backgrounds.
+Character: a man in his early forties, white, fair skin with a light tan, completely bald with a smooth shaved head, a long full dark-brown beard reaching the middle of the chest with a few grey strands, thick dark eyebrows, broad shoulders, sturdy build, kind eyes, calm friendly expression. His head is always uncovered: hood down, no helmet. His main garment is ochre.
+Rank tier e of 5, legendary equipment: Legendary: elegant long coat in fine fabric with subtle gold embroidery along the hems, polished brass and gold details, a soft warm rim light around the figure.
+Use the reference image only for the face, hair and painting style; ignore its clothes, gear, accessories and background.
+```
+
+### Sana (classic)
+
+Production batch 2 (ROM-234). Single reference for every stage: the `fantasy/sana-a` master, for the face, hair and painting style.
+
+#### `classic/sana-a`
+
+Source: ROM-234.
+
+```text
+Original character illustration for a role-playing game, single character.
+Painted digital illustration with a hand-made look: soft gouache and watercolour brushwork, fine texture on cloth and leather, light paper grain, muted natural colours, gentle diffuse key light from the upper left, warm fill, no hard shadows.
+Realistic adult proportions (about 7.5 heads tall), natural face with personality, relaxed confident standing pose, body turned very slightly, weight on both feet, arms close to the body.
+Full body from the top of the head to the soles of the boots, centred, small empty margin all around; nothing above the head except hair, hood or circlet; weapons and tools worn or held low, never raised, never pointed at the viewer.
+Transparent background: no scenery, no ground, no cast shadow, no frame, no vignette.
+Forbidden: any text, letters, numbers, writing-like runes, logos, brand marks, watermarks, signatures, user-interface elements. Not a character from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
+Universe: today's world, timeless everyday hero. Neutral natural palette (denim, stone grey, warm beige, cream) with a few small indigo-violet accents (#5B47E0). Soft morning daylight, neutral white balance, mid-key values so the figure reads on both light and dark backgrounds.
+Character: a woman in her late thirties, East Asian, light tan skin, straight black shoulder-length hair with a blunt fringe, dark brown eyes, a small mole under her right eye, tall and athletic, composed focused look with a slight smile. Her main garment is deep teal.
+Rank tier a of 5, modest beginner equipment: Plain, slightly worn everyday clothes: a simple sweater or T-shirt, worn jeans, canvas sneakers, a small canvas tote bag.
+Use the reference image only for the face, hair and painting style; ignore its clothes, gear, accessories and background.
+```
+
+#### `classic/sana-b`
+
+Source: ROM-234.
+
+```text
+Original character illustration for a role-playing game, single character.
+Painted digital illustration with a hand-made look: soft gouache and watercolour brushwork, fine texture on cloth and leather, light paper grain, muted natural colours, gentle diffuse key light from the upper left, warm fill, no hard shadows.
+Realistic adult proportions (about 7.5 heads tall), natural face with personality, relaxed confident standing pose, body turned very slightly, weight on both feet, arms close to the body.
+Full body from the top of the head to the soles of the boots, centred, small empty margin all around; nothing above the head except hair, hood or circlet; weapons and tools worn or held low, never raised, never pointed at the viewer.
+Transparent background: no scenery, no ground, no cast shadow, no frame, no vignette.
+Forbidden: any text, letters, numbers, writing-like runes, logos, brand marks, watermarks, signatures, user-interface elements. Not a character from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
+Universe: today's world, timeless everyday hero. Neutral natural palette (denim, stone grey, warm beige, cream) with a few small indigo-violet accents (#5B47E0). Soft morning daylight, neutral white balance, mid-key values so the figure reads on both light and dark backgrounds.
+Character: a woman in her late thirties, East Asian, light tan skin, straight black shoulder-length hair with a blunt fringe, dark brown eyes, a small mole under her right eye, tall and athletic, composed focused look with a slight smile. Her main garment is deep teal.
+Rank tier b of 5, simple adventurer equipment: Practical active outfit: light hooded rain jacket, sturdy trousers, trail shoes, small daypack, a water bottle on the strap.
+Use the reference image only for the face, hair and painting style; ignore its clothes, gear, accessories and background.
+```
+
+#### `classic/sana-c`
+
+Source: ROM-234.
+
+```text
+Original character illustration for a role-playing game, single character.
+Painted digital illustration with a hand-made look: soft gouache and watercolour brushwork, fine texture on cloth and leather, light paper grain, muted natural colours, gentle diffuse key light from the upper left, warm fill, no hard shadows.
+Realistic adult proportions (about 7.5 heads tall), natural face with personality, relaxed confident standing pose, body turned very slightly, weight on both feet, arms close to the body.
+Full body from the top of the head to the soles of the boots, centred, small empty margin all around; nothing above the head except hair, hood or circlet; weapons and tools worn or held low, never raised, never pointed at the viewer.
+Transparent background: no scenery, no ground, no cast shadow, no frame, no vignette.
+Forbidden: any text, letters, numbers, writing-like runes, logos, brand marks, watermarks, signatures, user-interface elements. Not a character from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
+Universe: today's world, timeless everyday hero. Neutral natural palette (denim, stone grey, warm beige, cream) with a few small indigo-violet accents (#5B47E0). Soft morning daylight, neutral white balance, mid-key values so the figure reads on both light and dark backgrounds.
+Character: a woman in her late thirties, East Asian, light tan skin, straight black shoulder-length hair with a blunt fringe, dark brown eyes, a small mole under her right eye, tall and athletic, composed focused look with a slight smile. Her main garment is deep teal.
+Rank tier c of 5, seasoned equipment: Capable traveller: waxed cotton field jacket with many pockets, leather shoulder satchel, good leather boots, a wristwatch, a rolled map in hand (no visible writing).
+Use the reference image only for the face, hair and painting style; ignore its clothes, gear, accessories and background.
+```
+
+#### `classic/sana-d`
+
+Source: ROM-234.
+
+```text
+Original character illustration for a role-playing game, single character.
+Painted digital illustration with a hand-made look: soft gouache and watercolour brushwork, fine texture on cloth and leather, light paper grain, muted natural colours, gentle diffuse key light from the upper left, warm fill, no hard shadows.
+Realistic adult proportions (about 7.5 heads tall), natural face with personality, relaxed confident standing pose, body turned very slightly, weight on both feet, arms close to the body.
+Full body from the top of the head to the soles of the boots, centred, small empty margin all around; nothing above the head except hair, hood or circlet; weapons and tools worn or held low, never raised, never pointed at the viewer.
+Transparent background: no scenery, no ground, no cast shadow, no frame, no vignette.
+Forbidden: any text, letters, numbers, writing-like runes, logos, brand marks, watermarks, signatures, user-interface elements. Not a character from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
+Universe: today's world, timeless everyday hero. Neutral natural palette (denim, stone grey, warm beige, cream) with a few small indigo-violet accents (#5B47E0). Soft morning daylight, neutral white balance, mid-key values so the figure reads on both light and dark backgrounds.
+Character: a woman in her late thirties, East Asian, light tan skin, straight black shoulder-length hair with a blunt fringe, dark brown eyes, a small mole under her right eye, tall and athletic, composed focused look with a slight smile. Her main garment is deep teal.
+Rank tier d of 5, accomplished and well-equipped: Accomplished: tailored long wool coat over smart layers, scarf, leather gloves, polished boots, leather messenger bag with brass fittings.
+Use the reference image only for the face, hair and painting style; ignore its clothes, gear, accessories and background.
+```
+
+#### `classic/sana-e`
+
+Source: ROM-234.
+
+```text
+Original character illustration for a role-playing game, single character.
+Painted digital illustration with a hand-made look: soft gouache and watercolour brushwork, fine texture on cloth and leather, light paper grain, muted natural colours, gentle diffuse key light from the upper left, warm fill, no hard shadows.
+Realistic adult proportions (about 7.5 heads tall), natural face with personality, relaxed confident standing pose, body turned very slightly, weight on both feet, arms close to the body.
+Full body from the top of the head to the soles of the boots, centred, small empty margin all around; nothing above the head except hair, hood or circlet; weapons and tools worn or held low, never raised, never pointed at the viewer.
+Transparent background: no scenery, no ground, no cast shadow, no frame, no vignette.
+Forbidden: any text, letters, numbers, writing-like runes, logos, brand marks, watermarks, signatures, user-interface elements. Not a character from any existing game, film, comic, anime or book, and not in the style of any named artist or studio.
+Universe: today's world, timeless everyday hero. Neutral natural palette (denim, stone grey, warm beige, cream) with a few small indigo-violet accents (#5B47E0). Soft morning daylight, neutral white balance, mid-key values so the figure reads on both light and dark backgrounds.
+Character: a woman in her late thirties, East Asian, light tan skin, straight black shoulder-length hair with a blunt fringe, dark brown eyes, a small mole under her right eye, tall and athletic, composed focused look with a slight smile. Her main garment is deep teal.
+Rank tier e of 5, legendary equipment: Legendary: elegant long coat in fine fabric with subtle gold embroidery along the hems, polished brass and gold details, a soft warm rim light around the figure.
+Use the reference image only for the face, hair and painting style; ignore its clothes, gear, accessories and background.
+```
