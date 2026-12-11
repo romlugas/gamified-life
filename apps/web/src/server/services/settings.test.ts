@@ -4,7 +4,13 @@ import { DEFAULT_RANKS } from "../seed";
 import { createTestDatabase, type TestDatabase } from "../test-db";
 import { loadEngineConfig, mergeEngineConfig } from "./config";
 import { getDashboard } from "./player";
-import { getSettings, resetRanks, updateRanks, updateSettings } from "./settings";
+import {
+  getAvatarCharacter,
+  getSettings,
+  resetRanks,
+  updateRanks,
+  updateSettings,
+} from "./settings";
 import { completeTask, createTask } from "./tasks";
 import { ctxAt, errorOf, expectCode, resetGame } from "./testing";
 
@@ -86,6 +92,65 @@ describe("getSettings / updateSettings", () => {
     expect(
       (await t.db.setting.findUniqueOrThrow({ where: { key: "confirmStatUpgrade" } })).value,
     ).toBe(true);
+  });
+});
+
+describe("avatar.character", () => {
+  it("is null while nothing is chosen", async () => {
+    expect(await getAvatarCharacter(t.db)).toBeNull();
+    expect((await getSettings(ctx())).avatarCharacter).toBeNull();
+  });
+
+  it("stores a valid id under the avatar.character key and reads it back", async () => {
+    for (const id of ["lena", "sana", "idris", "mael"] as const) {
+      expect((await updateSettings(ctx(), { avatarCharacter: id })).data.avatarCharacter).toBe(id);
+      expect(await getAvatarCharacter(t.db)).toBe(id);
+      expect((await getSettings(ctx())).avatarCharacter).toBe(id);
+      const row = await t.db.setting.findUniqueOrThrow({ where: { key: "avatar.character" } });
+      expect(row.value).toBe(id);
+    }
+    // The input field name is not written as a key of its own.
+    expect(await t.db.setting.findUnique({ where: { key: "avatarCharacter" } })).toBeNull();
+  });
+
+  it("refuses an unknown id and writes nothing", async () => {
+    await updateSettings(ctx(), { avatarCharacter: "sana" });
+    for (const bad of ["zed", "", "LENA", 3, null]) {
+      await expectCode(updateSettings(ctx(), { avatarCharacter: bad as never }), "VALIDATION");
+    }
+    await expectCode(
+      updateSettings(ctx(), { theme: "light", avatarCharacter: "zed" as never }),
+      "VALIDATION",
+    );
+    expect(await getAvatarCharacter(t.db)).toBe("sana");
+    expect((await getSettings(ctx())).theme).toBe("dark");
+  });
+
+  it("reads an unknown stored value as null, without throwing", async () => {
+    for (const value of ["hacked", 42, true, ["lena"], { id: "lena" }]) {
+      await t.db.setting.upsert({
+        where: { key: "avatar.character" },
+        create: { key: "avatar.character", value },
+        update: { value },
+      });
+      expect(await getAvatarCharacter(t.db)).toBeNull();
+      expect((await getSettings(ctx())).avatarCharacter).toBeNull();
+    }
+  });
+
+  it("leaves the avatar row and the ledger alone", async () => {
+    const task = (await createTask(ctx(), { title: "Earn something" })).data;
+    await completeTask(ctx(), task.id);
+    const snapshot = async () => ({
+      avatar: await t.db.avatar.findFirstOrThrow(),
+      ledger: await t.db.transaction.findMany({ orderBy: { createdAt: "asc" } }),
+    });
+    const before = await snapshot();
+    expect(before.avatar.totalExp).toBeGreaterThan(0);
+    expect(before.ledger.length).toBeGreaterThan(0);
+    await updateSettings(ctx(), { avatarCharacter: "idris" });
+    await updateSettings(ctx(), { avatarCharacter: "mael" });
+    expect(await snapshot()).toEqual(before);
   });
 });
 
