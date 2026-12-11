@@ -4,7 +4,7 @@ import { login, submitDialog, t } from "./helpers";
 // ROM-212 / ROM-211: no screen may scroll horizontally on a phone, in any theme.
 const THEMES = ["dark", "light", "fantasy", "cyberpunk"] as const;
 const WIDTHS = [360, 375, 390] as const;
-const SCREENS = ["/", "/areas", "/habits", "/tasks", "/quests", "/skills", "/notifications"] as const;
+const SCREENS = ["/", "/areas", "/habits", "/tasks", "/quests", "/skills", "/notifications", "/personnage", "/settings"] as const;
 
 const AREAS = ["Corps overflow", "Esprit overflow", "Social overflow"];
 const HABITS = ["Courir overflow", "Lire overflow", "Appeler overflow"];

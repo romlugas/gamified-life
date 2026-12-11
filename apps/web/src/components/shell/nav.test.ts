@@ -4,7 +4,7 @@ import { NAV_ITEMS, currentItem, isActive } from "./nav";
 describe("navigation", () => {
   it("covers every MVP screen once", () => {
     expect(NAV_ITEMS.map((item) => item.href)).toEqual([
-      "/", "/areas", "/habits", "/tasks", "/quests", "/skills",
+      "/", "/personnage", "/areas", "/habits", "/tasks", "/quests", "/skills",
       "/marketplace", "/rewards", "/stats", "/history", "/notifications", "/settings",
     ]);
   });

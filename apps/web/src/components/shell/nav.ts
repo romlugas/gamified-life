@@ -8,6 +8,7 @@ import {
   Repeat,
   ScrollText,
   Settings,
+  UserRound,
   SquareCheckBig,
   Store,
   Bell,
@@ -31,6 +32,7 @@ export interface NavItem {
 
 export const NAV_ITEMS: readonly NavItem[] = [
   { href: "/", label: "nav.dashboard", icon: LayoutDashboard, group: 1, mobileSlot: { label: "nav.dashboardShort" } },
+  { href: "/personnage", label: "nav.character", icon: UserRound, group: 1 },
   { href: "/areas", label: "nav.areas", icon: Orbit, group: 1 },
   { href: "/habits", label: "nav.habits", icon: Repeat, group: 1, mobileSlot: { label: "nav.habits" } },
   { href: "/tasks", label: "nav.tasks", icon: SquareCheckBig, group: 1, mobileSlot: { label: "nav.tasks" } },

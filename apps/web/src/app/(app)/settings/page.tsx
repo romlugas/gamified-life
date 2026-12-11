@@ -31,6 +31,7 @@ export default async function SettingsPage() {
       avatar={dashboard.avatar}
       username={user?.username ?? ""}
       currentTier={dashboard.player.rank.tier}
+      rankName={dashboard.player.rank.name}
       logout={logout}
     />
   );
