@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Check, Coins, Diamond, Flame, Shield } from "lucide-react";
-import { useMemo, type CSSProperties } from "react";
+import { useMemo, useState, type CSSProperties } from "react";
 import { t } from "@/i18n/fr";
 import { formatDate, formatNumber, shortenMiddle } from "@/lib/format";
 import { dayToDate, sortHabits } from "@/lib/game-ui";
@@ -112,7 +112,7 @@ export function DashboardView({ dashboard, habits, character, ranks }: { dashboa
                   <li key={area.id} className="area-tile" style={{ "--bar-color": area.barColor } as CSSProperties}>
                     <p className="area-tile__head">
                       <span className="area-card__icon"><AreaIcon name={area.icon} size={18} /></span>
-                      <span className="area-card__name" title={area.name}>{shortenMiddle(area.name, 28)}</span>
+                      <AreaTileName name={area.name} />
                       <span className="area-card__level">{t("area.levelShort", { level: area.level })}</span>
                     </p>
                     <Bar progress={area.progress} color={area.barColor} label={t("area.barLabel", { name: area.name, level: area.level, percent: Math.floor(area.progress * 100) })} />
@@ -153,5 +153,27 @@ export function DashboardView({ dashboard, habits, character, ranks }: { dashboa
         </>
       )}
     </section>
+  );
+}
+
+/** Shortened names become a keyboard-reachable disclosure that reveals the full name in place. */
+function AreaTileName({ name }: { name: string }) {
+  const [open, setOpen] = useState(false);
+  const short = shortenMiddle(name, 28);
+  if (short === name) return <span className="area-card__name">{name}</span>;
+  return (
+    <button
+      type="button"
+      className="area-card__name area-card__name--toggle"
+      aria-expanded={open}
+      aria-label={name}
+      title={name}
+      data-open={open}
+      onClick={() => setOpen((v) => !v)}
+      onKeyDown={(e) => { if (e.key === "Escape") setOpen(false); }}
+      onBlur={() => setOpen(false)}
+    >
+      {open ? name : short}
+    </button>
   );
 }
