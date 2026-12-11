@@ -12,12 +12,24 @@ export function t(key: Key, params: Record<string, string | number> = {}): strin
 export const USER = "testeur";
 export const PASSWORD = "mot-de-passe-de-test-123";
 
+/**
+ * One-time character choice (ADR 0003 D5). A fresh game, or a database without `avatar.character`,
+ * sends every page to /personnage/choix: pick a character there and land on the dashboard.
+ */
+export async function chooseCharacter(page: Page, name = "Léna"): Promise<void> {
+  await page.getByRole("radio", { name: new RegExp(`^${name}`) }).check({ force: true });
+  await page.getByRole("button", { name: new RegExp(`^(${t("choice.submit.new", { name: name })}|${t("choice.submit.upgrade", { name: name })})$`) }).click();
+  await expect(page).toHaveURL(/\/$/);
+}
+
 export async function login(page: Page): Promise<void> {
   await page.goto("/login");
   await page.getByLabel(t("auth.login.username")).fill(USER);
   await page.getByLabel(t("auth.login.password")).fill(PASSWORD);
   await page.getByRole("button", { name: t("auth.login.submit") }).click();
   await expect(page).not.toHaveURL(/\/login/);
+  // Specs that start from a database without a chosen character go through the choice first.
+  if (/\/personnage\/choix/.test(page.url())) await chooseCharacter(page);
 }
 
 /** Current Gold shown in the top bar. */
