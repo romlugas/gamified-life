@@ -17,7 +17,7 @@ Contents: [0 Shared rules](#0-shared-rules) · [1 Choix de l'avatar](#1-choix-de
 
 | Where | Desktop height | Mobile height |
 |---|---|---|
-| Dashboard hero | 360 px | 240 px |
+| Dashboard hero | 360 px | 170 px (stage 200 px: the daily bonus must clear the bottom nav at first paint on 390×844, ROM-250) |
 | Choice card | 280 px | 200 px (2 × 2 grid) |
 | Fiche de personnage | 480 px | 300 px |
 | Top bar / Paramètres thumbnail | 40 px circle, head crop (`object-position: 50% 8%`) | 32 px |
@@ -144,8 +144,8 @@ Same blocks as 1.0 (screens.md §2: player card, check-in, life areas, habits, t
 ┌────────────────────────────────────┐
 │ Tableau de bord     ● 1 840  🔔3   │
 ├────────────────────────────────────┤
-│ ┌ HERO 280 px ───────────────────┐ │  scene cropped to its centre,
-│ │ {IMG scene hub}                │ │  avatar 240 px, centred
+│ ┌ HERO 200 px ───────────────────┐ │  scene cropped to its centre,
+│ │ {IMG scene hub}                │ │  avatar 170 px, centred
 │ │        {IMG avatar}            │ │  (tap → Fiche de personnage)
 │ │        ═══ shadow ═══          │ │
 │ └────────────────────────────────┘ │
