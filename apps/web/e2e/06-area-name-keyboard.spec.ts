@@ -63,3 +63,27 @@ test("dashboard: second long area name stays fully inside the strip at 390px", a
   expect(box.x + box.width).toBeLessThanOrEqual(390);
   await page.screenshot({ path: "/tmp/rom253-390-second-open.png" });
 });
+
+// ROM-256: WCAG 2.5.3 Label in Name - the accessible name of a collapsed tile contains its visible (shortened) text.
+test("dashboard: collapsed long area tile accessible name contains its visible label", async ({ page }) => {
+  await login(page);
+  await page.goto("/areas");
+  await page.getByRole("button", { name: t("area.new") }).first().click();
+  await page.getByLabel(t("form.name")).fill(NAME);
+  await submitDialog(page);
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  const toggles = page.locator('.area-tile .area-card__name--toggle[data-open="false"]');
+  await expect(toggles.first()).toBeVisible();
+  let sawCreated = false;
+  for (const toggle of await toggles.all()) {
+    const visible = ((await toggle.textContent()) ?? "").trim();
+    const label = (await toggle.getAttribute("aria-label")) ?? "";
+    expect(visible.length).toBeGreaterThan(0);
+    expect(label.startsWith(visible)).toBe(true);
+    const full = (await toggle.getAttribute("title")) ?? "";
+    expect(label).toBe(`${visible}. ${full}`);
+    if (full === NAME) sawCreated = true;
+  }
+  expect(sawCreated).toBe(true);
+});
