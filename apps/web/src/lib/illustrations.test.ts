@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  APPEARANCES, CHARACTERS, CHARACTER_NAMES, appearanceForTier, avatarSrc, firstTierOf,
+  APPEARANCES, CHARACTERS, appearanceForTier, avatarSrc, firstTierOf,
   isCharacter, nextAppearanceRank, sceneSrc, universeForTheme,
 } from "./illustrations";
 
@@ -48,8 +48,8 @@ describe("paths", () => {
 });
 
 describe("characters", () => {
-  it("has a display name for each id", () => {
-    expect(CHARACTERS.map((id) => CHARACTER_NAMES[id])).toEqual(["Léna", "Sana", "Idris", "Maël"]);
+  it("keeps the four stored ids", () => {
+    expect([...CHARACTERS]).toEqual(["lena", "sana", "idris", "mael"]);
   });
   it("recognises the ids", () => {
     expect(isCharacter("idris")).toBe(true);

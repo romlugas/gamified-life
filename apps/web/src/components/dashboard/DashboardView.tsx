@@ -14,7 +14,7 @@ import { AreaIcon } from "../ui/AreaIcon";
 import { Bar } from "../ui/Bar";
 import { CheckIn } from "./CheckIn";
 import { AvatarFigure, SceneImage } from "../avatar/AvatarFigure";
-import { nextAppearanceRank, CHARACTER_NAMES, type Character } from "@/lib/illustrations";
+import { nextAppearanceRank, type Character } from "@/lib/illustrations";
 import type { RankDto } from "@/server/services/settings";
 
 /** Dashboard (rpg-screens.md section 2): hero band (hub scene, avatar, player card), Life Areas, today's habits. */
@@ -39,7 +39,7 @@ export function DashboardView({ dashboard, habits, character, ranks }: { dashboa
       <section className="hero" aria-label={t("hero.label")}>
         <div className="hero__stage">
           <SceneImage scene="hub" className="hero__scene" />
-          <Link href="/personnage" className="hero__avatar" aria-label={t("hero.openSheet", { name: CHARACTER_NAMES[character] })}>
+          <Link href="/personnage" className="hero__avatar" aria-label={t("hero.openSheet")}>
             <AvatarFigure character={character} tier={player.rank.tier} size="hero" decorative />
           </Link>
         </div>

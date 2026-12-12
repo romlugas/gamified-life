@@ -2,7 +2,7 @@ import { Diamond, Flame, Coins, Lock, Shield, Star } from "lucide-react";
 import Link from "next/link";
 import { t } from "@/i18n/fr";
 import { formatNumber } from "@/lib/format";
-import { APPEARANCES, CHARACTER_NAMES, appearanceForTier, firstTierOf, type Character } from "@/lib/illustrations";
+import { APPEARANCES, appearanceForTier, firstTierOf, type Character } from "@/lib/illustrations";
 import { levelProgress } from "@/lib/shop-ui";
 import type { PlayerDto } from "@/server/services/player";
 import type { RankDto } from "@/server/services/settings";
@@ -41,7 +41,7 @@ export function CharacterSheet({
         </div>
 
         <div className="character-sheet__info">
-          <h2 className="character-sheet__name">{CHARACTER_NAMES[character]}</h2>
+          <h2 className="character-sheet__name">{t("character.you")}</h2>
           <p className="character-sheet__rank">
             <Shield size={18} aria-hidden="true" />
             {t("sheet.rank", { rank: player.rank.name, tier: player.rank.tier, total: ranks.length || player.rank.tier, level: player.level })}

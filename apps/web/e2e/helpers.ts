@@ -16,9 +16,9 @@ export const PASSWORD = "mot-de-passe-de-test-123";
  * One-time character choice (ADR 0003 D5). A fresh game, or a database without `avatar.character`,
  * sends every page to /personnage/choix: pick a character there and land on the dashboard.
  */
-export async function chooseCharacter(page: Page, name = "Léna"): Promise<void> {
-  await page.getByRole("radio", { name: new RegExp(`^${name}`) }).check({ force: true });
-  await page.getByRole("button", { name: new RegExp(`^(${t("choice.submit.new", { name: name })}|${t("choice.submit.upgrade", { name: name })})$`) }).click();
+export async function chooseCharacter(page: Page, label = "Personnage 1"): Promise<void> {
+  await page.getByRole("radio", { name: new RegExp(`^${label}$`) }).check({ force: true });
+  await page.getByRole("button", { name: new RegExp(`^(${t("choice.submit.new")}|${t("choice.submit.upgrade")})$`) }).click();
   await expect(page).toHaveURL(/\/$/);
 }
 
