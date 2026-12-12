@@ -212,6 +212,8 @@ TransactionPage = {
 SettingsDto = {
   theme: "dark" | "light" | "fantasy" | "cyberpunk", sceneMode: "auto" | "on" | "off",
   reducedMotion: "auto" | "on" | "off", confirmStatUpgrade: boolean,
+  avatarCharacter: "lena" | "sana" | "idris" | "mael" | null,   // null = not chosen yet
+  avatarStyle: "illustrated" | "chibi",         // default "illustrated" (ADR 0004 D1)
   ranks: Array<{ tier, name, minLevel }>,      // tiers 1 to 10
   engineOverrides: object,                      // what the player overrode ({} = defaults)
   engine: EngineConfig,                         // the configuration really used (defaults + overrides + ranks)
@@ -355,7 +357,7 @@ that matches the filters, so they stay the same from page to page.
 
 | Action                        | Input                                                                                                                              | `data`        |
 | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------------- |
-| `updateSettingsAction(input)` | any non-empty subset of `{ theme, sceneMode, reducedMotion, confirmStatUpgrade, engineOverrides }`                                 | `SettingsDto` |
+| `updateSettingsAction(input)` | any non-empty subset of `{ theme, sceneMode, reducedMotion, confirmStatUpgrade, avatarCharacter, avatarStyle, engineOverrides }` | `SettingsDto` |
 | `updateRanksAction(ranks)`    | all 10 `{ tier (1-10), name (1-40), minLevel }`, in any order. Tier 1 must start at level 1, the thresholds must strictly increase | `SettingsDto` |
 | `resetRanksAction()`          | puts the default names and thresholds back                                                                                         | `SettingsDto` |
 
@@ -372,7 +374,8 @@ level read from the stored totals (a new curve changes displayed levels); they n
 not validate is ignored (the defaults apply). The same goes for a broken `Rank` table.
 
 Setting keys: `theme`, `sceneMode`, `reducedMotion`, `confirmStatUpgrade` (seeded, default `true`), `engineOverrides`, `lastRolloverDay`
-(internal). `TZ` and `DAY_START_HOUR` stay environment variables; `SettingsDto.clock` only reports them.
+(internal), `avatar.character` (`lena` | `sana` | `idris` | `mael`, ADR 0003 D5) and `avatar.style` (`"illustrated"` | `"chibi"`,
+ADR 0004 D1: a missing key or an unknown value reads as `"illustrated"`, no seed row, no migration). `TZ` and `DAY_START_HOUR` stay environment variables; `SettingsDto.clock` only reports them.
 
 ## The ledger
 

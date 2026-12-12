@@ -16,7 +16,7 @@ import { ConfirmDialog } from "../ui/ConfirmDialog";
 import { Modal } from "../ui/Modal";
 import { AvatarFigure } from "../avatar/AvatarFigure";
 import { CharacterPicker } from "../avatar/CharacterPicker";
-import { CHARACTER_NAMES, appearanceForTier, type Character } from "@/lib/illustrations";
+import { appearanceForTier, AVATAR_STYLES, type AvatarStyle, type Character } from "@/lib/illustrations";
 
 type Mode = "auto" | "on" | "off";
 
@@ -111,7 +111,7 @@ export function SettingsView({
             </label>
           </section>
 
-          <AvatarSection avatar={avatar} character={settings.avatarCharacter} tier={currentTier} rankName={rankName} />
+          <AvatarSection avatar={avatar} character={settings.avatarCharacter} avatarStyle={settings.avatarStyle} tier={currentTier} rankName={rankName} />
           <RanksSection ranks={settings.ranks} currentTier={currentTier} />
 
           <section className="settings__section" id="engine" aria-labelledby="engine-title">
@@ -144,7 +144,42 @@ export function SettingsView({
   );
 }
 
-function AvatarSection({ avatar, character, tier, rankName }: { avatar: AvatarDto; character: Character | null; tier: number; rankName: string }) {
+/** « Style des avatars »: native radios, saved at once like the theme, previews of the player's own character. */
+function AvatarStyleSettings({ character, tier, saved }: { character: Character | null; tier: number; saved: AvatarStyle }) {
+  const [style, setStyle] = useState<AvatarStyle>(saved);
+  const name = useId();
+
+  async function pick(next: AvatarStyle) {
+    const previous = style;
+    const apply = (value: AvatarStyle) => {
+      setStyle(value);
+      document.documentElement.dataset.avatarStyle = value;
+    };
+    apply(next);
+    const result = await runAction(updateSettingsAction, { avatarStyle: next });
+    if (!result.ok) apply(previous);
+  }
+
+  return (
+    <fieldset className="avatar-style" data-testid="avatar-style">
+      <legend>{t("settings.avatarStyle")}</legend>
+      <div className="avatar-style__options">
+        {AVATAR_STYLES.map((value) => (
+          <label key={value} className="avatar-style__option" data-selected={style === value ? "true" : undefined}>
+            <input type="radio" name={name} value={value} checked={style === value} onChange={() => void pick(value)} />
+            {character ? <AvatarFigure character={character} tier={tier} size="road" decorative styleOverride={value} /> : null}
+            <span className="avatar-style__name">
+              {t(`settings.avatarStyle.${value}` as Parameters<typeof t>[0])}
+              {style === value ? <Check size={18} aria-hidden="true" /> : null}
+            </span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
+function AvatarSection({ avatar, character, avatarStyle, tier, rankName }: { avatar: AvatarDto; character: Character | null; avatarStyle: AvatarStyle; tier: number; rankName: string }) {
   const [name, setName] = useState(avatar.name);
   const [loginExp, setLoginExp] = useState(String(avatar.loginExp));
   const [baseGold, setBaseGold] = useState(String(avatar.baseGold));
@@ -177,6 +212,7 @@ function AvatarSection({ avatar, character, tier, rankName }: { avatar: AvatarDt
     <section className="settings__section" id="avatar" aria-labelledby="avatar-title">
       <h2 id="avatar-title">{t("settings.avatar")}</h2>
       <CharacterSettings character={character} tier={tier} rankName={rankName} />
+      <AvatarStyleSettings character={character} tier={tier} saved={avatarStyle} />
       <form className="form" onSubmit={submit} noValidate>
         <div className="field">
           <label htmlFor="avatar-name">{t("settings.avatar.name")}</label>
@@ -341,7 +377,7 @@ function CharacterSettings({ character: saved, tier, rankName }: { character: Ch
     if (!result.ok) return;
     setCurrent(choice);
     setOpen(false);
-    notify(t("settings.character.saved", { name: CHARACTER_NAMES[choice] }));
+    notify(t("settings.character.saved"));
   }
 
   const changed = choice !== null && choice !== current;
@@ -350,7 +386,7 @@ function CharacterSettings({ character: saved, tier, rankName }: { character: Ch
       {current ? <AvatarFigure character={current} tier={tier} size="portrait" decorative /> : null}
       <div className="character-settings__text">
         <p className="character-settings__name">
-          {current ? t("settings.character.summary", { name: CHARACTER_NAMES[current], rank: rankName }) : t("settings.character.pick")}
+          {current ? t("settings.character.summary", { rank: rankName }) : t("settings.character.pick")}
         </p>
         <p className="muted">{t("settings.character.help")}</p>
         <button type="button" className="button button--secondary" aria-haspopup="dialog" onClick={show}>
@@ -365,7 +401,7 @@ function CharacterSettings({ character: saved, tier, rankName }: { character: Ch
           <>
             <button type="button" className="button button--secondary" onClick={() => setOpen(false)}>{t("common.cancel")}</button>
             <button type="button" className="button button--primary" disabled={!changed || busy} onClick={() => void confirm()}>
-              {choice ? t("settings.character.confirm", { name: CHARACTER_NAMES[choice] }) : t("settings.character.pick")}
+              {choice ? t("settings.character.confirm") : t("settings.character.pick")}
             </button>
           </>
         }

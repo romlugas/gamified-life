@@ -374,6 +374,9 @@ export const REDUCED_MOTION_MODES = ["auto", "on", "off"] as const;
 /** The four classic avatars the player can pick from (ADR 0003 D5). */
 export const AVATAR_CHARACTERS = ["lena", "sana", "idris", "mael"] as const;
 export type AvatarCharacter = (typeof AVATAR_CHARACTERS)[number];
+/** `illustrated` = the painted avatars, `chibi` = 64 x 96 pixel sprites (ADR 0004 D1). */
+export const AVATAR_STYLES = ["illustrated", "chibi"] as const;
+export type AvatarStyle = (typeof AVATAR_STYLES)[number];
 
 const percent = z.number().int().min(0).max(1000);
 const statPointAmount = z.number().int().min(0).max(1000);
@@ -470,6 +473,8 @@ export const updateSettingsSchema = atLeastOneField({
   confirmStatUpgrade: z.boolean().optional(),
   /** Stored under the `avatar.character` setting key (ADR 0003 D5). */
   avatarCharacter: z.enum(AVATAR_CHARACTERS).optional(),
+  /** Stored under the `avatar.style` setting key (ADR 0004 D1). */
+  avatarStyle: z.enum(AVATAR_STYLES).optional(),
   /** The complete set of overrides (it replaces the previous one); `null` or `{}` resets to the defaults. */
   engineOverrides: engineOverridesSchema.nullable().optional(),
 });

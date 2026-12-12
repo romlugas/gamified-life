@@ -2,7 +2,7 @@
 
 import { Check } from "lucide-react";
 import { t } from "@/i18n/fr";
-import { CHARACTERS, CHARACTER_NAMES, type Appearance, type Character } from "@/lib/illustrations";
+import { CHARACTERS, type Appearance, type Character } from "@/lib/illustrations";
 import { AvatarFigure } from "./AvatarFigure";
 
 /**
@@ -22,7 +22,7 @@ export function CharacterPicker({
 }) {
   return (
     <div className="character-picker" role="radiogroup" aria-labelledby={labelledBy} data-compact={compact ? "true" : undefined}>
-      {CHARACTERS.map((id) => (
+      {CHARACTERS.map((id, index) => (
         <label key={id} className="character-card" data-selected={value === id ? "true" : undefined}>
           <input type="radio" name="character" value={id} checked={value === id} onChange={() => onChange(id)} />
           <AvatarFigure character={id} appearance={appearance} size="choice" decorative />
@@ -30,10 +30,9 @@ export function CharacterPicker({
             <span className="character-card__mark" aria-hidden="true">
               {value === id ? <Check size={14} /> : null}
             </span>
-            {CHARACTER_NAMES[id]}
+            {t("character.label", { n: index + 1 })}
             {current === id ? <span className="chip">{t("character.current")}</span> : null}
           </span>
-          <span className="character-card__tagline">{t(`character.${id}.tagline` as Parameters<typeof t>[0])}</span>
         </label>
       ))}
     </div>

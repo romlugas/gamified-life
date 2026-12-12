@@ -6,6 +6,7 @@ import { loadEngineConfig, mergeEngineConfig } from "./config";
 import { getDashboard } from "./player";
 import {
   getAvatarCharacter,
+  getAvatarStyle,
   getSettings,
   resetRanks,
   updateRanks,
@@ -151,6 +152,45 @@ describe("avatar.character", () => {
     await updateSettings(ctx(), { avatarCharacter: "idris" });
     await updateSettings(ctx(), { avatarCharacter: "mael" });
     expect(await snapshot()).toEqual(before);
+  });
+});
+
+describe("avatar.style", () => {
+  it("is illustrated on a database without the key (a 1.1.0 base), and no row is created", async () => {
+    expect(await getAvatarStyle(t.db)).toBe("illustrated");
+    expect((await getSettings(ctx())).avatarStyle).toBe("illustrated");
+    expect(await t.db.setting.findUnique({ where: { key: "avatar.style" } })).toBeNull();
+  });
+
+  it("stores chibi under the avatar.style key and reads it back", async () => {
+    expect((await updateSettings(ctx(), { avatarStyle: "chibi" })).data.avatarStyle).toBe("chibi");
+    expect((await t.db.setting.findUnique({ where: { key: "avatar.style" } }))?.value).toBe("chibi");
+    expect(await getAvatarStyle(t.db)).toBe("chibi");
+    await updateSettings(ctx(), { avatarStyle: "illustrated" });
+    expect((await getSettings(ctx())).avatarStyle).toBe("illustrated");
+  });
+
+  it("refuses an unknown value and writes nothing", async () => {
+    await expectCode(updateSettings(ctx(), { avatarStyle: "pixel" as never }), "VALIDATION");
+    expect(await t.db.setting.findUnique({ where: { key: "avatar.style" } })).toBeNull();
+  });
+
+  it("reads an unknown stored value as illustrated, without throwing", async () => {
+    for (const value of ["pixel", 42, true, ["chibi"], null]) {
+      await t.db.setting.upsert({
+        where: { key: "avatar.style" },
+        create: { key: "avatar.style", value: value as never },
+        update: { value: value as never },
+      });
+      expect(await getAvatarStyle(t.db)).toBe("illustrated");
+      expect((await getSettings(ctx())).avatarStyle).toBe("illustrated");
+    }
+  });
+
+  it("does not touch the chosen character", async () => {
+    await updateSettings(ctx(), { avatarCharacter: "sana" });
+    await updateSettings(ctx(), { avatarStyle: "chibi" });
+    expect(await getAvatarCharacter(t.db)).toBe("sana");
   });
 });
 

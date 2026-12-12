@@ -22,7 +22,7 @@ test("E0 first run: / redirects to /setup, account is created, dashboard opens",
   await page.goto("/tasks");
   await expect(page).toHaveURL(/\/personnage\/choix/);
 
-  await chooseCharacter(page, "Idris");
+  await chooseCharacter(page, "Personnage 3");
   await expect(page.getByRole("heading", { name: t("page.dashboard.title") }).first()).toBeVisible();
 
   // Chosen once: the choice page leads back to the dashboard.

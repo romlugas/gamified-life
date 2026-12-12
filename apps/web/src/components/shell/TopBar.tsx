@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { formatNumber } from "@/lib/format";
 import { t } from "@/i18n/fr";
 import type { PlayerStatus } from "@/server/player-status";
-import { CHARACTER_NAMES } from "@/lib/illustrations";
 import { AvatarFigure } from "../avatar/AvatarFigure";
 import { currentItem } from "./nav";
 
@@ -18,7 +17,7 @@ export function TopBar({ status }: { status: PlayerStatus | null }) {
     <header className="topbar">
       <p className="topbar__title">{item ? t(item.label) : t("app.name")}</p>
       {status?.character ? (
-        <Link href="/personnage" className="topbar__avatar" aria-label={t("avatar.thumbAlt", { name: CHARACTER_NAMES[status.character] })}>
+        <Link href="/personnage" className="topbar__avatar" aria-label={t("avatar.thumbAlt")}>
           <AvatarFigure character={status.character} tier={status.rankTier} size="thumb" decorative />
         </Link>
       ) : null}
