@@ -1320,3 +1320,166 @@ Make an extremely small precise edit on the existing transparent 64 by 96 pixel 
 ```
 
 Alignement validé par le board le 12 décembre 2026. Sprites de référence de Léna novice hors Fantasy : `lena-classic-a-chibi-v4.png` et `lena-cyberpunk-a-chibi-v4.png`.
+
+### Sana, Idris et Maël chibi novices — ROM-265
+
+Les tenues proviennent des essais ImageGen de ROM-262. Pour la reprise
+demandée par le CTO le 12 décembre 2026, utiliser les PNG natifs Fantasy
+validés sur ROM-258 comme source des pixels de la tête, à la même position
+sur la grille. Conserver les cheveux, le visage, les yeux, la barbe et les
+lunettes selon le personnage. Adapter la tenue ImageGen au col. Garder les
+accents cyan et magenta sur l’équipement Cyberpunk et retirer les pixels
+néon isolés près des épaules et des mains.
+
+Appliquer la limite de 20 couleurs opaques **par sprite**. Garder les valeurs
+RVB exactes de la tête Fantasy et réduire uniquement la palette de la tenue.
+Les six PNG validés sur ROM-258 restent la référence intacte. Le carré de
+recadrage commun commence en (8, 0) et mesure 48 × 48 px. Il inclut une
+partie de la tenue sous la tête. Les PNG natifs corrigés sont dans
+`GamifiedLife-art/masters/avatars-chibi/native/{classic,cyberpunk}/`.
+
+Sources des tenues dans `GamifiedLife-art/test/ROM-262/` :
+
+| Personnage | Classique | Cyberpunk |
+| --- | --- | --- |
+| Sana | `sana-classic-a-chibi.png` | `sana-cyberpunk-a-chibi.png` |
+| Idris | `idris-classic-a-chibi.png` | `idris-cyberpunk-a-chibi.png` |
+| Maël | `mael-classic-a-chibi-v3.png` | `mael-cyberpunk-a-chibi.png` |
+
+Les prompts ImageGen d’origine sont reproduits ci-dessous. Le raccord de
+ROM-265 réutilise ces générations par compositing sur la grille native.
+
+#### ROM-262 — Prompts Classique novice
+
+Les chemins sont relatifs à `GamifiedLife-art`. Tous les appels utilisent ImageGen intégré à Codex avec `transparent_background: true`. Les références sont listées dans l’ordre exact fourni à l’outil.
+
+##### Retours du board repris de ROM-258
+
+- Conserver les yeux, le regard et le visage de référence. Aligner la tête sur le cou en prenant Léna Classique v4 comme repère et conserver l’identité propre à chaque personnage.
+- Garder les deux cercles et le pont de la monture ronde de Maël lisibles à 64 × 96 px.
+
+##### Sana
+
+1. `test/ROM-258/sana-a-chibi.png` · [référence sur ROM-258](/api/attachments/26c9098c-7b88-4a5a-ab71-ad358ac8347d/content)
+2. `masters/avatars/classic/sana-a.png`
+3. `test/ROM-258/lena-classic-a-chibi-v4.png` · [référence sur ROM-258](/api/attachments/c656b447-016d-4d92-874c-95b6978a88a3/content)
+
+```text
+Create one original full-body novice Classic chibi pixel sprite of Sana for the Gamified Life set. Image 1 is the approved Sana Fantasy chibi and is the base: preserve Sana's head, face, near and far eyelid shapes and single coherent gaze, adult East Asian features, dark eyes, small beauty mark under her right eye, light tan skin, shoulder-length straight black hair with blunt fringe, tall athletic chibi build and relaxed arms. Image 2 is wardrobe only: deep teal rolled-sleeve crewneck sweater with cream undershirt edge, worn blue-grey jeans, cream canvas sneakers and one small cream canvas shoulder tote with subdued twin violet stripes at the same hip as in image 2. Image 3 is the approved aligned Classic Léna: match the adult facial pixel treatment, slight three-quarter angle, compact body, palette treatment and aligned head-to-neck join, while keeping Sana's identity and hairstyle from image 1. Replace the medieval outfit and gear entirely. Head approximately two fifths of total figure height, both hands and both shoes visible, generous margins. On a portrait 2:3 transparent canvas, render one consistent 64 by 96 logical square-pixel grid at integer enlargement, stepped edges, clean flat clusters, selective colored outlines, up to 20 opaque colors. True transparency. No text, logo, watermark, extra props, halo, scenery, floor, or cast shadow.
+```
+
+##### Idris
+
+1. `test/ROM-258/idris-a-chibi.png` · [référence sur ROM-258](/api/attachments/77969593-1d51-4e01-b2e9-3879d12177d1/content)
+2. `masters/avatars/classic/idris-a.png`
+3. `test/ROM-258/lena-classic-a-chibi-v4.png` · [référence sur ROM-258](/api/attachments/c656b447-016d-4d92-874c-95b6978a88a3/content)
+
+```text
+Create one original full-body novice Classic chibi pixel sprite of Idris for Gamified Life. Image 1 is the approved Fantasy chibi base. Preserve the character's head geometry, identity and scale: keep his fully bald exposed scalp, thick dark brows, fair tan skin, kind eyes looking together, broad shoulders, long full dark-brown beard with a few grey locks reaching mid-chest and a subtle smile. Image 2 controls the modern outfit: an ochre amber crewneck sweater with rolled sleeves, faded blue-grey jeans and cream canvas sneakers with discreet violet details. Both arms rest near the body; no bag or extra gear. Image 3 is the approved aligned Classic Léna and controls the adult face rendering, slight three-quarter angle, compact body, palette treatment and aligned head-to-neck join. Keep Idris's own facial features from image 1. Replace the medieval outfit and gear entirely. Head approximately two fifths of total figure height, both hands and shoes visible, generous margins. On a portrait 2:3 transparent canvas, render one consistent 64 by 96 logical square-pixel grid at integer enlargement, stepped edges, clean flat clusters, selective colored outlines, up to 20 opaque colors. True transparency. No text, logo, watermark, extra props, halo, scenery, floor, or cast shadow.
+```
+
+##### Maël — génération initiale
+
+1. `test/ROM-258/mael-a-chibi-v2.png` · [référence sur ROM-258](/api/attachments/141c66f0-244a-4c06-944a-9aa16b00d773/content)
+2. `masters/avatars/classic/mael-a.png`
+3. `test/ROM-258/lena-classic-a-chibi-v4.png` · [référence sur ROM-258](/api/attachments/c656b447-016d-4d92-874c-95b6978a88a3/content)
+
+```text
+Create one original full-body novice Classic chibi pixel sprite of Maël for Gamified Life. Image 1 is the approved Fantasy chibi base. Preserve the character's head geometry, identity and scale: keep his jaw-length wavy light-brown hair, clean-shaven olive-toned adult face, lean short build and distinct dark bronze round glasses, with both circular rims and the bridge legible at 64 by 96 and clear eyes behind them. Image 2 controls the modern outfit: an indigo-blue crewneck sweater with pushed-up sleeves, faded blue-grey jeans and cream canvas sneakers with discreet violet trim. Both arms rest near the body; no bag or extra gear. Image 3 is the approved aligned Classic Léna and controls the adult face rendering, slight three-quarter angle, compact body, palette treatment and aligned head-to-neck join. Keep Maël's own facial features from image 1. Replace the medieval outfit and gear entirely. Head approximately two fifths of total figure height, both hands and shoes visible, generous margins. On a portrait 2:3 transparent canvas, render one consistent 64 by 96 logical square-pixel grid at integer enlargement, stepped edges, clean flat clusters, selective colored outlines, up to 20 opaque colors. True transparency. No text, logo, watermark, extra props, halo, scenery, floor, or cast shadow.
+```
+
+##### Maël — renforcement de la monture
+
+1. `test/ROM-262/masters/mael-classic-a-chibi.png` (master initial archivé sous `test/ROM-262/masters/mael-classic-a-chibi-v1.png`)
+2. `test/ROM-258/mael-a-chibi-lunettes-comparatif-x6.png` · [référence sur ROM-258](/api/attachments/3881d220-40f0-48db-af10-a5335766ad75/content)
+
+```text
+Make a precise local edit to image 1, the full-body Classic novice Maël chibi pixel sprite for Gamified Life. The right-hand figure in image 2 shows the approved Fantasy glasses contrast. On image 1, strengthen the two complete round dark bronze spectacle rims and the dark bronze bridge, with a solid near-black-brown outline on both lower rims; target two logical pixels of thickness so they will survive downsampling to 64 by 96 pixels. Keep transparent lenses, both coherent eyes visible, and all facial features, hair, original slight three-quarter angle, legible short lean silhouette, indigo-blue sweater, jeans, shoes, relaxed hands and exact framing. Return only the full-body Classic figure of image 1 on true transparency. Keep the crisp square-pixel grid and omit all text, logos, shadows, additional props and effects.
+```
+
+##### Maël Classique — correction du regard
+
+Retour du board « Les yeux de Maël ne sont pas bons ». Pour chaque prochain sprite de Maël, reprendre les deux yeux du Fantasy validé comme cible. Vérifier les ouvertures, l’orientation commune des pupilles et leur séparation du pont et des deux cercles, à 64 × 96 px. Léna reste le repère du traitement chibi du visage.
+
+1. `test/ROM-262/masters/mael-classic-a-chibi.png` · master Classique avant correction.
+2. `test/ROM-258/mael-a-chibi-lunettes-comparatif-x6.png` · [comparatif ROM-258, référence à droite](/api/attachments/3881d220-40f0-48db-af10-a5335766ad75/content).
+
+```text
+Precisely edit only Maël’s eyes and immediately adjacent eyelids and lens interiors in image 1, the full-body Classic novice chibi pixel sprite. The right-hand figure in image 2 is the approved Fantasy Maël and is the exact reference for the two eye clusters. Match its calm, softly narrowed adult gaze and the relative shape, opening and spacing of near and far eyes, with both pupils visible and looking in one direction behind the spectacles. Set the pupils visibly apart from the rims and bridge. Both lens interiors should read as clear, with visible skin, small whites, and a distinct pupil in each, avoiding any black patch that obscures either eye. Keep the two dark bronze round frames and bridge readable when reduced to 64 by 96. Preserve image 1's hair, brows, nose, mouth, head placement, outfit, silhouette, body, margins and foot baseline. No other changes. Crisp square pixel clusters. One full-body image on true transparency without extras, cast shadow, text or logos.
+```
+
+Export `mael-classic-a-chibi-v2.png` : intégration de la zone des yeux générée dans le sprite précédent, avec sa palette. Contrôle pixel à pixel : 81 pixels changés dans la zone des yeux et des lunettes, alpha identique.
+
+##### Maël Classique — deuxième correction, œil gauche
+
+Retour du board « Non, l’œil gauche n’est pas cohérent ». Contrôler l’œil gauche de Maël, visible à droite de l’image, derrière le verre le plus étroit. À taille native, comparer la direction des deux pupilles et vérifier que le bord de la monture laisse lire le blanc et la pupille de l’œil éloigné.
+
+1. `test/ROM-262/masters/mael-classic-a-chibi-v2-reference-x12.png`
+2. `test/ROM-258/mael-a-chibi-lunettes-comparatif-x6.png`
+
+```text
+Perform a tiny local pixel art correction on image 1, the full-body Classic Maël sprite shown at 12x. His own left eye is the far eye at the right side of the image, behind the narrower right-hand lens. The black upper rim currently merges into the eye and the pupil reads poorly. Make that eye clearly readable: preserve the slim bronze rim with a skin-toned gap inside it, use a small cream sclera and a distinct dark brown pupil, with the same calm gaze direction as the near eye. The far eye is slightly narrower due to perspective, and its upper eyelid follows the face angle. Both pupils must read as looking toward image right, at matching relative positions inside the openings. The right-hand figure in image 2 is the approved face and spectacles reference. Preserve the near eye in image 1, the glasses bridge, and everything outside the far lens. Keep the existing 12x squared pixel grid, full figure, pose, apparel, palette, silhouette, margins and transparency. Return only image 1 with the local correction and no marks, text or new objects.
+```
+
+Export `mael-classic-a-chibi-v3.png` réalisé à partir de la zone retouchée par ImageGen, ramenée à la palette du sprite. Le contrôle pixel à pixel confirme 50 pixels modifiés autour de l’œil gauche, avec alpha identique et œil droit préservé.
+
+#### ROM-262 — Prompts Cyberpunk novice
+
+ImageGen intégré à Codex avec `transparent_background: true`. Les fichiers sont listés dans l’ordre exact fourni à l’outil.
+
+##### Retours du board appliqués
+
+- Prendre la tête alignée de Léna Cyberpunk v4 comme repère.
+- Reprendre le regard de Maël Classique v3 et le comparer au Fantasy validé. Vérifier en particulier son œil gauche, à droite sur l’image, ainsi que la lisibilité des deux cercles et du pont de la monture.
+
+##### sana
+
+1. `sana-face.png`
+2. `sana-outfit.png`
+3. `lena.png`
+
+```text
+Create one original full-body novice Cyberpunk chibi pixel sprite for Gamified Life. Image 1 is the approved Classic chibi and controls character identity, face, aligned head, silhouette and proportions. Image 2 controls wardrobe only: replicate its short asymmetric signature-color technical jacket, navy-violet fitted smart-fabric suit with sparse luminous seams, compact hard-shell backpack, magnetic-soled boots, and slim wrist band with small blank hologram made of simple flat pixel clusters. Image 3 is the approved Cyberpunk Léna pilot and controls pixel scale, proportions, three-quarter angle, aligned neck, placement, restrained cyan/magenta accents and legibility. Sana: preserve her black blunt fringe and shoulder-length hair, light tan skin, dark eyes, beauty mark under her right eye, composed expression, tall athletic chibi build. Use a deep teal jacket. Keep pose relaxed with both hands and boots visible, head and feet entirely inside frame. Render one consistent 64 by 96 logical square-pixel grid at integer enlargement, flat color clusters, stepped edges, up to 20 opaque colors. True transparent background. No text, logos, glow clouds, shadow, floor, scenery or extra items.
+```
+
+##### idris
+
+1. `idris-face.png`
+2. `idris-outfit.png`
+3. `lena.png`
+
+```text
+Create one original full-body novice Cyberpunk chibi pixel sprite for Gamified Life. Image 1 is the approved Classic chibi and controls character identity, face, aligned head, silhouette and proportions. Image 2 controls wardrobe only: replicate its short asymmetric signature-color technical jacket, navy-violet fitted smart-fabric suit with sparse luminous seams, compact hard-shell backpack, magnetic-soled boots, and slim wrist band with small blank hologram made of simple flat pixel clusters. Image 3 is the approved Cyberpunk Léna pilot and controls pixel scale, proportions, three-quarter angle, aligned neck, placement, restrained cyan/magenta accents and legibility. Idris: preserve his completely bald uncovered scalp, fair tan skin, thick brows, kind eyes, long dark brown beard with grey locks, sturdy broad build. Use an ochre jacket. Keep pose relaxed with both hands and boots visible, head and feet entirely inside frame. Render one consistent 64 by 96 logical square-pixel grid at integer enlargement, flat color clusters, stepped edges, up to 20 opaque colors. True transparent background. No text, logos, glow clouds, shadow, floor, scenery or extra items.
+```
+
+##### mael
+
+1. `mael-face.png`
+2. `mael-outfit.png`
+3. `lena.png`
+4. `mael-fantasy.png`
+
+```text
+Create one original full-body novice Cyberpunk chibi pixel sprite for Gamified Life. Image 1 is the approved Classic chibi and controls character identity, face, aligned head, silhouette and proportions. Image 2 controls wardrobe only: replicate its short asymmetric signature-color technical jacket, navy-violet fitted smart-fabric suit with sparse luminous seams, compact hard-shell backpack, magnetic-soled boots, and slim wrist band with small blank hologram made of simple flat pixel clusters. Image 3 is the approved Cyberpunk Léna pilot and controls pixel scale, proportions, three-quarter angle, aligned neck, placement, restrained cyan/magenta accents and legibility. Maël: preserve his jaw-length wavy light-brown hair, clean-shaven olive face, lean short build, and round bronze smart glasses. Image 4 is his approved Fantasy face reference. Match the approved Classique gaze, including his own left eye at image right behind the narrower lens. Keep a skin-toned gap inside the rim, small cream sclera and distinct dark pupil looking with the other eye toward image right, and keep both rims and bridge legible at native size. Use an indigo jacket. Keep pose relaxed with both hands and boots visible, head and feet entirely inside frame. Render one consistent 64 by 96 logical square-pixel grid at integer enlargement, flat color clusters, stepped edges, up to 20 opaque colors. True transparent background. No text, logos, glow clouds, shadow, floor, scenery or extra items.
+```
+
+
+##### Retouche de Sana
+
+1. `sana-cyberpunk-first.png`
+2. `sana-outfit.png`
+
+```text
+Edit image 1, the Sana Cyberpunk novice full-body pixel sprite. Only recolor the main fabric panels of her short asymmetric jacket to a clearly readable deep teal, using image 2 as the wardrobe color reference. Let teal read immediately against the darker navy-violet undersuit. Retain the jacket cut, dark armor pads, minimal luminous seams and fittings. Preserve the existing head, gaze, hairstyle, pose, anatomy, compact backpack and wrist hologram, complete feet, centered framing and translucent-free transparent background. Match the existing crisp square-pixel grid and maintain flat color clusters. Return one sprite on true transparency, no text or new objects.
+```
+
+##### Retouche de Maël
+
+1. `mael-cyberpunk-first.png`
+2. `mael-face-x12.png` (Classique v3 agrandi au plus proche voisin)
+
+```text
+Edit image 1, the generated Cyberpunk novice Maël sprite. Change only the face and glasses using image 2, the board-approved Classic Maël, as an exact facial template. Keep the hair, proportions, body, outfit, backpack, wrist hologram, pose, feet, framing and transparent background of image 1. Both round dark bronze frames must be continuous and joined with a visible bridge. The near lens and the narrower far lens at image right each contain one readable eye, with a pale opening and a dark brown pupil distinct from the rim. Copy the calm eye shapes and common rightward gaze of image 2. Keep the rims dark bronze with subdued highlights and the two pupils separated from the rims. Crisp, flat square pixel clusters readable at 64 by 96. Full body, true transparency, no text or extra objects.
+```
+
+Exports 64 × 96 px à alpha binaire, alignés sur la hauteur des Classiques et quantifiés à 20 couleurs opaques. La planche agrandit chaque sprite ×6 au plus proche voisin. Ordre de la planche : Léna v4, Sana, Idris, Maël.
