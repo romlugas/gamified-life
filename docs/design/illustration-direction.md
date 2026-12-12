@@ -360,3 +360,27 @@ For each batch:
 
 - The **Illustrator** generates the masters with the §8 prompts and the reference rules (`sana`: `fantasy/sana-a` first, style reference only, then the face reference for her 14 other images). Masters go to `GamifiedLife-art/masters/` (ADR D8), outside the repository.
 - The **Designer** checks every master against §1 and the reject list of §5, exports them with [`export.mjs`](tools/illustrations/export.mjs) (§9) and commits, in one PR to `develop`, the WebP files under `apps/web/public/illustrations/` and the final prompt of each image in `docs/design/illustration-prompts.md` (ADR D10). For the batch 1 PR, the prompts of the 20 trial masters come from the ROM-229 (Fantasy `lena`), ROM-230 (Cyberpunk `lena`) and ROM-231 (`idris`) hand-offs.
+
+## 12. Chibi avatars
+
+ROM-260 §3 defines the optional chibi style. Use native 64 × 96 px sprites,
+binary transparency and a sole baseline at pixel row 92. Keep the approved
+novice head for each character across outfits. See the
+[chibi prompt record](illustration-prompts.md#chibi-novices) for the pilot
+and the board's corrections.
+
+| Fixed head crop | x | y | Width | Height |
+|---|---:|---:|---:|---:|
+| Coordinates in the native sprite, from the top left | 8 | 0 | 48 | 48 |
+
+Use this square for the circular thumbnail and portrait. Center the circular
+mask on the square and scale by integer factors to preserve the pixel grid.
+The crop was inspected on the novice sprites. Check it again as higher rank
+outfits are produced.
+
+Encode the finished 64 × 96 PNG with `cwebp -lossless -exact`, via
+`bash docs/design/tools/illustrations/export-chibi.sh <input.png> <output.webp>`.
+The script uses `sharp` from the illustration tool's local dependencies
+(`npm ci` in its directory) to validate the input. It preserves the native
+resolution and checks the 8 KiB size limit. Store WebPs in
+`apps/web/public/illustrations/avatars-chibi/{universe}/{character}-{a..e}.webp`.
