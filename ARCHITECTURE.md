@@ -13,6 +13,7 @@ This file is the index of technical decisions. The CTO keeps it up to date. Any 
 | [0001](docs/adr/0001-stack.md) | Stack, repository layout and runtime architecture | Accepted (2026-12-09) |
 | [0002](docs/adr/0002-image-publication.md) | Public image on ghcr.io and a pull-only compose file | Accepted (2026-12-10) |
 | [0003](docs/adr/0003-illustrations.md) | Illustrations replace the 3D scene (1.1.0) | Accepted (2026-12-10) |
+| [0004](docs/adr/0004-chibi-avatars.md) | Chibi avatars as a player option (1.2.0) | Accepted (2026-12-12) |
 
 ## Specifications
 
@@ -71,7 +72,7 @@ Two engineers should not edit the same area in parallel. If a ticket needs to cr
 | `packages/engine/**` | Backend Engineer |
 | `apps/web/prisma/**`, `apps/web/src/server/**`, `apps/web/src/instrumentation.ts`, `apps/web/src/proxy.ts`, `apps/web/src/app/api/**` | Backend Engineer |
 | `apps/web/src/app/**` (except `api/`), `apps/web/src/components/**`, `apps/web/src/styles/**`, `apps/web/src/i18n/**` | Frontend Engineer |
-| `apps/web/public/illustrations/**`, `docs/design/**` | Designer (the Illustrator delivers images through the Designer's tickets) |
+| `apps/web/public/illustrations/**` (including the chibi sprites in `avatars-chibi/`, ADR 0004), `docs/design/**` | Designer (the Illustrator delivers images through the Designer's tickets or their own image tickets) |
 | Root `package.json`, tooling configs, `scripts/**`, `Dockerfile`, `docker-compose*.yml`, `.dockerignore`, `.github/**` (CI) | DevOps Engineer |
 | `apps/web/e2e/**`, `apps/web/e2e-docker/**`, `apps/web/playwright.config.ts`, `docs/qa/**` | QA Engineer (`scripts/e2e*.sh`: QA writes, DevOps reviews) |
 | `ARCHITECTURE.md`, `CONTRIBUTING.md`, `docs/adr/**`, `docs/spec/**` | CTO |
@@ -84,4 +85,5 @@ Two engineers should not edit the same area in parallel. If a ticket needs to cr
 - **M2 MVP gameplay**: domain services and all MVP screens, notifications, stat points, e2e smoke tests.
 - **M3 3D** (removed in 1.1.0, superseded by ADR 0003; the 3D part of ADR 0001 no longer applies): dashboard scene, effects, themes, 2D fallback, 3D Marketplace.
 - **1.1.0 Illustrations and RPG presentation** (ROM-226, [ADR 0003](docs/adr/0003-illustrations.md)): art direction and RPG mockups, trial (board stop), image production, integration replacing the 3D, QA and release (board stop).
+- **1.2.0 Chibi avatars option** (ROM-260, [ADR 0004](docs/adr/0004-chibi-avatars.md)): `avatar.style` setting and pixel-art display, 60 chibi sprites (two board stops), QA and release (board stop). Released only with all 60 sprites.
 - M4 life modules and M5 quality/deployment come later.
