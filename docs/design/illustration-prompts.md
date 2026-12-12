@@ -1185,3 +1185,138 @@ Universe: far-future high-tech megacity at night, about a century ahead of today
 A neon kiosk with holographic goods in glass cases; all signs are blank shapes or abstract light patterns, seen from the front at eye level, goods spread along the counter, the left 40 % of the picture calmer and darker, nobody behind the counter.
 1536 × 1024 opaque master, high quality. Keep the 16:9 composition within the centered crop. No pseudo-writing; all signs, books, scrolls and labels are blank.
 ```
+
+## Chibi novices
+
+### ROM-258 — approved pilot exports
+
+The board approved the Fantasy pilot with reinforced round glasses for Maël,
+then approved Léna's aligned head in Classic and Cyberpunk. Keep both rims
+and the bridge readable at native size. Preserve the Fantasy pilot's lid
+shapes, pupils, gaze and expression across outfits. Léna's Classic and
+Cyberpunk heads were shifted one native pixel to the viewer's left to align
+with the body.
+
+The following native PNGs are the lossless WebP inputs. Their ImageGen masters
+and original prompt records are in `GamifiedLife-art/test/ROM-258/`.
+
+| WebP stem | Native PNG |
+|---|---|
+| `fantasy/lena-a` | `lena-a-04-chibi.png` |
+| `fantasy/sana-a` | `sana-a-chibi.png` |
+| `fantasy/idris-a` | `idris-a-chibi.png` |
+| `fantasy/mael-a` | `mael-a-chibi-v2.png` |
+| `classic/lena-a` | `lena-classic-a-chibi-v4.png` |
+| `cyberpunk/lena-a` | `lena-cyberpunk-a-chibi-v4.png` |
+
+#### lena-a-04-chibi
+
+Retour du board du 12 décembre 2026 « Essaie un style plus chibi ». La tête occupe environ deux cinquièmes de la hauteur visée dans le prompt. Le torse et les jambes sont raccourcis.
+
+Référence ImageGen intégré à Codex `masters/avatars/fantasy/lena-a.png`. Fond transparent demandé. Export à 64 × 96 px par échantillonnage au plus proche voisin, alpha binaire, 20 couleurs opaques et aperçu ×6.
+
+```text
+Create one original full-body CHIBI pixel-art game sprite of Léna, using the attached approved Fantasy novice master for identity and costume. Make the chibi proportion obvious: the head including hair is approximately two fifths of total figure height, with a compact torso, short legs and small hands, while keeping her warm confident adult expression. Preserve fair skin, readable little freckles, green-brown eyes, copper fringe and long side braid (same side as the reference), moss-green patched travel cape with round brass clasp, cream linen tunic, leather shoulder satchel, wrist wraps and brown boots. Relaxed standing pose in slight front three-quarter view as in the master, one hand on the strap, both boots fully visible and planted. One centered figure on a portrait 2:3 canvas, with clear transparent margins. Design on one consistent 64 × 96 logical square-pixel grid, shown at integer enlargement, with 20 or fewer opaque colors, crisp stepped clusters and selective colored outlines that separate the copper braid from the cape. Upper-left light. True transparent background. No floor, shadow, gradient, glow, antialiasing, extra items, weapons, text, logo, or watermark. Original graphic style.
+```
+
+#### Essai chibi avec Sana, Idris et Maël
+
+Retour du board « Essai avec les autres personnages ». Sana, Idris et Maël reprennent le traitement chibi du pilote de Léna. Chaque génération ImageGen intégrée à Codex utilise le master Fantasy novice du personnage pour l’identité et le pilote de Léna pour le traitement pixel art. Chaque sprite est exporté à 64 × 96 px avec alpha binaire, 20 couleurs opaques et les semelles alignées. La planche est agrandie ×6 au plus proche voisin.
+
+#### Sana
+
+Références `masters/avatars/fantasy/sana-a.png` et `test/ROM-258/lena-a-04-chibi-apercu-x6.png`.
+
+```text
+Create a single original full-body CHIBI pixel-art game sprite for a matching Fantasy novice set. Image 1 is the approved identity, costume and pose reference. Image 2, Léna, is solely the chibi proportion and pixel rendering reference. Depict Sana, a tall athletic East Asian adult woman with light tan skin, deep brown eyes, shoulder-length straight black hair with a blunt fringe, her small beauty mark under her right eye, a poised half-smile and a deep teal tunic. Keep the arms relaxed at her sides as in her master. Preserve the patched travel cape with hood down, round brass clasp, satchel, wrist wraps, trousers and scuffed boots from image 1. Match the set's large head, approximately one third to two fifths of body height, compact torso and short legs. Use the same slight front three-quarter view and warm upper-left lighting. Give both boots and the head clear margins. Center the full figure on portrait 2:3 transparent canvas. Render as one coherent 64 × 96 logical square-pixel grid at integer enlargement, with clean stepped silhouettes, flat opaque color clusters, selective colored outlines and at most 20 opaque colors. True transparency without halo, scenery, floor, shadow, gradient, blur, extra accessories, weapons, lettering, logo or watermark.
+```
+
+#### Idris
+
+Références `masters/avatars/fantasy/idris-a.png` et `test/ROM-258/lena-a-04-chibi-apercu-x6.png`.
+
+```text
+Create a single original full-body CHIBI pixel-art game sprite for a matching Fantasy novice set. Image 1 is the approved identity, costume and pose reference. Image 2, Léna, is solely the chibi proportion and pixel rendering reference. Depict Idris, a sturdy broad-shouldered adult man in his early forties, a completely bald uncovered scalp, heavy brows, kind eyes and a long dark-brown beard with visible grey locks reaching mid-chest. His dominant garment is the ochre amber tunic. Keep both arms relaxed at his sides as in his master. Preserve the patched travel cape with hood down, round brass clasp, satchel, wrist wraps, trousers and scuffed boots from image 1. Match the set's large head, approximately one third to two fifths of body height, compact torso and short legs. Use the same slight front three-quarter view and warm upper-left lighting. Give both boots and the head clear margins. Center the full figure on portrait 2:3 transparent canvas. Render as one coherent 64 × 96 logical square-pixel grid at integer enlargement, with clean stepped silhouettes, flat opaque color clusters, selective colored outlines and at most 20 opaque colors. True transparency without halo, scenery, floor, shadow, gradient, blur, extra accessories, weapons, lettering, logo or watermark.
+```
+
+#### Maël
+
+Références `masters/avatars/fantasy/mael-a.png` et `test/ROM-258/lena-a-04-chibi-apercu-x6.png`.
+
+```text
+Create a single original full-body CHIBI pixel-art game sprite for a matching Fantasy novice set. Image 1 is the approved identity, costume and pose reference. Image 2, Léna, is solely the chibi proportion and pixel rendering reference. Depict Maël, a slightly short, lean, clean-shaven adult man in his late twenties with fair olive-toned skin, wavy light-brown hair down to the jaw and distinct thin round spectacles. Keep both circular rims visibly separate from the eyes with one-pixel-readable contrast, an indigo-blue tunic and the hand resting on the satchel strap as in his master. Preserve the patched travel cape with hood down, round brass clasp, satchel, wrist wraps, trousers and scuffed boots from image 1. Match the set's large head, approximately one third to two fifths of body height, compact torso and short legs. Use the same slight front three-quarter view and warm upper-left lighting. Give both boots and the head clear margins. Center the full figure on portrait 2:3 transparent canvas. Render as one coherent 64 × 96 logical square-pixel grid at integer enlargement, with clean stepped silhouettes, flat opaque color clusters, selective colored outlines and at most 20 opaque colors. True transparency without halo, scenery, floor, shadow, gradient, blur, extra accessories, weapons, lettering, logo or watermark.
+```
+
+#### Maël Fantasy novice — lunettes renforcées
+
+Retour du board « Les lunettes de Maël ne sont pas assez visibles ». Pour les prochains sprites de Maël, vérifier les deux montures rondes et le pont à la résolution finale. Employer une teinte nettement plus sombre que la peau, et des traits assez épais pour survivre à la réduction.
+
+Édition ImageGen à partir du master d’essai `test/ROM-258/masters/mael-a-chibi.png`. Export au plus proche voisin à 64 × 96 px, alpha binaire, 20 couleurs opaques.
+
+```text
+Make a precise local edit to this full-body transparent Maël Fantasy novice chibi pixel sprite. Change only the glasses. Replace the faint gold rim with two bold, closed, unmistakably ROUND dark espresso bronze rings, large enough to frame each eye with visible skin clearance between the pupils and the lower rims. Join the two rings with a short dark bridge over the nose and retain a short dark temple arm. Use flat dark brown (#352521 or similarly dark), with a tiny bronze highlight at most, so the complete outline stays legible against peach skin and warm hair at actual 64 × 96 pixels. Each ring stroke should be clearly visible after whole-image downsampling, about 2 logical pixels (roughly 30 output pixels at 1024 wide), with chunky deliberate steps, no thin lines or skin-colored segments. Transparent lenses show his same eyes through them. Keep every other element of the input sprite, including identity, hair, head size, expression, pose, full body, indigo tunic, accessories, and original framing and pixel style. Actual transparent background with clean alpha, no floor, new object, shadow, writing, or logo. Output a single full-body edited sprite.
+```
+
+Monture renforcée validée par le board le 12 décembre 2026. Le sprite de référence du pilote chibi de Maël est `mael-a-chibi-v2.png`.
+
+#### Léna chibi novice — Classique et Cyberpunk
+
+À la demande du board « fais des propositions dans les autres univers ». Chaque génération ImageGen intégrée à Codex utilise le master novice de l’univers comme référence de tenue et le pilote chibi Fantasy pour le visage, les proportions et le traitement pixel art. Sprites 64 × 96 px à 20 couleurs opaques, alpha binaire, semelles alignées et aperçu ×6 au plus proche voisin.
+
+#### Classique
+
+Références `masters/avatars/classic/lena-a.png` et `test/ROM-258/lena-a-04-chibi-apercu-x6.png`.
+
+```text
+Create one original full-body CHIBI pixel art sprite of Léna at novice tier. Image 1 is the approved classic master and controls the clothes and accessories. Image 2 is the existing Fantasy chibi pilot and controls only the face, copper braid, proportions and pixel-art treatment. Preserve the same recognizable fair freckled adult face, green-brown eyes, warm half smile, long copper braid on the same side and slim build, head about two fifths of total height, compact torso and short legs. Outfit and pose: Moss-green knitted sweater, faded worn blue jeans, cream canvas sneakers with restrained violet details, small cream canvas tote with two discreet indigo-violet stripes. One hand lightly holds the tote strap at chest height, the other arm relaxed. Soft neutral daylight. Centered slight front three-quarter standing rest pose with both feet visible and clear margins in a 2:3 portrait. One consistent 64 × 96 logical square-pixel grid at integer enlargement, at most 20 opaque colors, sharp stepped outlines and flat clusters, no antialiasing. Actual transparent background without halo, scenery, floor, shadow, text, logo, or added props.
+```
+
+#### Cyberpunk
+
+Références `masters/avatars/cyberpunk/lena-a.png` et `test/ROM-258/lena-a-04-chibi-apercu-x6.png`.
+
+```text
+Create one original full-body CHIBI pixel art sprite of Léna at novice tier. Image 1 is the approved cyberpunk master and controls the clothes and accessories. Image 2 is the existing Fantasy chibi pilot and controls only the face, copper braid, proportions and pixel-art treatment. Preserve the same recognizable fair freckled adult face, green-brown eyes, warm half smile, long copper braid on the same side and slim build, head about two fifths of total height, compact torso and short legs. Outfit and pose: Moss-green short asymmetrical high-collar technical jacket over a dark navy-violet smart-fabric suit, compact hard-shell backpack, light magnetic boots, slim wristband emitting one small blank cyan hologram represented by a simple crisp cyan lozenge attached immediately above the wrist. The accent is bright cyan with a little magenta on the left silhouette and tiny amber seam highlights. Keep one hand lightly on the backpack strap. No streetwear, medieval clothes or weapons. Centered slight front three-quarter standing rest pose with both feet visible and clear margins in a 2:3 portrait. One consistent 64 × 96 logical square-pixel grid at integer enlargement, at most 20 opaque colors, sharp stepped outlines and flat clusters, no antialiasing. Actual transparent background without halo, scenery, floor, shadow, text, logo, or added props.
+```
+
+#### Léna chibi novice — harmonisation des yeux
+
+Retour du board « les yeux ne correspondent pas bien ». Pour les prochains sprites de Léna, reprendre le pilote Fantasy pour l’ouverture des paupières, les iris vert noisette, l’écart et la direction des pupilles. Contrôler les yeux côte à côte après export à 64 × 96 px.
+
+Prompt ImageGen utilisé séparément pour les masters d’essai `masters/lena-classic-a-chibi.png` et `masters/lena-cyberpunk-a-chibi.png`, avec `lena-a-04-chibi-apercu-x6.png` en référence commune. Export au plus proche voisin, alpha binaire, 20 couleurs opaques.
+
+```text
+Precise local edit of image 1, the full-body Léna novice chibi pixel sprite. Image 2 is the approved Fantasy chibi Léna, the exact reference for BOTH EYES. Match the eye pixel clusters from image 2 as faithfully as possible: its softly almond-shaped relaxed upper lids, visible lower eyelid, the near eye a little wider than the far eye, similarly sized muted olive-hazel irises, dark pupils looking the same way, and one small warm cream catchlight per eye. Match the reference relative eye spacing and height and keep both pupils aligned to one gaze. Ensure the eyes remain readable in a 64 by 96 pixel export; no broad glaring white areas, no cyan or magenta in the irises. Edit only the eyes and immediately adjacent eyelid pixels of image 1. Preserve all remaining pixels or their appearance as exactly as possible, including the eyebrows, freckles, existing mouth, hair, head placement, clothes, color accents, pose, accessories, complete feet and true transparency. Return a single transparent full-body sprite, same framing and crisp pixel clusters as image 1.
+```
+
+#### Léna chibi novice — visage de référence commun
+
+Retour du board « Revois les yeux et le visage, ils ne correspondent pas ». Utiliser le sprite Fantasy approuvé comme base d’édition, puis conserver les pixels du haut de la tête au menton lors de l’export. Vérifier l’égalité des pixels opaques et de l’alpha sur cette zone après export. ImageGen fournit le corps habillé. La palette du corps est ramenée à 20 couleurs au total, avec priorité aux couleurs de la tête.
+
+#### Classique
+
+Références `lena-a-04-chibi-apercu-x6.png` et `masters/lena-classic-a-chibi.png`.
+
+```text
+Image 1 is the base sprite to edit, the approved full-body Fantasy chibi Léna. Image 2 is a wardrobe reference only for the classic novice outfit. This is a clothing swap, not a reinterpretation. Strictly lock the entire head of image 1: retain the exact outline and coordinates of hair and jaw, face width and tilt, pixel shapes and spacing of both eyes and pupils, eyelids, hazel-green iris colors, brown brows, nose, cheeks, freckles and half smile. Keep the full copper braid. The head should look as if copied verbatim from image 1 in an identical position on the same square pixel grid. Only below the jaw, change the Fantasy clothing and gear to those of image 2. Transfer the moss sweater, worn jeans, light sneakers and cream tote bag; preserve the body pose, chibi proportions, margins and foot baseline of image 1. No color accents on the face or hair. Single full-body true transparent PNG, one consistent 64 × 96 logical square-pixel grid at integer scale, sharp edges, no cast shadow, scenery, lettering or logo.
+```
+
+#### Cyberpunk
+
+Références `lena-a-04-chibi-apercu-x6.png` et `masters/lena-cyberpunk-a-chibi.png`.
+
+```text
+Image 1 is the base sprite to edit, the approved full-body Fantasy chibi Léna. Image 2 is a wardrobe reference only for the cyberpunk novice outfit. This is a clothing swap, not a reinterpretation. Strictly lock the entire head of image 1: retain the exact outline and coordinates of hair and jaw, face width and tilt, pixel shapes and spacing of both eyes and pupils, eyelids, hazel-green iris colors, brown brows, nose, cheeks, freckles and half smile. Keep the full copper braid. The head should look as if copied verbatim from image 1 in an identical position on the same square pixel grid. Only below the jaw, change the Fantasy clothing and gear to those of image 2. Transfer the asymmetric moss technical jacket, navy-violet suit, magnetic boots, hard-shell pack, and cyan wrist indicator with restrained cyan and magenta costume accents; preserve the body pose, chibi proportions, margins and foot baseline of image 1. No color accents on the face or hair. Single full-body true transparent PNG, one consistent 64 × 96 logical square-pixel grid at integer scale, sharp edges, no cast shadow, scenery, lettering or logo.
+```
+
+#### Léna chibi — décalage de la tête
+
+Retour du board « Décale la tête un tout petit peu vers la gauche, pour que ce soit cohéren avec le reste du corps ». Cible retenue pour Classique et Cyberpunk, un pixel natif vers la gauche de l’image, sans déplacement vertical. Le pilote Fantasy sert toujours de référence.
+
+ImageGen a reçu chaque sprite v3 agrandi ×12 au plus proche voisin. Les essais servent de référence visuelle du raccord. L’export applique le déplacement exact aux 35 premières lignes de la v3 afin de conserver les pixels du visage et du corps. Le raccord de la tresse et du cou est vérifié sur l’aperçu.
+
+```text
+Make an extremely small precise edit on the existing transparent 64 by 96 pixel art sprite, shown at 12x. Move the entire head, including face, both eyes, hair silhouette and upper braid, exactly one logical pixel (12 image pixels) horizontally to the viewer's left; zero vertical shift. Preserve the face pixels and expression as-is. Reconnect neatly at the neckline and at the upper braid with only the tiny pixel adjustment needed at that join. Keep outfit, body pose, feet, colors, existing framing, and complete alpha silhouette elsewhere. No new objects, effects, text, gradients or blurred pixels. Return one transparent full-body sprite in the same portrait frame.
+```
+
+Alignement validé par le board le 12 décembre 2026. Sprites de référence de Léna novice hors Fantasy : `lena-classic-a-chibi-v4.png` et `lena-cyberpunk-a-chibi-v4.png`.
