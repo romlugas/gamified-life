@@ -70,7 +70,6 @@
 .character-card__name { display: inline-flex; align-items: center; gap: var(--space-2); font-weight: 600; flex-wrap: wrap; justify-content: center; }
 .character-card__mark { display: inline-grid; place-items: center; width: 18px; height: 18px; border: 2px solid var(--color-border-strong); border-radius: 50%; color: var(--color-text-on-accent); }
 .character-card[data-selected="true"] .character-card__mark { background: var(--color-accent); border-color: var(--color-accent); }
-.character-card__tagline { color: var(--color-text-muted); font-size: var(--font-size-sm); line-height: var(--line-height-sm); }
 .character-picker[data-compact] .avatar-figure[data-size="choice"] { --avatar-h: 160px; }
 
 /* ---- Choice screen (outside the app shell) */

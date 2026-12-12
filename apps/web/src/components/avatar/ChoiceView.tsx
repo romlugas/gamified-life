@@ -6,7 +6,7 @@ import { useId, useState } from "react";
 import { runAction } from "@/client/run-action";
 import { toastStore } from "@/client/toast-store";
 import { t } from "@/i18n/fr";
-import { CHARACTER_NAMES, appearanceForTier, type Character } from "@/lib/illustrations";
+import { appearanceForTier, type Character } from "@/lib/illustrations";
 import { updateSettingsAction } from "@/server/actions/settings";
 import { SceneImage } from "./AvatarFigure";
 import { CharacterPicker } from "./CharacterPicker";
@@ -31,14 +31,14 @@ export function ChoiceView({ level, tier, rankName }: { level: number; tier: num
       return;
     }
     if (upgrade) {
-      toastStore.push({ tone: "success", icon: "sparkles", title: t("choice.welcome", { name: CHARACTER_NAMES[choice] }), durationMs: 3500 });
+      toastStore.push({ tone: "success", icon: "sparkles", title: t("choice.welcome"), durationMs: 3500 });
     }
     router.replace("/");
     router.refresh();
   }
 
   const label = choice
-    ? t(upgrade ? "choice.submit.upgrade" : "choice.submit.new", { name: CHARACTER_NAMES[choice] })
+    ? t(upgrade ? "choice.submit.upgrade" : "choice.submit.new")
     : t("choice.submit.none");
 
   return (

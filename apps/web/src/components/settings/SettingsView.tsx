@@ -16,7 +16,7 @@ import { ConfirmDialog } from "../ui/ConfirmDialog";
 import { Modal } from "../ui/Modal";
 import { AvatarFigure } from "../avatar/AvatarFigure";
 import { CharacterPicker } from "../avatar/CharacterPicker";
-import { CHARACTER_NAMES, appearanceForTier, type Character } from "@/lib/illustrations";
+import { appearanceForTier, type Character } from "@/lib/illustrations";
 
 type Mode = "auto" | "on" | "off";
 
@@ -341,7 +341,7 @@ function CharacterSettings({ character: saved, tier, rankName }: { character: Ch
     if (!result.ok) return;
     setCurrent(choice);
     setOpen(false);
-    notify(t("settings.character.saved", { name: CHARACTER_NAMES[choice] }));
+    notify(t("settings.character.saved"));
   }
 
   const changed = choice !== null && choice !== current;
@@ -350,7 +350,7 @@ function CharacterSettings({ character: saved, tier, rankName }: { character: Ch
       {current ? <AvatarFigure character={current} tier={tier} size="portrait" decorative /> : null}
       <div className="character-settings__text">
         <p className="character-settings__name">
-          {current ? t("settings.character.summary", { name: CHARACTER_NAMES[current], rank: rankName }) : t("settings.character.pick")}
+          {current ? t("settings.character.summary", { rank: rankName }) : t("settings.character.pick")}
         </p>
         <p className="muted">{t("settings.character.help")}</p>
         <button type="button" className="button button--secondary" aria-haspopup="dialog" onClick={show}>
@@ -365,7 +365,7 @@ function CharacterSettings({ character: saved, tier, rankName }: { character: Ch
           <>
             <button type="button" className="button button--secondary" onClick={() => setOpen(false)}>{t("common.cancel")}</button>
             <button type="button" className="button button--primary" disabled={!changed || busy} onClick={() => void confirm()}>
-              {choice ? t("settings.character.confirm", { name: CHARACTER_NAMES[choice] }) : t("settings.character.pick")}
+              {choice ? t("settings.character.confirm") : t("settings.character.pick")}
             </button>
           </>
         }

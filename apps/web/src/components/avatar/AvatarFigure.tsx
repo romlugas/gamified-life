@@ -4,7 +4,7 @@ import { User } from "lucide-react";
 import { useCallback, useState, type ReactNode } from "react";
 import { t } from "@/i18n/fr";
 import {
-  CHARACTER_NAMES, appearanceForTier, avatarSrc, sceneSrc,
+  appearanceForTier, avatarSrc, sceneSrc,
   type Appearance, type Character, type SceneName, type Universe,
 } from "@/lib/illustrations";
 import { useReducedMotion, useUniverse } from "./appearance";
@@ -51,7 +51,7 @@ function LoadableImage({
  * The character illustration, one component for every screen (rpg-screens.md section 0): 2:3 box
  * with its size set so nothing jumps, an ellipse shadow under the feet, a placeholder while it
  * loads, a silhouette when the file is missing. `rankName` gives the French alt text
- * ("Léna, apparence de rang Vétéran"); `decorative` gives `alt=""` when the name and rank are
+ * ("Votre personnage, apparence de rang Vétéran"); `decorative` gives `alt=""` when the name and rank are
  * already written next to it. The idle breath is off under reduced motion.
  */
 export function AvatarFigure({
@@ -73,8 +73,7 @@ export function AvatarFigure({
   const reduced = useReducedMotion();
   const look = appearance ?? appearanceForTier(tier ?? 1);
   const src = avatarSrc(universe, character, look);
-  const name = CHARACTER_NAMES[character];
-  const alt = decorative || silhouette ? "" : rankName ? t("avatar.alt", { name, rank: rankName }) : name;
+  const alt = decorative || silhouette ? "" : rankName ? t("avatar.alt", { rank: rankName }) : t("character.you");
   return (
     <span
       className={["avatar-figure", className].filter(Boolean).join(" ")}

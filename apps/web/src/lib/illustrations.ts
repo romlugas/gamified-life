@@ -14,14 +14,6 @@ export type Appearance = (typeof APPEARANCES)[number];
 
 export type SceneName = "hub" | "map" | "merchant";
 
-/** Display names (the fixed names of the four characters, not the player's name). */
-export const CHARACTER_NAMES: Record<Character, string> = {
-  lena: "Léna",
-  sana: "Sana",
-  idris: "Idris",
-  mael: "Maël",
-};
-
 export function isCharacter(value: unknown): value is Character {
   return typeof value === "string" && (CHARACTERS as readonly string[]).includes(value);
 }
