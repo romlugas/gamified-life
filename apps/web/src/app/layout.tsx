@@ -21,11 +21,11 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, view
 export default async function RootLayout({ children }: { children: ReactNode }) {
   // The theme comes from the database: render per request so the first paint has the right theme.
   await connection();
-  const { theme, reducedMotion } = await getAppearance();
+  const { theme, reducedMotion, avatarStyle } = await getAppearance();
   return (
-    <html lang="fr" data-theme={theme} data-reduced-motion={reducedMotion}>
+    <html lang="fr" data-theme={theme} data-reduced-motion={reducedMotion} data-avatar-style={avatarStyle}>
       <body>
-        <AppearanceProvider theme={theme} reducedMotion={reducedMotion}>{children}</AppearanceProvider>
+        <AppearanceProvider theme={theme} reducedMotion={reducedMotion} avatarStyle={avatarStyle}>{children}</AppearanceProvider>
       </body>
     </html>
   );

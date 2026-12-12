@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  APPEARANCES, CHARACTERS, appearanceForTier, avatarSrc, firstTierOf,
+  APPEARANCES, CHARACTERS, appearanceForTier, avatarSrc, chibiSrc, firstTierOf, toAvatarStyle,
   isCharacter, nextAppearanceRank, sceneSrc, universeForTheme,
 } from "./illustrations";
 
@@ -70,5 +70,17 @@ describe("nextAppearanceRank", () => {
     expect(nextAppearanceRank(9, ranks)).toBeNull();
     expect(nextAppearanceRank(10, ranks)).toBeNull();
     expect(nextAppearanceRank(1, [])).toBeNull();
+  });
+});
+
+describe("chibi avatars", () => {
+  it("keeps the painted and the chibi folders apart, on the same grid", () => {
+    expect(avatarSrc("fantasy", "lena", "a")).toBe("/illustrations/avatars/fantasy/lena-a.webp");
+    expect(chibiSrc("fantasy", "lena", "a")).toBe("/illustrations/avatars-chibi/fantasy/lena-a.webp");
+    expect(chibiSrc("classic", "mael", "e")).toBe("/illustrations/avatars-chibi/classic/mael-e.webp");
+  });
+  it("reads the style: only chibi is chibi", () => {
+    expect(toAvatarStyle("chibi")).toBe("chibi");
+    for (const value of ["illustrated", "pixel", undefined, null, 3]) expect(toAvatarStyle(value)).toBe("illustrated");
   });
 });

@@ -1,13 +1,13 @@
 "use client";
 
 import { User } from "lucide-react";
-import { useCallback, useState, type ReactNode } from "react";
+import { useCallback, useState, type CSSProperties, type ReactNode } from "react";
 import { t } from "@/i18n/fr";
 import {
-  appearanceForTier, avatarSrc, sceneSrc,
-  type Appearance, type Character, type SceneName, type Universe,
+  appearanceForTier, avatarSrc, chibiSrc, sceneSrc, CHIBI_HEAD_CROP,
+  type Appearance, type AvatarStyle, type Character, type SceneName, type Universe,
 } from "@/lib/illustrations";
-import { useReducedMotion, useUniverse } from "./appearance";
+import { useAvatarStyle, useReducedMotion, useUniverse } from "./appearance";
 
 /** Heights are set in avatar.css (desktop and phone), the 2:3 ratio is fixed. */
 export type AvatarSize = "hero" | "choice" | "sheet" | "road" | "thumb" | "portrait";
@@ -55,7 +55,7 @@ function LoadableImage({
  * already written next to it. The idle breath is off under reduced motion.
  */
 export function AvatarFigure({
-  character, tier, appearance, rankName, size, decorative = false, lazy = false, silhouette = false, className,
+  character, tier, appearance, rankName, size, decorative = false, lazy = false, silhouette = false, className, styleOverride,
 }: {
   character: Character;
   /** Rank tier number (never the rank name). Ignored when `appearance` is given. */
@@ -68,34 +68,58 @@ export function AvatarFigure({
   /** Locked appearance on the road of the character sheet: a dark silhouette, no spoiler. */
   silhouette?: boolean;
   className?: string;
+  /** Forces a style whatever the setting (the previews in Paramètres show both). */
+  styleOverride?: AvatarStyle;
 }) {
   const universe: Universe = useUniverse();
   const reduced = useReducedMotion();
+  const savedStyle = useAvatarStyle();
+  const chibi = (styleOverride ?? savedStyle) === "chibi";
   const look = appearance ?? appearanceForTier(tier ?? 1);
   const src = avatarSrc(universe, character, look);
+  const round = size === "thumb" || size === "portrait";
   const alt = decorative || silhouette ? "" : rankName ? t("avatar.alt", { rank: rankName }) : t("character.you");
+  const painted = (
+    <LoadableImage
+      key={src}
+      src={src}
+      alt={alt}
+      className="avatar-figure__img"
+      width={RATIO.width}
+      height={RATIO.height}
+      lazy={lazy}
+      fallback={
+        <span className="avatar-figure__silhouette" aria-hidden="true" data-testid="avatar-missing">
+          <User size={round ? 20 : 48} />
+        </span>
+      }
+    />
+  );
   return (
     <span
       className={["avatar-figure", className].filter(Boolean).join(" ")}
       data-size={size}
-      data-idle={reduced || silhouette || size === "thumb" || size === "portrait" || size === "road" ? undefined : "true"}
+      data-style={chibi ? "chibi" : undefined}
+      style={chibi && round ? ({ "--chibi-cx": `${CHIBI_HEAD_CROP.centerX}px`, "--chibi-cy": `${CHIBI_HEAD_CROP.centerY}px` } as CSSProperties) : undefined}
+      data-idle={chibi || reduced || silhouette || round || size === "road" ? undefined : "true"}
       data-silhouette={silhouette ? "true" : undefined}
     >
       <span className="avatar-figure__shadow" aria-hidden="true" />
-      <LoadableImage
-        key={src}
-        src={src}
-        alt={alt}
-        className="avatar-figure__img"
-        width={RATIO.width}
-        height={RATIO.height}
-        lazy={lazy}
-        fallback={
-          <span className="avatar-figure__silhouette" aria-hidden="true" data-testid="avatar-missing">
-            <User size={size === "thumb" || size === "portrait" ? 20 : 48} />
-          </span>
-        }
-      />
+      {chibi ? (
+        // Per image: chibi sprite, then the painted avatar of the same character, then the silhouette (ADR 0004 D8).
+        <LoadableImage
+          key={chibiSrc(universe, character, look)}
+          src={chibiSrc(universe, character, look)}
+          alt={alt}
+          className="avatar-figure__img avatar-figure__img--chibi"
+          width={64}
+          height={96}
+          lazy={lazy}
+          fallback={painted}
+        />
+      ) : (
+        painted
+      )}
     </span>
   );
 }

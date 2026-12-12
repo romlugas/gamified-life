@@ -16,7 +16,7 @@ import { ConfirmDialog } from "../ui/ConfirmDialog";
 import { Modal } from "../ui/Modal";
 import { AvatarFigure } from "../avatar/AvatarFigure";
 import { CharacterPicker } from "../avatar/CharacterPicker";
-import { appearanceForTier, type Character } from "@/lib/illustrations";
+import { appearanceForTier, AVATAR_STYLES, type AvatarStyle, type Character } from "@/lib/illustrations";
 
 type Mode = "auto" | "on" | "off";
 
@@ -111,7 +111,7 @@ export function SettingsView({
             </label>
           </section>
 
-          <AvatarSection avatar={avatar} character={settings.avatarCharacter} tier={currentTier} rankName={rankName} />
+          <AvatarSection avatar={avatar} character={settings.avatarCharacter} avatarStyle={settings.avatarStyle} tier={currentTier} rankName={rankName} />
           <RanksSection ranks={settings.ranks} currentTier={currentTier} />
 
           <section className="settings__section" id="engine" aria-labelledby="engine-title">
@@ -144,7 +144,42 @@ export function SettingsView({
   );
 }
 
-function AvatarSection({ avatar, character, tier, rankName }: { avatar: AvatarDto; character: Character | null; tier: number; rankName: string }) {
+/** « Style des avatars »: native radios, saved at once like the theme, previews of the player's own character. */
+function AvatarStyleSettings({ character, tier, saved }: { character: Character | null; tier: number; saved: AvatarStyle }) {
+  const [style, setStyle] = useState<AvatarStyle>(saved);
+  const name = useId();
+
+  async function pick(next: AvatarStyle) {
+    const previous = style;
+    const apply = (value: AvatarStyle) => {
+      setStyle(value);
+      document.documentElement.dataset.avatarStyle = value;
+    };
+    apply(next);
+    const result = await runAction(updateSettingsAction, { avatarStyle: next });
+    if (!result.ok) apply(previous);
+  }
+
+  return (
+    <fieldset className="avatar-style" data-testid="avatar-style">
+      <legend>{t("settings.avatarStyle")}</legend>
+      <div className="avatar-style__options">
+        {AVATAR_STYLES.map((value) => (
+          <label key={value} className="avatar-style__option" data-selected={style === value ? "true" : undefined}>
+            <input type="radio" name={name} value={value} checked={style === value} onChange={() => void pick(value)} />
+            {character ? <AvatarFigure character={character} tier={tier} size="road" decorative styleOverride={value} /> : null}
+            <span className="avatar-style__name">
+              {t(`settings.avatarStyle.${value}` as Parameters<typeof t>[0])}
+              {style === value ? <Check size={18} aria-hidden="true" /> : null}
+            </span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
+function AvatarSection({ avatar, character, avatarStyle, tier, rankName }: { avatar: AvatarDto; character: Character | null; avatarStyle: AvatarStyle; tier: number; rankName: string }) {
   const [name, setName] = useState(avatar.name);
   const [loginExp, setLoginExp] = useState(String(avatar.loginExp));
   const [baseGold, setBaseGold] = useState(String(avatar.baseGold));
@@ -177,6 +212,7 @@ function AvatarSection({ avatar, character, tier, rankName }: { avatar: AvatarDt
     <section className="settings__section" id="avatar" aria-labelledby="avatar-title">
       <h2 id="avatar-title">{t("settings.avatar")}</h2>
       <CharacterSettings character={character} tier={tier} rankName={rankName} />
+      <AvatarStyleSettings character={character} tier={tier} saved={avatarStyle} />
       <form className="form" onSubmit={submit} noValidate>
         <div className="field">
           <label htmlFor="avatar-name">{t("settings.avatar.name")}</label>
