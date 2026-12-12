@@ -7,6 +7,7 @@ import { ServiceError, type FieldErrors } from "./errors";
 import { ERROR_MESSAGES } from "./messages";
 import {
   AVATAR_CHARACTERS,
+  AVATAR_STYLES,
   parseInput,
   REDUCED_MOTION_MODES,
   SCENE_MODES,
@@ -14,6 +15,7 @@ import {
   updateRanksSchema,
   updateSettingsSchema,
   type AvatarCharacter,
+  type AvatarStyle,
   type EngineOverrides,
   type UpdateRanksInput,
   type UpdateSettingsInput,
@@ -39,6 +41,8 @@ export const REDUCED_MOTION_KEY = "reducedMotion";
 export const CONFIRM_STAT_UPGRADE_KEY = "confirmStatUpgrade";
 /** The avatar the player picked (ADR 0003 D5). Absent = not chosen yet. */
 export const AVATAR_CHARACTER_KEY = "avatar.character";
+/** `illustrated` (default) or `chibi` (ADR 0004 D1). Absent or unknown = `illustrated`; no seed row. */
+export const AVATAR_STYLE_KEY = "avatar.style";
 
 function oneOf<T extends string>(allowed: readonly T[], value: unknown, fallback: T): T {
   return typeof value === "string" && (allowed as readonly string[]).includes(value)
@@ -66,6 +70,11 @@ export async function getAvatarCharacter(db: Db): Promise<AvatarCharacter | null
   return toAvatarCharacter(await getSetting(db, AVATAR_CHARACTER_KEY));
 }
 
+/** The avatar style, `illustrated` when the key is absent or holds an unknown value. */
+export async function getAvatarStyle(db: Db): Promise<AvatarStyle> {
+  return oneOf(AVATAR_STYLES, await getSetting(db, AVATAR_STYLE_KEY), "illustrated");
+}
+
 export interface RankDto {
   tier: number;
   name: string;
@@ -79,6 +88,7 @@ export interface SettingsDto {
   confirmStatUpgrade: boolean;
   /** `null` until the player has chosen (or when the stored value is not a known id). */
   avatarCharacter: AvatarCharacter | null;
+  avatarStyle: AvatarStyle;
   ranks: RankDto[];
   /** The overrides the player set (a subset of the engine configuration). `{}` = the defaults. */
   engineOverrides: EngineOverrides;
@@ -99,6 +109,7 @@ async function readSettings(ctx: ServiceContext, db: Db): Promise<SettingsDto> {
             REDUCED_MOTION_KEY,
             CONFIRM_STAT_UPGRADE_KEY,
             AVATAR_CHARACTER_KEY,
+            AVATAR_STYLE_KEY,
           ],
         },
       },
@@ -115,6 +126,7 @@ async function readSettings(ctx: ServiceContext, db: Db): Promise<SettingsDto> {
     reducedMotion: oneOf(REDUCED_MOTION_MODES, values.get(REDUCED_MOTION_KEY), "auto"),
     confirmStatUpgrade: typeof confirm === "boolean" ? confirm : true,
     avatarCharacter: toAvatarCharacter(values.get(AVATAR_CHARACTER_KEY)),
+    avatarStyle: oneOf(AVATAR_STYLES, values.get(AVATAR_STYLE_KEY), "illustrated"),
     ranks: ranks.map((r) => ({ tier: r.tier, name: r.name, minLevel: r.minLevel })),
     engineOverrides,
     engine,
@@ -129,7 +141,7 @@ export function getSettings(ctx: ServiceContext): Promise<SettingsDto> {
 /**
  * Updates any subset of `theme`, `sceneMode`, `reducedMotion`, `confirmStatUpgrade`,
  * `avatarCharacter` (stored under the `avatar.character` key; a plain setting write that never
- * touches the avatar row, the ledger or the totals) and `engineOverrides` (the whole set of overrides: it replaces the previous one, `null` resets it).
+ * touches the avatar row, the ledger or the totals), `avatarStyle` (`avatar.style`) and `engineOverrides` (the whole set of overrides: it replaces the previous one, `null` resets it).
  * Overrides change how levels and rewards are computed from now on and from the stored totals:
  * they never rewrite the ledger.
  */
@@ -137,12 +149,13 @@ export async function updateSettings(
   ctx: ServiceContext,
   input: UpdateSettingsInput,
 ): Promise<ServiceResult<SettingsDto>> {
-  const { engineOverrides, avatarCharacter, ...simple } = parseInput(updateSettingsSchema, input);
+  const { engineOverrides, avatarCharacter, avatarStyle, ...simple } = parseInput(updateSettingsSchema, input);
   return inTransaction(ctx, async (tx) => {
     for (const [key, value] of Object.entries(simple)) {
       if (value !== undefined) await setSetting(tx, key, value);
     }
     if (avatarCharacter !== undefined) await setSetting(tx, AVATAR_CHARACTER_KEY, avatarCharacter);
+    if (avatarStyle !== undefined) await setSetting(tx, AVATAR_STYLE_KEY, avatarStyle);
     if (engineOverrides !== undefined) {
       await setSetting(tx, ENGINE_OVERRIDES_KEY, engineOverrides ?? {});
     }

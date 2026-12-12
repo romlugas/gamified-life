@@ -12,6 +12,15 @@ export type Character = (typeof CHARACTERS)[number];
 export const APPEARANCES = ["a", "b", "c", "d", "e"] as const;
 export type Appearance = (typeof APPEARANCES)[number];
 
+/** Same values as the `avatar.style` setting (ADR 0004 D1). Unknown = `illustrated`. */
+export const AVATAR_STYLES = ["illustrated", "chibi"] as const;
+export type AvatarStyle = (typeof AVATAR_STYLES)[number];
+export const DEFAULT_AVATAR_STYLE: AvatarStyle = "illustrated";
+
+export function toAvatarStyle(value: unknown): AvatarStyle {
+  return value === "chibi" ? "chibi" : DEFAULT_AVATAR_STYLE;
+}
+
 export type SceneName = "hub" | "map" | "merchant";
 
 export function isCharacter(value: unknown): value is Character {
@@ -40,6 +49,18 @@ export function firstTierOf(appearance: Appearance): number {
 export function avatarSrc(universe: Universe, character: Character, appearance: Appearance): string {
   return `/illustrations/avatars/${universe}/${character}-${appearance}.webp`;
 }
+
+/** Chibi sprite, 64 x 96, same universe / character / appearance grid as the painted avatars (ADR 0004 D4). */
+export function chibiSrc(universe: Universe, character: Character, appearance: Appearance): string {
+  return `/illustrations/avatars-chibi/${universe}/${character}-${appearance}.webp`;
+}
+
+/**
+ * Round thumbnails (top bar, portraits) crop the head of a chibi sprite with an integer scale
+ * (ADR 0004 D9). One head centre for the 60 sprites (they share one grid), in sprite pixels: PROVISIONAL until the Illustrator
+ * gives the final box (novices ticket); update here only.
+ */
+export const CHIBI_HEAD_CROP = { centerX: 32, centerY: 28 } as const;
 
 export function sceneSrc(universe: Universe, scene: SceneName): string {
   return `/illustrations/scenes/${universe}/${scene}.webp`;

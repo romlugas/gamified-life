@@ -29,6 +29,29 @@
 .avatar-figure[data-size="thumb"] .avatar-figure__img, .avatar-figure[data-size="portrait"] .avatar-figure__img {
   object-fit: cover; object-position: 50% 8%; /* head crop */
 }
+/* ---- Chibi style (ADR 0004 D7, D9): 64 x 96 sprites, heights are whole multiples of 96 px, so every pixel stays square */
+.avatar-figure[data-style="chibi"][data-size="hero"] { --avatar-h: 192px; }
+.avatar-figure[data-style="chibi"][data-size="choice"] { --avatar-h: 192px; }
+.avatar-figure[data-style="chibi"][data-size="sheet"] { --avatar-h: 288px; }
+.avatar-figure[data-style="chibi"][data-size="road"] { --avatar-h: 96px; }
+.character-picker[data-compact] .avatar-figure[data-style="chibi"][data-size="choice"] { --avatar-h: 192px; }
+@media (min-width: 640px) {
+  .avatar-figure[data-style="chibi"][data-size="hero"] { --avatar-h: 384px; }
+  .avatar-figure[data-style="chibi"][data-size="choice"] { --avatar-h: 288px; }
+  .avatar-figure[data-style="chibi"][data-size="sheet"] { --avatar-h: 480px; }
+  .avatar-figure[data-style="chibi"][data-size="road"] { --avatar-h: 192px; }
+}
+.avatar-figure__img--chibi { image-rendering: pixelated; }
+/* Round thumbnails: the sprite is shown at x1 (top bar) or x2 (portrait), centred on the head. The head
+   centre comes from CHIBI_HEAD_CROP (lib/illustrations.ts) through --chibi-cx / --chibi-cy. */
+.avatar-figure[data-style="chibi"][data-size="thumb"] { --chibi-scale: 1; }
+.avatar-figure[data-style="chibi"][data-size="portrait"] { --chibi-scale: 2; }
+.avatar-figure[data-style="chibi"][data-size="thumb"] .avatar-figure__img--chibi,
+.avatar-figure[data-style="chibi"][data-size="portrait"] .avatar-figure__img--chibi {
+  inset: auto; max-width: none; object-fit: fill;
+  width: calc(64px * var(--chibi-scale)); height: calc(96px * var(--chibi-scale));
+  left: calc(50% - var(--chibi-cx) * var(--chibi-scale)); top: calc(50% - var(--chibi-cy) * var(--chibi-scale));
+}
 /* The shadow is CSS, not part of the picture. */
 .avatar-figure__shadow {
   position: absolute; left: 12%; right: 12%; bottom: -2%; height: 7%; border-radius: 50%;
@@ -89,6 +112,20 @@
 .character-settings { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
 .character-settings__text { display: grid; gap: var(--space-2); justify-items: start; }
 .character-settings__name { font-weight: 600; }
+
+/* ---- Paramètres: style des avatars (two radio cards with a preview of the player's character) */
+.avatar-style { border: 0; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: var(--space-2); min-width: 0; }
+.avatar-style legend { font-weight: 600; padding: 0; margin-bottom: var(--space-2); }
+.avatar-style__options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); max-width: 480px; }
+.avatar-style__option {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--space-2); min-height: var(--size-touch-target);
+  padding: var(--space-3); background: var(--color-surface); border: 2px solid var(--color-border); border-radius: var(--shape-radius-md); cursor: pointer; text-align: center;
+}
+.avatar-style__option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.avatar-style__option[data-selected="true"] { border-color: var(--color-accent); background: var(--color-accent-soft); }
+.avatar-style__option:has(input:focus-visible) { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+.avatar-style__name { display: inline-flex; align-items: center; gap: var(--space-2); font-weight: 600; flex-wrap: wrap; justify-content: center; }
+@media (forced-colors: active) { .avatar-style__option[data-selected="true"] { border-color: Highlight; } }
 
 /* ---- Fiche de personnage */
 a.link-button { display: inline-flex; align-items: center; }
